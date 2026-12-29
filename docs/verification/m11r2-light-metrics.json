@@ -1,0 +1,237 @@
+{
+  "schema": "taoistworld-m11r2-light-metrics-v1",
+  "note": "Luma code on 8-bit sRGB pixels; screenshots from final M1.1-R2 DX12 smoke; lighting source unchanged from M1.1 (code-identical except unrelated config/controller). Values are screen statistics, not physical illuminance.",
+  "after_M11R2": {
+    "m11-exterior-entrance": {
+      "file": "docs/verification/m11r2-screenshots/m11-exterior-entrance.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 2976602,
+      "sha256": "be57da1bebc80ff8ed393f09c4b31b36eafc972f0610adbca3e031c26e1e7b1a",
+      "mean_luma_code": 98.43,
+      "p10": 44.41,
+      "p50": 90.83,
+      "p90": 168.19,
+      "pct_below_8": 0.103,
+      "pct_above_235": 0.0,
+      "grid_3x4_mean_luma": [
+        [
+          70.4,
+          147.9,
+          148.1,
+          70.1
+        ],
+        [
+          55.9,
+          108.4,
+          108.7,
+          55.7
+        ],
+        [
+          82.7,
+          138.6,
+          117.7,
+          76.8
+        ]
+      ]
+    },
+    "m11-exterior-start": {
+      "file": "docs/verification/m11r2-screenshots/m11-exterior-start.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 3036117,
+      "sha256": "9ad29f7952a1521111690dfb9443b46e909bf7d131599d35965f36984e4d268c",
+      "mean_luma_code": 104.61,
+      "p10": 52.06,
+      "p50": 95.43,
+      "p90": 177.07,
+      "pct_below_8": 1.185,
+      "pct_above_235": 0.004,
+      "grid_3x4_mean_luma": [
+        [
+          78.6,
+          85.1,
+          82.1,
+          73.2
+        ],
+        [
+          93.3,
+          146.2,
+          134.9,
+          135.0
+        ],
+        [
+          89.2,
+          134.7,
+          118.0,
+          84.9
+        ]
+      ]
+    },
+    "m11-exterior-walk": {
+      "file": "docs/verification/m11r2-screenshots/m11-exterior-walk.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 2998868,
+      "sha256": "20af5bf35db71a8911be524e3d7a4713eb617b38348712c773d8c8531fab2693",
+      "mean_luma_code": 118.74,
+      "p10": 59.65,
+      "p50": 116.68,
+      "p90": 169.43,
+      "pct_below_8": 0.195,
+      "pct_above_235": 0.0,
+      "grid_3x4_mean_luma": [
+        [
+          117.5,
+          157.9,
+          161.7,
+          117.5
+        ],
+        [
+          115.6,
+          128.2,
+          122.6,
+          105.1
+        ],
+        [
+          77.8,
+          123.1,
+          124.1,
+          73.7
+        ]
+      ]
+    },
+    "m11-interior-forward": {
+      "file": "docs/verification/m11r2-screenshots/m11-interior-forward.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 3337879,
+      "sha256": "29ee8a0859318d8d646983a599bc07b1ea3c47e72d1204dadcaf651336d82e56",
+      "mean_luma_code": 107.88,
+      "p10": 55.06,
+      "p50": 100.13,
+      "p90": 181.98,
+      "pct_below_8": 0.0,
+      "pct_above_235": 0.0,
+      "grid_3x4_mean_luma": [
+        [
+          84.8,
+          186.7,
+          186.8,
+          85.3
+        ],
+        [
+          68.9,
+          127.0,
+          127.2,
+          69.4
+        ],
+        [
+          74.4,
+          104.7,
+          104.8,
+          74.6
+        ]
+      ]
+    },
+    "m11-interior-roof": {
+      "file": "docs/verification/m11r2-screenshots/m11-interior-roof.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 3744918,
+      "sha256": "91fc2242fd98544f74a10e9f64c7a11d6f108278bdad9da8bb3a6dfdf6d9504f",
+      "mean_luma_code": 105.86,
+      "p10": 19.91,
+      "p50": 94.92,
+      "p90": 198.41,
+      "pct_below_8": 3.423,
+      "pct_above_235": 0.513,
+      "grid_3x4_mean_luma": [
+        [
+          24.6,
+          85.1,
+          85.2,
+          24.8
+        ],
+        [
+          83.6,
+          186.8,
+          187.0,
+          84.1
+        ],
+        [
+          88.1,
+          166.1,
+          166.2,
+          88.6
+        ]
+      ]
+    },
+    "m11-interior-toward-door": {
+      "file": "docs/verification/m11r2-screenshots/m11-interior-toward-door.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 3485329,
+      "sha256": "b61a025e1cb662bcfd524f962ca784c5461d0fbd4b711b9b021673b5c8d1b2bf",
+      "mean_luma_code": 107.54,
+      "p10": 49.33,
+      "p50": 111.66,
+      "p90": 166.3,
+      "pct_below_8": 2.089,
+      "pct_above_235": 0.0,
+      "grid_3x4_mean_luma": [
+        [
+          132.8,
+          116.9,
+          117.7,
+          132.8
+        ],
+        [
+          94.8,
+          96.7,
+          98.1,
+          94.8
+        ],
+        [
+          67.0,
+          141.3,
+          130.5,
+          67.0
+        ]
+      ]
+    },
+    "m11-menu": {
+      "file": "docs/verification/m11r2-screenshots/m11-menu.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 563697,
+      "sha256": "27d690d93ed3c7acc821462a61c41f3a80b39c87fcafe8a3e38ce621c4f73521",
+      "mean_luma_code": 75.46,
+      "p10": 71.46,
+      "p50": 73.46,
+      "p90": 76.6,
+      "pct_below_8": 0.0,
+      "pct_above_235": 0.16,
+      "grid_3x4_mean_luma": [
+        [
+          73.1,
+          75.9,
+          76.0,
+          72.8
+        ],
+        [
+          72.8,
+          81.1,
+          80.8,
+          74.9
+        ],
+        [
+          73.4,
+          76.3,
+          75.8,
+          72.6
+        ]
+      ]
+    }
+  }
+}

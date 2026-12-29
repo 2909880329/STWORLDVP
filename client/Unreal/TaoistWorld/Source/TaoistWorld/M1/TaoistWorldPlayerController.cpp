@@ -6,6 +6,7 @@
 #include "Engine/LocalPlayer.h"
 #include "Framework/Application/SlateApplication.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/InputSettings.h"
 #include "HAL/PlatformMisc.h"
 #include "InputAction.h"
 #include "InputActionValue.h"
@@ -74,6 +75,57 @@ void ATaoistWorldPlayerController::EnsureInputAssets()
 	MappingContext->MapKey(LookPitchAction, EKeys::MouseY);
 	MappingContext->MapKey(JumpAction, EKeys::SpaceBar);
 	MappingContext->MapKey(InteractAction, EKeys::E);
+	LogLookMappingAudit();
+}
+
+void ATaoistWorldPlayerController::LogLookMappingAudit() const
+{
+	if (!MappingContext)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("TAOISTWORLD_M11R2_LOOK_MAPPING_AUDIT context=missing"));
+		return;
+	}
+	const TArray<FEnhancedActionKeyMapping>& Mappings = MappingContext->GetMappings();
+	int32 YawEntries = 0;
+	int32 PitchEntries = 0;
+	int32 YawModifiers = 0;
+	int32 PitchModifiers = 0;
+	for (const FEnhancedActionKeyMapping& Mapping : Mappings)
+	{
+		FString ModifierClasses;
+		for (const UInputModifier* Modifier : Mapping.Modifiers)
+		{
+			if (!Modifier)
+			{
+				continue;
+			}
+			if (!ModifierClasses.IsEmpty())
+			{
+				ModifierClasses += TEXT(",");
+			}
+			ModifierClasses += Modifier->GetClass()->GetName();
+		}
+		const bool bYaw = Mapping.Action == LookYawAction;
+		const bool bPitch = Mapping.Action == LookPitchAction;
+		if (bYaw)
+		{
+			++YawEntries;
+			YawModifiers += Mapping.Modifiers.Num();
+		}
+		if (bPitch)
+		{
+			++PitchEntries;
+			PitchModifiers += Mapping.Modifiers.Num();
+		}
+		UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11R2_MAPPING action=%s key=%s modifiers=%d modifier_classes=[%s] trigger_count=%d"),
+			Mapping.Action ? *Mapping.Action->GetName() : TEXT("None"),
+			*Mapping.Key.GetFName().ToString(),
+			Mapping.Modifiers.Num(),
+			*ModifierClasses,
+			Mapping.Triggers.Num());
+	}
+	UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11R2_LOOK_MAPPING_AUDIT total=%d yaw_entries=%d pitch_entries=%d yaw_modifier_count=%d pitch_modifier_count=%d"),
+		Mappings.Num(), YawEntries, PitchEntries, YawModifiers, PitchModifiers);
 }
 
 void ATaoistWorldPlayerController::BindEnhancedInput()
@@ -99,8 +151,6 @@ void ATaoistWorldPlayerController::BindEnhancedInput()
 	EnhancedInput->BindAction(InteractAction, ETriggerEvent::Started, this, &ATaoistWorldPlayerController::HandleInteract);
 	bInputAssetsBound = true;
 	UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M1_INPUT_BOUND component=%s actions=6"), *EnhancedInput->GetClass()->GetName());
-	UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M1_LOOK_CONFIG sensitivity=%.2f max_abs_pitch=%.1f pitch_sign=-1 yaw_sign=+1"),
-		MouseLookSensitivity, MaxLookPitchDegrees);
 }
 
 void ATaoistWorldPlayerController::SetupInputComponent()
@@ -130,6 +180,18 @@ void ATaoistWorldPlayerController::AddMappingContext()
 void ATaoistWorldPlayerController::BeginPlay()
 {
 	Super::BeginPlay();
+	if (FParse::Param(FCommandLine::Get(), TEXT("M1LookDiag")))
+	{
+		bLookInputDiagnostics = true;
+	}
+	if (FParse::Param(FCommandLine::Get(), TEXT("InvertMouseY")))
+	{
+		bInvertMouseY = true;
+	}
+	if (FParse::Param(FCommandLine::Get(), TEXT("NoInvertMouseY")))
+	{
+		bInvertMouseY = false;
+	}
 	EnsureInputAssets();
 	AddMappingContext();
 }
@@ -157,6 +219,15 @@ ATaoistWorldFirstPersonCharacter* ATaoistWorldPlayerController::GetTaoistCharact
 void ATaoistWorldPlayerController::InitializeM1(ATaoistWorldYard* InYard)
 {
 	Yard = InYard;
+	const UInputSettings* InputSettings = GetDefault<UInputSettings>();
+	UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11R2_LOOK_CONFIG bInvertMouseY=%d sensitivity=%.3f max_abs_pitch=%.1f legacy_scales_enabled=%d legacy_yaw_scale=%.2f legacy_pitch_scale=%.2f look_log=%d"),
+		bInvertMouseY ? 1 : 0,
+		MouseLookSensitivity,
+		MaxLookPitchDegrees,
+		InputSettings && InputSettings->bEnableLegacyInputScales ? 1 : 0,
+		InputYawScale_DEPRECATED,
+		InputPitchScale_DEPRECATED,
+		bLookInputDiagnostics ? 1 : 0);
 	if (!Yard)
 	{
 		UE_LOG(LogTemp, Error, TEXT("TAOISTWORLD_M1_INIT_FAILED yard_missing"));
@@ -374,11 +445,41 @@ void ATaoistWorldPlayerController::HandleLookYaw(const FInputActionValue& Value)
 
 void ATaoistWorldPlayerController::HandleLookPitch(const FInputActionValue& Value)
 {
-	if (bGameplayActive)
+	if (!bGameplayActive)
 	{
-		// Standard FPS convention: mouse up (negative raw UE MouseY delta) looks up.
-		// Negating the raw delta fixes the inverted vertical look.
-		ApplyLookDelta(0.0f, -Value.Get<float>() * MouseLookSensitivity);
+		return;
+	}
+	// FSceneViewport::OnMouseMove subtracts the screen-space cursor delta from
+	// MouseDelta.Y; screen Y grows downward. The MouseY value delivered by
+	// Enhanced Input is therefore positive when the physical mouse moves UP.
+	// Normal (bInvertMouseY=false) FPS convention: positive MouseY -> positive
+	// ControlRotation pitch delta -> look up. ApplyLookDelta writes
+	// SetControlRotation directly and does not go through AddPitchInput, whose
+	// legacy InputPitchScale_DEPRECATED=-2.5 in BaseGame.ini inverted the old M1 path.
+	const float RawMouseY = Value.Get<float>();
+	const float InversionSign = bInvertMouseY ? -1.0f : 1.0f;
+	const float PitchDeltaDegrees = RawMouseY * MouseLookSensitivity * InversionSign;
+	const FRotator PitchBefore = GetControlRotation();
+	const float RequestedPitch = FRotator::NormalizeAxis(PitchBefore.Pitch) + PitchDeltaDegrees;
+	const bool bClamped = FMath::Abs(RequestedPitch) > MaxLookPitchDegrees;
+	ApplyLookDelta(0.0f, PitchDeltaDegrees);
+	if (bLookInputDiagnostics)
+	{
+		const FRotator PitchAfter = GetControlRotation();
+		const float BeforePitch = FRotator::NormalizeAxis(PitchBefore.Pitch);
+		const float AfterPitch = FRotator::NormalizeAxis(PitchAfter.Pitch);
+		const float AppliedDelta = AfterPitch - BeforePitch;
+		const TCHAR* Direction = AppliedDelta > 0.0001f ? TEXT("UP") : (AppliedDelta < -0.0001f ? TEXT("DOWN") : TEXT("NONE"));
+		UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11R2_MOUSE_Y_EVENT raw_mouse_y=%.3f bInvertMouseY=%d sensitivity=%.3f processed_pitch_delta=%.3f pitch_before=%.3f pitch_after=%.3f applied_pitch_delta=%.3f direction=%s clamped=%d"),
+			RawMouseY,
+			bInvertMouseY ? 1 : 0,
+			MouseLookSensitivity,
+			PitchDeltaDegrees,
+			BeforePitch,
+			AfterPitch,
+			AppliedDelta,
+			Direction,
+			bClamped ? 1 : 0);
 	}
 }
 
@@ -401,6 +502,12 @@ void ATaoistWorldPlayerController::HandleJumpStarted(const FInputActionValue& Va
 	{
 		if (ATaoistWorldFirstPersonCharacter* TaoistCharacter = GetTaoistCharacter())
 		{
+			if (bLookInputDiagnostics)
+			{
+				const UCharacterMovementComponent* Movement = TaoistCharacter->GetCharacterMovement();
+				UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11R2_JUMP_INPUT pressed on_ground=%d"),
+					Movement && Movement->IsMovingOnGround() ? 1 : 0);
+			}
 			TaoistCharacter->Jump();
 		}
 	}
@@ -425,9 +532,10 @@ void ATaoistWorldPlayerController::BeginSmokeIfRequested()
 	if (FParse::Param(FCommandLine::Get(), TEXT("M1SmokeExit")))
 	{
 		bSmokeMode = true;
+		bLookInputDiagnostics = true;
 		SmokeStage = 0;
 		SmokeStageStart = GetWorld()->GetTimeSeconds();
-		UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M1_SMOKE_SCHEDULED"));
+		UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11R2_SMOKE_SCHEDULED bInvertMouseY=%d"), bInvertMouseY ? 1 : 0);
 	}
 }
 
@@ -475,7 +583,7 @@ void ATaoistWorldPlayerController::TickSmoke(float DeltaSeconds)
 	case 0:
 		if (Elapsed >= 0.35f)
 		{
-			UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M1_SMOKE_MENU_READY menu=%d gameplay=%d"),
+			UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11R2_SMOKE_MENU_READY menu=%d gameplay=%d"),
 				MainMenuWidget ? 1 : 0, bGameplayActive ? 1 : 0);
 			RequestSmokeScreenshot(TEXT("m11-menu.png"));
 			SmokeStage = 20;
@@ -496,7 +604,7 @@ void ATaoistWorldPlayerController::TickSmoke(float DeltaSeconds)
 			// M1.1 mouse-look regression: inject raw Enhanced Input axis deltas
 			// through the same player-controller path the OS mouse events use.
 			SetControlRotation(FRotator::ZeroRotator);
-			UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11_MOUSE_TEST_BEGIN sensitivity=%.2f raw_x=40 raw_y=40"), MouseLookSensitivity);
+			UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11R2_MOUSE_TEST_BEGIN sensitivity=%.3f raw_x=40 raw_y=40 bInvertMouseY=%d"), MouseLookSensitivity, bInvertMouseY ? 1 : 0);
 			InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::MouseX, IE_Axis, 40.0f));
 			SmokeStage = 31;
 			SmokeStageStart = Now;
@@ -509,7 +617,7 @@ void ATaoistWorldPlayerController::TickSmoke(float DeltaSeconds)
 			// UE's default MouseX/BaseInput axis scale is 0.07 degrees per raw delta.
 			const float ExpectedYaw = 40.0f * 0.07f * MouseLookSensitivity;
 			bSmokeMouseXOk = FMath::Abs(YawAfter - ExpectedYaw) <= 0.25f;
-			UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11_MOUSE_X raw=+40 engine_axis_scale=0.07 sensitivity=%.2f yaw_before=0.00 yaw_after=%.2f expected=+%.2f ok=%d"),
+			UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11R2_MOUSE_X raw=+40 engine_axis_scale=0.07 sensitivity=%.3f yaw_before=0.00 yaw_after=%.2f expected=+%.2f ok=%d"),
 				MouseLookSensitivity, YawAfter, ExpectedYaw, bSmokeMouseXOk ? 1 : 0);
 			SetControlRotation(FRotator::ZeroRotator);
 			// Opposite raw X delta must turn left (negative yaw): mouse right/left symmetry.
@@ -524,11 +632,11 @@ void ATaoistWorldPlayerController::TickSmoke(float DeltaSeconds)
 			const float YawLeftAfter = GetControlRotation().Yaw;
 			const float ExpectedLeftYaw = -40.0f * 0.07f * MouseLookSensitivity;
 			bSmokeMouseXLeftOk = FMath::Abs(YawLeftAfter - ExpectedLeftYaw) <= 0.25f;
-			UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11_MOUSE_X_LEFT raw=-40 yaw_before=0.00 yaw_after=%.2f expected=%.2f normal_fps_look_left ok=%d"),
+			UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11R2_MOUSE_X_LEFT raw=-40 yaw_before=0.00 yaw_after=%.2f expected=%.2f normal_fps_look_left ok=%d"),
 				YawLeftAfter, ExpectedLeftYaw, bSmokeMouseXLeftOk ? 1 : 0);
 			SetControlRotation(FRotator::ZeroRotator);
-			// Raw MouseY increases as the mouse moves down; ordinary FPS look
-			// must therefore pitch down (negative) for a positive raw delta.
+			// FSceneViewport negates the screen-space cursor delta for MouseY.
+			// Raw/action MouseY therefore increases when the physical mouse moves UP.
 			InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::MouseY, IE_Axis, 40.0f));
 			SmokeStage = 32;
 			SmokeStageStart = Now;
@@ -538,12 +646,29 @@ void ATaoistWorldPlayerController::TickSmoke(float DeltaSeconds)
 		if (Elapsed >= 0.12f)
 		{
 			const float PitchAfter = GetControlRotation().Pitch;
-			const float ExpectedPitch = -40.0f * 0.07f * MouseLookSensitivity;
+			const float ExpectedPitch = 40.0f * 0.07f * MouseLookSensitivity;
 			bSmokeMouseYOk = FMath::Abs(PitchAfter - ExpectedPitch) <= 0.25f;
-			UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11_MOUSE_Y raw=+40 engine_axis_scale=0.07 sensitivity=%.2f pitch_before=0.00 pitch_after=%.2f expected=%.2f normal_fps_look_down ok=%d"),
+			UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11R2_MOUSE_Y_UP_INPUT raw_mouse_y=+40 engine_axis_scale=0.07 sensitivity=%.3f pitch_before=0.00 pitch_after=%.2f expected=+%.2f direction=UP normal_fps_look_up ok=%d"),
 				MouseLookSensitivity, PitchAfter, ExpectedPitch, bSmokeMouseYOk ? 1 : 0);
+			// Also verify the configurable inversion option flips only the pitch sign.
 			SetControlRotation(FRotator::ZeroRotator);
-			// Opposite raw Y delta must pitch up (positive).
+			bInvertMouseY = true;
+			InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::MouseY, IE_Axis, 40.0f));
+			SmokeStage = 321;
+			SmokeStageStart = Now;
+		}
+		break;
+	case 321:
+		if (Elapsed >= 0.12f)
+		{
+			const float InvertedPitch = GetControlRotation().Pitch;
+			const float ExpectedInvertedPitch = -40.0f * 0.07f * MouseLookSensitivity;
+			bSmokeMouseYInvertOk = FMath::Abs(InvertedPitch - ExpectedInvertedPitch) <= 0.25f;
+			UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11R2_MOUSE_Y_INVERT_OPTION raw_mouse_y=+40 bInvertMouseY=1 pitch_before=0.00 pitch_after=%.2f expected=%.2f direction=DOWN inverted_ok=%d"),
+				InvertedPitch, ExpectedInvertedPitch, bSmokeMouseYInvertOk ? 1 : 0);
+			bInvertMouseY = false;
+			SetControlRotation(FRotator::ZeroRotator);
+			// Opposite raw Y delta must pitch down (negative): physical mouse down.
 			InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::MouseY, IE_Axis, -40.0f));
 			SmokeStage = 320;
 			SmokeStageStart = Now;
@@ -552,13 +677,14 @@ void ATaoistWorldPlayerController::TickSmoke(float DeltaSeconds)
 	case 320:
 		if (Elapsed >= 0.12f)
 		{
-			const float PitchUpAfter = GetControlRotation().Pitch;
-			const float ExpectedUpPitch = 40.0f * 0.07f * MouseLookSensitivity;
-			bSmokeMouseYUpOk = FMath::Abs(PitchUpAfter - ExpectedUpPitch) <= 0.25f;
-			UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11_MOUSE_Y_UP raw=-40 pitch_before=0.00 pitch_after=%.2f expected=+%.2f normal_fps_look_up ok=%d"),
-				PitchUpAfter, ExpectedUpPitch, bSmokeMouseYUpOk ? 1 : 0);
+			const float PitchDownAfter = GetControlRotation().Pitch;
+			const float ExpectedDownPitch = -40.0f * 0.07f * MouseLookSensitivity;
+			bSmokeMouseYDownOk = FMath::Abs(PitchDownAfter - ExpectedDownPitch) <= 0.25f;
+			UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11R2_MOUSE_Y_DOWN_INPUT raw_mouse_y=-40 pitch_before=0.00 pitch_after=%.2f expected=%.2f direction=DOWN normal_fps_look_down ok=%d"),
+				PitchDownAfter, ExpectedDownPitch, bSmokeMouseYDownOk ? 1 : 0);
 			SetControlRotation(FRotator::ZeroRotator);
-			InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::MouseY, IE_Axis, -6000.0f));
+			// Positive raw = up: a huge up delta must clamp at the UPPER pitch limit.
+			InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::MouseY, IE_Axis, 6000.0f));
 			SmokeStage = 33;
 			SmokeStageStart = Now;
 		}
@@ -568,10 +694,10 @@ void ATaoistWorldPlayerController::TickSmoke(float DeltaSeconds)
 		{
 			const float UpPitch = GetControlRotation().Pitch;
 			bSmokePitchUpperClampOk = UpPitch <= 85.01f && UpPitch >= 84.0f;
-			UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11_MOUSE_Y_UPPER_CLAMP raw=-6000 pitch=%.2f limit=85 ok=%d"),
+			UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11R2_MOUSE_Y_UPPER_CLAMP raw=+6000 pitch=%.2f limit=85 ok=%d"),
 				UpPitch, bSmokePitchUpperClampOk ? 1 : 0);
 			SetControlRotation(FRotator::ZeroRotator);
-			InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::MouseY, IE_Axis, 6000.0f));
+			InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::MouseY, IE_Axis, -6000.0f));
 			SmokeStage = 34;
 			SmokeStageStart = Now;
 		}
@@ -582,7 +708,7 @@ void ATaoistWorldPlayerController::TickSmoke(float DeltaSeconds)
 			const float DownPitch = GetControlRotation().Pitch;
 			const bool bLowerClamp = DownPitch >= -85.01f && DownPitch <= -84.0f;
 			bSmokePitchClampOk = bSmokePitchUpperClampOk && bLowerClamp;
-			UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11_MOUSE_Y_LOWER_CLAMP raw=+6000 pitch=%.2f limit=85 ok=%d combined_clamp_ok=%d"),
+			UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11R2_MOUSE_Y_LOWER_CLAMP raw=-6000 pitch=%.2f limit=85 ok=%d combined_clamp_ok=%d"),
 				DownPitch, bLowerClamp ? 1 : 0, bSmokePitchClampOk ? 1 : 0);
 			SetControlRotation(FRotator::ZeroRotator);
 			if (TaoistCharacter)
@@ -596,35 +722,53 @@ void ATaoistWorldPlayerController::TickSmoke(float DeltaSeconds)
 		}
 		break;
 	case 35:
-		if (Elapsed >= 0.28f)
 		{
-			if (TaoistCharacter)
+			if (!TaoistCharacter)
 			{
-				const float Z = TaoistCharacter->GetActorLocation().Z;
-				bSmokeJumpRose = Z > SmokeJumpStartZ + 20.0f;
-				UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11_JUMP_RISE start_z=%.1f z=%.1f rise=%.1f ok=%d"),
-					SmokeJumpStartZ, Z, Z - SmokeJumpStartZ, bSmokeJumpRose ? 1 : 0);
+				SmokeStage = 5;
+				SmokeStageStart = Now;
+				break;
 			}
-			InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::SpaceBar, IE_Released, 0.0f));
-			SmokeStage = 36;
-			SmokeStageStart = Now;
+			const float Z = TaoistCharacter->GetActorLocation().Z;
+			if (!bSmokeJumpRose && Z > SmokeJumpStartZ + 20.0f)
+			{
+				// Poll frame-by-frame instead of one fixed wall-clock delay so a
+				// shader/disk hitch on a cold run cannot miss the jump.
+				bSmokeJumpRose = true;
+				UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11R2_JUMP_RISE start_z=%.1f z=%.1f rise=%.1f elapsed=%.2f ok=1"),
+					SmokeJumpStartZ, Z, Z - SmokeJumpStartZ, Elapsed);
+				InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::SpaceBar, IE_Released, 0.0f));
+				SmokeStage = 36;
+				SmokeStageStart = Now;
+			}
+			else if (!bSmokeJumpRose && Elapsed >= 4.0f)
+			{
+				UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11R2_JUMP_RISE start_z=%.1f z=%.1f rise=%.1f elapsed=%.2f ok=0"),
+					SmokeJumpStartZ, Z, Z - SmokeJumpStartZ, Elapsed);
+				bSmokeJumpOk = false;
+				InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::SpaceBar, IE_Released, 0.0f));
+				SetControlRotation(FRotator(4.0f, 0.0f, 0.0f));
+				RequestSmokeScreenshot(TEXT("m11-exterior-start.png"));
+				SmokeStage = 37;
+				SmokeStageStart = Now;
+			}
 		}
 		break;
 	case 36:
-		if (Elapsed >= 1.0f)
+		if (TaoistCharacter && Elapsed >= 0.2f)
 		{
-			if (TaoistCharacter)
+			const float Z = TaoistCharacter->GetActorLocation().Z;
+			const bool bLanded = FMath::Abs(Z - SmokeJumpStartZ) <= 4.0f;
+			if (bLanded || Elapsed >= 4.0f)
 			{
-				const float Z = TaoistCharacter->GetActorLocation().Z;
-				const bool bLanded = FMath::Abs(Z - SmokeJumpStartZ) <= 4.0f;
 				bSmokeJumpOk = bSmokeJumpRose && bLanded;
-				UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11_JUMP_LAND start_z=%.1f z=%.1f landed=%d ok=%d"),
-					SmokeJumpStartZ, Z, bLanded ? 1 : 0, bSmokeJumpOk ? 1 : 0);
+				UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11R2_JUMP_LAND start_z=%.1f z=%.1f elapsed=%.2f landed=%d ok=%d"),
+					SmokeJumpStartZ, Z, Elapsed, bLanded ? 1 : 0, bSmokeJumpOk ? 1 : 0);
+				SetControlRotation(FRotator(4.0f, 0.0f, 0.0f));
+				RequestSmokeScreenshot(TEXT("m11-exterior-start.png"));
+				SmokeStage = 37;
+				SmokeStageStart = Now;
 			}
-			SetControlRotation(FRotator(4.0f, 0.0f, 0.0f));
-			RequestSmokeScreenshot(TEXT("m11-exterior-start.png"));
-			SmokeStage = 37;
-			SmokeStageStart = Now;
 		}
 		break;
 	case 37:
@@ -679,7 +823,7 @@ void ATaoistWorldPlayerController::TickSmoke(float DeltaSeconds)
 			const FString EToast = HudWidget ? HudWidget->GetToastForTest() : FString();
 			const FName EFocus = GetFocusedInteractionId();
 			bSmokeEKeyOk = EFocus == FName(TEXT("M1_GuideSign")) && !EToast.IsEmpty();
-			UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11_EKEY key=E focus=%s toast_empty=%d ok=%d"),
+			UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11R2_EKEY key=E focus=%s toast_empty=%d ok=%d"),
 				*EFocus.ToString(), EToast.IsEmpty() ? 1 : 0, bSmokeEKeyOk ? 1 : 0);
 			InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::E, IE_Released, 0.0f));
 			SetControlRotation(FRotator::ZeroRotator);
@@ -707,7 +851,7 @@ void ATaoistWorldPlayerController::TickSmoke(float DeltaSeconds)
 			bSmokeCourtyardShotRequested = true;
 			RequestSmokeScreenshot(TEXT("m11-exterior-walk.png"));
 		}
-		if (Elapsed >= 4.1f)
+		if (Elapsed >= 4.1f && ((TaoistCharacter && TaoistCharacter->GetActorLocation().X >= 930.0f) || Elapsed >= 12.0f))
 		{
 			InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::W, IE_Released, 0.0f));
 			if (TaoistCharacter)
@@ -824,12 +968,13 @@ void ATaoistWorldPlayerController::TickSmoke(float DeltaSeconds)
 				bCoreOk ? TEXT("OK") : TEXT("FAILED"),
 				bSmokeMoveOk ? 1 : 0, bSmokeCollisionOk ? 1 : 0, bSmokeInteractionOk ? 1 : 0);
 
-			const bool bAllOk = bCoreOk && bSmokeMouseXOk && bSmokeMouseXLeftOk && bSmokeMouseYOk && bSmokeMouseYUpOk
-				&& bSmokePitchClampOk && bSmokeJumpOk && bSmokeEKeyOk;
-			UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11_SMOKE_%s move=%d collision=%d interaction=%d mouse_x=%d mouse_y=%d mouse_x_left=%d mouse_y_up=%d pitch_clamp=%d jump=%d ekey=%d"),
+			const bool bAllOk = bCoreOk && bSmokeMouseXOk && bSmokeMouseXLeftOk && bSmokeMouseYOk && bSmokeMouseYDownOk
+				&& bSmokeMouseYInvertOk && bSmokePitchClampOk && bSmokeJumpOk && bSmokeEKeyOk;
+			UE_LOG(LogTemp, Display, TEXT("TAOISTWORLD_M11R2_SMOKE_%s move=%d collision=%d interaction=%d mouse_x_right=%d mouse_x_left=%d mouse_y_up=%d mouse_y_down=%d invert_option=%d pitch_clamp=%d jump=%d ekey=%d"),
 				bAllOk ? TEXT("OK") : TEXT("FAILED"),
 				bSmokeMoveOk ? 1 : 0, bSmokeCollisionOk ? 1 : 0, bSmokeInteractionOk ? 1 : 0,
-				bSmokeMouseXOk ? 1 : 0, bSmokeMouseYOk ? 1 : 0, bSmokeMouseXLeftOk ? 1 : 0, bSmokeMouseYUpOk ? 1 : 0,
+				bSmokeMouseXOk ? 1 : 0, bSmokeMouseXLeftOk ? 1 : 0, bSmokeMouseYOk ? 1 : 0, bSmokeMouseYDownOk ? 1 : 0,
+				bSmokeMouseYInvertOk ? 1 : 0,
 				bSmokePitchClampOk ? 1 : 0,
 				bSmokeJumpOk ? 1 : 0, bSmokeEKeyOk ? 1 : 0);
 			bSmokeMode = false;

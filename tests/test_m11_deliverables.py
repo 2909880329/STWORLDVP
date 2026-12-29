@@ -20,15 +20,22 @@ def read(path: Path) -> str:
 
 
 class M11MouseLookTests(unittest.TestCase):
-    def test_mouse_look_direction_and_sensitivity_are_explicit(self):
+    def test_corrected_mouse_look_direction_sensitivity_and_inversion_option_are_explicit(self):
         header = read(SOURCE / "M1" / "TaoistWorldPlayerController.h")
         cpp = read(SOURCE / "M1" / "TaoistWorldPlayerController.cpp")
         self.assertIn("static constexpr float MouseLookSensitivity = 0.45f;", header)
         self.assertIn("static constexpr float MaxLookPitchDegrees = 85.0f;", header)
+        self.assertIn("UCLASS(Config=Game)", header)
+        self.assertIn("bool bInvertMouseY = false;", header)
         self.assertIn("ApplyLookDelta(Value.Get<float>() * MouseLookSensitivity, 0.0f);", cpp)
-        self.assertIn("ApplyLookDelta(0.0f, -Value.Get<float>() * MouseLookSensitivity);", cpp)
-        self.assertNotIn("AddPitchInput", cpp)
-        self.assertNotIn("AddYawInput", cpp)
+        # Corrected in M1.1-R2: physical mouse up yields positive MouseY; default mapping adds positive pitch.
+        self.assertNotIn("ApplyLookDelta(0.0f, -Value.Get<float>() * MouseLookSensitivity);", cpp)
+        self.assertIn("const float InversionSign = bInvertMouseY ? -1.0f : 1.0f;", cpp)
+        self.assertIn("const float PitchDeltaDegrees = RawMouseY * MouseLookSensitivity * InversionSign;", cpp)
+        self.assertIn("ApplyLookDelta(0.0f, PitchDeltaDegrees);", cpp)
+        self.assertIn("TAOISTWORLD_M11R2_MOUSE_Y_EVENT raw_mouse_y=%.3f bInvertMouseY=%d", cpp)
+        self.assertNotIn("AddPitchInput(", cpp)
+        self.assertNotIn("AddYawInput(", cpp)
         body = cpp.split("void ATaoistWorldPlayerController::ApplyLookDelta", 1)[1].split("void ATaoistWorldPlayerController::HandleLookYaw", 1)[0]
         # The clamp call must cover both directions with MaxLookPitchDegrees.
         self.assertIn("FMath::Clamp(", body)

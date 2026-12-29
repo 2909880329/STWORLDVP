@@ -17,7 +17,7 @@ struct FInputActionValue;
  * M1 player flow: input routing, menu -> walkable courtyard handoff,
  * raycast interaction prompt, and opt-in automated smoke diagnostics.
  */
-UCLASS()
+UCLASS(Config=Game)
 class ATaoistWorldPlayerController : public APlayerController
 {
 	GENERATED_BODY()
@@ -25,6 +25,15 @@ class ATaoistWorldPlayerController : public APlayerController
 public:
 	static constexpr float MouseLookSensitivity = 0.45f;
 	static constexpr float MaxLookPitchDegrees = 85.0f;
+
+	/**
+	 * Configurable vertical look inversion (DefaultGame.ini section:
+	 * [/Script/TaoistWorld.TaoistWorldPlayerController] bInvertMouseY=False).
+	 * false = normal FPS convention: mouse up -> look up.
+	 * true  = inverted: mouse up -> look down. Horizontal look is unaffected.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Config, Category="Input|Mouse Look")
+	bool bInvertMouseY = false;
 
 	ATaoistWorldPlayerController();
 
@@ -55,6 +64,7 @@ private:
 	void TickSmoke(float DeltaSeconds);
 	void RequestSmokeScreenshot(const FString& FileName);
 	void PrepareSmokeCollisionTest(float Now);
+	void LogLookMappingAudit() const;
 
 	void HandleForward(const FInputActionValue& Value);
 	void HandleRight(const FInputActionValue& Value);
@@ -115,11 +125,13 @@ private:
 	bool bSmokeMouseXOk = false;
 	bool bSmokeMouseXLeftOk = false;
 	bool bSmokeMouseYOk = false;
-	bool bSmokeMouseYUpOk = false;
+	bool bSmokeMouseYDownOk = false;
+	bool bSmokeMouseYInvertOk = false;
 	bool bSmokePitchUpperClampOk = false;
 	bool bSmokePitchClampOk = false;
 	bool bSmokeJumpRose = false;
 	bool bSmokeJumpOk = false;
 	bool bSmokeEKeyOk = false;
 	float SmokeJumpStartZ = 0.0f;
+	bool bLookInputDiagnostics = false;
 };

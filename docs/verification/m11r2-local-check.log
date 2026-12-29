@@ -1,0 +1,87 @@
+[OK] R2 artifact exists: docs\verification\m11r2-report.md
+[OK] R2 artifact exists: docs\verification\m11r2-ue-results.txt
+[OK] R2 artifact exists: docs\verification\m11r2-ue-editor-build.log
+[OK] R2 artifact exists: docs\verification\m11r2-ue-package.log
+[OK] R2 artifact exists: docs\verification\m11r2-ue-smoke-gpu.log
+[OK] R2 artifact exists: docs\verification\m11r2-ue-smoke.log
+[OK] R2 artifact exists: docs\verification\m11r2-light-metrics.json
+[OK] 最终 R2 截图存在: m11-menu.png
+[OK] 最终 R2 截图存在: m11-exterior-start.png
+[OK] 最终 R2 截图存在: m11-exterior-walk.png
+[OK] 最终 R2 截图存在: m11-exterior-entrance.png
+[OK] 最终 R2 截图存在: m11-interior-forward.png
+[OK] 最终 R2 截图存在: m11-interior-roof.png
+[OK] 最终 R2 截图存在: m11-interior-toward-door.png
+[OK] PlayerController 可读配置
+[OK] bInvertMouseY 默认 false（正常 FPS 习惯）
+[OK] DefaultGame.ini 配置 bInvertMouseY=False
+[OK] 反转选项只乘垂直轴
+[OK] 默认正号：正 MouseY（物理上移）得到正 pitch delta
+[OK] HandleLookPitch 调用 ApplyLookDelta
+[OK] 旧的写死负号调用已移除
+[OK] 最终 R2 编辑器编译 Result: Succeeded
+[OK] 最终 R2 打包 BUILD SUCCESSFUL / UAT ExitCode=0
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11R2_LOOK_MAPPING_AUDIT total=8 yaw_entries=1 pitch_entries=1 yaw_modifier_count=0 pitch_modifier_count=0
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11R2_MAPPING action=IA_M1_LookYaw key=MouseX modifiers=0 modifier_classes=[] trigger_count=0
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11R2_MAPPING action=IA_M1_LookPitch key=MouseY modifiers=0 modifier_classes=[] trigger_count=0
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11R2_LOOK_CONFIG bInvertMouseY=0 sensitivity=0.450 max_abs_pitch=85.0 legacy_scales_enabled=1 legacy_yaw_scale=2.50 legacy_pitch_scale=-2.50 look_log=0
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11R2_MOUSE_X raw=+40 engine_axis_scale=0.07 sensitivity=0.450 yaw_before=0.00 yaw_after=1.26 expected=+1.26 ok=1
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11R2_MOUSE_X_LEFT raw=-40 yaw_before=0.00 yaw_after=-1.26 expected=-1.26 normal_fps_look_left ok=1
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11R2_MOUSE_Y_EVENT raw_mouse_y=2.800 bInvertMouseY=0 sensitivity=0.450 processed_pitch_delta=1.260 pitch_before=0.000 pitch_after=1.260 applied_pitch_delta=1.260 direction=UP clamped=0
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11R2_MOUSE_Y_UP_INPUT raw_mouse_y=+40 engine_axis_scale=0.07 sensitivity=0.450 pitch_before=0.00 pitch_after=1.26 expected=+1.26 direction=UP normal_fps_look_up ok=1
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11R2_MOUSE_Y_EVENT raw_mouse_y=2.800 bInvertMouseY=1 sensitivity=0.450 processed_pitch_delta=-1.260 pitch_before=0.000 pitch_after=-1.260 applied_pitch_delta=-1.260 direction=DOWN clamped=0
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11R2_MOUSE_Y_INVERT_OPTION raw_mouse_y=+40 bInvertMouseY=1 pitch_before=0.00 pitch_after=-1.26 expected=-1.26 direction=DOWN inverted_ok=1
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11R2_MOUSE_Y_EVENT raw_mouse_y=-2.800 bInvertMouseY=0 sensitivity=0.450 processed_pitch_delta=-1.260 pitch_before=0.000 pitch_after=-1.260 applied_pitch_delta=-1.260 direction=DOWN clamped=0
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11R2_MOUSE_Y_DOWN_INPUT raw_mouse_y=-40 pitch_before=0.00 pitch_after=-1.26 expected=-1.26 direction=DOWN normal_fps_look_down ok=1
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11R2_MOUSE_Y_UPPER_CLAMP raw=+6000 pitch=85.00 limit=85 ok=1
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11R2_MOUSE_Y_LOWER_CLAMP raw=-6000 pitch=-85.00 limit=85 ok=1 combined_clamp_ok=1
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11R2_JUMP_INPUT pressed on_ground=1
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11R2_JUMP_RISE
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11R2_JUMP_LAND
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11R2_EKEY key=E focus=M1_GuideSign toast_empty=0 ok=1
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M1_SMOKE_INTERACTION ok=1 id=M1_GuideSign prompt_empty=0 toast_empty=0
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M1_SMOKE_MOVE_END
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M1_SMOKE_COLLISION
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M1_SMOKE_OK move=1 collision=1 interaction=1
+[OK] m11r2-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11R2_SMOKE_OK move=1 collision=1 interaction=1 mouse_x_right=1 mouse_x_left=1 mouse_y_up=1 mouse_y_down=1 invert_option=1 pitch_clamp=1 jump=1 ekey=1
+[OK] m11r2-ue-smoke-gpu.log 含证据: LogExit: Exiting.
+[OK] m11r2-ue-smoke-gpu.log 无 Error/Fatal/Assertion
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M11R2_LOOK_MAPPING_AUDIT total=8 yaw_entries=1 pitch_entries=1 yaw_modifier_count=0 pitch_modifier_count=0
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M11R2_MAPPING action=IA_M1_LookYaw key=MouseX modifiers=0 modifier_classes=[] trigger_count=0
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M11R2_MAPPING action=IA_M1_LookPitch key=MouseY modifiers=0 modifier_classes=[] trigger_count=0
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M11R2_LOOK_CONFIG bInvertMouseY=0 sensitivity=0.450 max_abs_pitch=85.0 legacy_scales_enabled=1 legacy_yaw_scale=2.50 legacy_pitch_scale=-2.50 look_log=0
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M11R2_MOUSE_X raw=+40 engine_axis_scale=0.07 sensitivity=0.450 yaw_before=0.00 yaw_after=1.26 expected=+1.26 ok=1
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M11R2_MOUSE_X_LEFT raw=-40 yaw_before=0.00 yaw_after=-1.26 expected=-1.26 normal_fps_look_left ok=1
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M11R2_MOUSE_Y_EVENT raw_mouse_y=2.800 bInvertMouseY=0 sensitivity=0.450 processed_pitch_delta=1.260 pitch_before=0.000 pitch_after=1.260 applied_pitch_delta=1.260 direction=UP clamped=0
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M11R2_MOUSE_Y_UP_INPUT raw_mouse_y=+40 engine_axis_scale=0.07 sensitivity=0.450 pitch_before=0.00 pitch_after=1.26 expected=+1.26 direction=UP normal_fps_look_up ok=1
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M11R2_MOUSE_Y_EVENT raw_mouse_y=2.800 bInvertMouseY=1 sensitivity=0.450 processed_pitch_delta=-1.260 pitch_before=0.000 pitch_after=-1.260 applied_pitch_delta=-1.260 direction=DOWN clamped=0
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M11R2_MOUSE_Y_INVERT_OPTION raw_mouse_y=+40 bInvertMouseY=1 pitch_before=0.00 pitch_after=-1.26 expected=-1.26 direction=DOWN inverted_ok=1
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M11R2_MOUSE_Y_EVENT raw_mouse_y=-2.800 bInvertMouseY=0 sensitivity=0.450 processed_pitch_delta=-1.260 pitch_before=0.000 pitch_after=-1.260 applied_pitch_delta=-1.260 direction=DOWN clamped=0
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M11R2_MOUSE_Y_DOWN_INPUT raw_mouse_y=-40 pitch_before=0.00 pitch_after=-1.26 expected=-1.26 direction=DOWN normal_fps_look_down ok=1
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M11R2_MOUSE_Y_UPPER_CLAMP raw=+6000 pitch=85.00 limit=85 ok=1
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M11R2_MOUSE_Y_LOWER_CLAMP raw=-6000 pitch=-85.00 limit=85 ok=1 combined_clamp_ok=1
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M11R2_JUMP_INPUT pressed on_ground=1
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M11R2_JUMP_RISE
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M11R2_JUMP_LAND
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M11R2_EKEY key=E focus=M1_GuideSign toast_empty=0 ok=1
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M1_SMOKE_INTERACTION ok=1 id=M1_GuideSign prompt_empty=0 toast_empty=0
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M1_SMOKE_MOVE_END
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M1_SMOKE_COLLISION
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M1_SMOKE_OK move=1 collision=1 interaction=1
+[OK] m11r2-ue-smoke.log 含证据: TAOISTWORLD_M11R2_SMOKE_OK move=1 collision=1 interaction=1 mouse_x_right=1 mouse_x_left=1 mouse_y_up=1 mouse_y_down=1 invert_option=1 pitch_clamp=1 jump=1 ekey=1
+[OK] m11r2-ue-smoke.log 含证据: LogExit: Exiting.----------------------------------------------------------------------
+Ran 26 tests in 0.099s
+
+OK
+........................................................................ [ 72%]
+............................                                             [100%]
+100 passed in 6.86s
+
+[OK] m11r2-ue-smoke.log 无 Error/Fatal/Assertion
+[OK] 报告诚实标注：真实物理鼠标验证尚未完成，模拟仅辅助
+[OK] 旧 M1.1 报告保留并添加 R2 更正声明
+[RUN] 筹备/M1.1-R2 范围测试: D:\NBxiangmu\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -q
+[OK] 筹备/M1.1-R2 范围测试 exited 0
+[RUN] 后端 + PoC 回归: D:\NBxiangmu\.venv\Scripts\python.exe -X utf8 -m pytest -q
+[OK] 后端 + PoC 回归 exited 0
+[PASS] M1.1-R2 local checks completed
