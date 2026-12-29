@@ -1,52 +1,39 @@
 # TaoistWorld
 
-**当前阶段：M0 工程基线任务已完成，等待负责人确认后才进入 M1。** 仓库中现在只有 M0 允许的最小 UE5 C++ 骨架、`GET /health` 后端骨架与确定性 PoC-01 四柱核心；**没有主菜单、第一人称探索、道观/殿堂/藏经阁场景、道长对话、八字 API/UI、数据库或 LLM 代码**。
+**当前阶段：M1 可走动灰盒已完成实现与自动冒烟，等待负责人确认 M1 门禁后才进入 M2。** 现在可以运行 Windows 打包版：主菜单 → 第一人称前院灰盒 → 沿石板路走到三清殿空壳入口 → 准星对准导览牌按 E 看到提示/响应。没有道长对话、上香、藏经阁陈设、八字 UI、数据库或 LLM。
 
 ## 当前状态
 
 | 项目 | 状态 |
 |---|---|
-| 计划与门禁决定 | 计划 v0.1 已获“确认”；ENV-01/PoC-01 通过后负责人指示继续，记录见 [approval-record.md](docs/planning/approval-record.md) 与 [M0 启动门禁](docs/planning/gate-decision-m0-start.md) |
-| ENV-01 工具链 | 通过：Python 3.12.10 `.venv`；VS Community 2022 17.14.47（Game/Desktop C++）；MSVC 19.44.35230；Windows SDK 10.0.26100.0；CMake 3.31.6；UE 5.9.0 在 `D:\UE\UE_5.9`。见 [ENV-01 记录](docs/verification/env-01-toolchain.md) |
-| PoC-01 四柱核心 | 技术验证通过：74 项通过；2,412 个节令核对。见 [PoC 验证报告](docs/verification/poc-01-report.md) |
-| **M0 工程基线** | **任务完成、待确认**：100 项自动化测试通过（PoC 74 + M0 配置/API 26）；UE 编辑器目标编译、Windows Development 打包、打包客户端启动并干净退出（退出码 0）；实际回环 API `/health` 200、404 JSON 错误信封。见 [M0 阶段报告](docs/verification/m0-report.md) |
-| GitHub | 已推送到公开仓库 [2909880329/STWORLDVP](https://github.com/2909880329/STWORLDVP)；首个基线 `76ce1116`；提交身份使用 GitHub noreply 的 repo-local 配置；许可证未选定，**未添加 LICENSE**。见 [D-15 记录](docs/planning/d15-repository-record.md) |
-| M1+ | **未开始**：需负责人确认 M0 结果后再进入 M1 可走动场景 |
+| 计划与审批 | v0.1 已获“确认”；负责人逐次指示“继续”，当前已从 M0 推进到 M1。见 [审批记录](docs/planning/approval-record.md)、[M0 门禁](docs/planning/gate-decision-m0-start.md) |
+| ENV-01 / PoC-01 | 通过；工具链与确定性四柱验证证据见 [ENV-01](docs/verification/env-01-toolchain.md)、[PoC-01](docs/verification/poc-01-report.md) |
+| **M1 可走动场景** | **实现完成、自动冒烟通过、待负责人确认**：C++ 原生 UMG 主菜单（进入/画质/退出）、Enhanced Input 第一人称控制、34 块运行时灰盒前院/路径/围墙/三清殿空壳/门洞、射线焦点/HUD 提示/E 交互、双方向光照。真实打包版 DX12 与 null RHI 均运行/退出码 0，日志 `TAOISTWORLD_M1_SMOKE_OK move=1 collision=1 interaction=1`；见 [M1 报告](docs/verification/m1-report.md) |
+| GitHub | 公开仓库 [2909880329/STWORLDVP](https://github.com/2909880329/STWORLDVP)；M0 最新基线 `58dbf11`，M1 交付提交见远端当前 `main`；许可证未定，**无 LICENSE** |
+| M2+ | **未开始**：需确认 M1 门禁后才进入下一阶段 |
 
-完整门禁索引：[gate-status.md](docs/verification/gate-status.md)。
+门禁索引：[gate-status.md](docs/verification/gate-status.md)。
 
-## M0 实际交付
+## M1 实际交付
 
-- **UE 客户端骨架**：`client/Unreal/TaoistWorld/TaoistWorld.uproject`（一个 Runtime 模块 + 最小 `UTaoistWorldGameInstance` 诊断退出开关。默认地图为引擎自带空白 `/Engine/Maps/Entry`，不是游戏关卡；M0 无玩法/输入/资产）。编译 `Result: Succeeded`；`BuildCookRun` 输出 `BUILD SUCCESSFUL`（约 350 s）；打包客户端 `D:\Dev\TaoistWorld-M0-Build\Windows\TaoistWorld.exe` 两次实跑退出码 0（含 null RHI 与正常 DX12）。详见 [UE 客户端说明](client/Unreal/TaoistWorld/README.md) 与 [M0 报告](docs/verification/m0-report.md)。
-- **后端 M0 骨架**：`server/src/taoistworld/` 下提供 FastAPI `create_app()`、唯一业务端点 `GET /health`、分层环境配置与 `.env.example`、字段白名单 JSON 日志、请求 ID、统一错误信封（404/405/422/500）。契约 [m0-health.openapi.json](docs/architecture/contracts/m0-health.openapi.json)；无业务路由、数据库、认证或 LLM。
-- **测试与脚本**：`server/tests/` 新增 26 项配置/API/日志/错误测试，均通过；一键检查 [tools/check_m0.py](tools/check_m0.py) 实跑成功（[m0-local-check.log](docs/verification/m0-local-check.log)）；原样全量测试输出 [m0-pytest.raw.txt](docs/verification/m0-pytest.raw.txt)（`100 passed in 7.46s`）；真实 API 回环证据 [m0-api-smoke.txt](docs/verification/m0-api-smoke.txt)。
-- **数据/契约治理**：已建立 [contracts/](docs/architecture/contracts/README.md) 与 [data-dictionary/](docs/architecture/data-dictionary/README.md) 入口，未超出 M0 建表或冻结业务接口。
-- 已知非阻断现象：M0 空白引擎地图启动日志有 `LogEnhancedInput ... Null player input`（因尚无玩家/输入系统），进程仍正常退出 0；不作为输入/玩法验收，M1 自己创建玩家和地图后再评估。
+- **打包运行入口（仓库外产物）**：`D:\Dev\TaoistWorld-M1-Build\Windows\TaoistWorld.exe`。人工操作：主菜单鼠标点按钮，世界中 WASD 移动、鼠标环视、Space 跳跃、E 对导览牌交互。生产源码/说明见 [客户端 README](client/Unreal/TaoistWorld/README.md)。
+- **真实截图（游戏内捕获，含 UI）**：
+  - [主菜单](docs/verification/m1-screenshots/m1-menu.png)
+  - [庭院入场：石板路/门洞/牌匾/灯笼柱](docs/verification/m1-screenshots/m1-courtyard-approach.png)
+  - [入口空壳内部](docs/verification/m1-screenshots/m1-hall-approach.png)
+- **自动验证结果**：最终编辑器编译退出码 0 `Result: Succeeded`；BuildCookRun `BUILD SUCCESSFUL`（167.35 s，退出码 0）；打包版 headless 与 DX12 均退出码 0；W 注入经 Enhanced Input 使角色由 X=−700 前进至 X≈975–979（1675–1679 cm）；朝实墙继续 W 停在 X≈996（位移约 146 cm）；相机瞄准导览牌得到 `id=M1_GuideSign`、非空 prompt 与 toast。最终两份冒烟日志 `Error:`=0、`Fatal error`=0。材料：[m1-ue-smoke-gpu.log](docs/verification/m1-ue-smoke-gpu.log)、[m1-ue-smoke.log](docs/verification/m1-ue-smoke.log)、[m1-ue-results.txt](docs/verification/m1-ue-results.txt)。
+- **已知自动覆盖边界**：真实人工鼠标点菜单/画质/退出、鼠标环视方向与灵敏度、Space 跳跃手感、A/S/D 连续体验、画质持久化没有由自动冒烟完全覆盖，需负责人实机确认。场景为低细节灰盒、空壳殿堂、无天空/音频/正式陈设，不冒称美术成品或 MVP-03/04 通过。
+- **未提前做 M2+**：无道长 NPC/对话、香炉/上香、藏经阁/书架/书架交互、八字表单/API/报告、数据库、账号/LLM。
 
-## 需要负责人确认
+## 最近门禁与复跑
 
-1. **M0 门禁**：确认以上工程基线结果，授权进入 M1“可走动场景”。M1 才做主菜单、第一人称移动/视角/碰撞、小型道观灰盒与通用交互提示；不提前做对话/八字/持久化。
-2. **D-15 收尾**：确认或修改当前 repo-local 提交身份，明确许可证（可暂不添加开源许可证、保留所有权利）；这不阻断 M0 结果审阅，但须保持透明。
-
-## 复跑
-
-```powershell
-cd D:\NBxiangmu
-# 一键 M0 检查（autotests + 真实编译/打包/启动/API 证据标记）
-.\.venv\Scripts\python.exe -X utf8 .\tools\check_m0.py
-
-# 后端 + PoC 全量测试（100 项；当前结果 100 passed in 7.46s）
-cd D:\NBxiangmu\server
-..\.venv\Scripts\python.exe -X utf8 -m pytest -v --durations=8
-
-# 本地 API（只绑定回环）
-..\.venv\Scripts\python.exe -X utf8 -m uvicorn taoistworld.main:app --app-dir src --host 127.0.0.1 --port 8000 --no-access-log
-```
-
-UE 编译/打包/运行命令见 [client/Unreal/TaoistWorld/README.md](client/Unreal/TaoistWorld/README.md) 与 [M0 阶段报告](docs/verification/m0-report.md)；环境/依赖锁定：[server/requirements.lock](server/requirements.lock)、[server/README.md](server/README.md)。
+- 负责人人工验收入口：启动上述 `TaoistWorld.exe`，按主菜单提示试进入/画质/退出，进入后试 WASD、鼠标、Space、E 与走到门洞。详细待确认项见 [M1 报告 §3](docs/verification/m1-report.md)。
+- 一键 M1 检查（源码/证据标记/范围守卫 + 筹备/后端回归）：`tools/check_m1.py`，结果 `docs/verification/m1-local-check.log`（本轮实跑）。
+- 后端/PoC 全量测试：`cd server; ..\.venv\Scripts\python.exe -X utf8 -m pytest -v --durations=8`；M0 已验证 `100 passed`，M1 只改客户端，最终回归结果见 M1 报告。
+- 自动冒烟与编译/打包命令、AndroidFileServer 自动配置副作用说明见 [客户端 README](client/Unreal/TaoistWorld/README.md) 与 [M1 报告](docs/verification/m1-report.md)。
 
 ## 历史交付索引
 
 - 计划：[《MVP 开发实施计划 v0.1》Word](docs/planning/MVP开发实施计划_v0.1_待确认.docx) / [PDF](docs/planning/MVP开发实施计划_v0.1_待确认.pdf) / [Markdown](docs/planning/MVP开发实施计划_v0.1_待确认.md)；[需求分析与追踪矩阵](docs/requirements/需求分析与追踪矩阵.md)。
-- 证据：[ENV-01](docs/verification/env-01-toolchain.md)、[PoC-01](docs/verification/poc-01-report.md)、[M0](docs/verification/m0-report.md)、[阶段 0 筹备验证](docs/verification/prep-test-report.md)、[初始环境快照](docs/verification/environment-audit.json)、[来源文档清单](docs/verification/source-document-manifest.json)。
-- 以上筹备/环境/PoC/M0 证据均**不等于** MVP-01～14 玩法验收通过；未开始 M1+。
+- 证据：[M0 阶段报告](docs/verification/m0-report.md)（100 项后端/PoC 测试、`/health` API、UE 最小编译/打包/启动基线）；[ENV-01](docs/verification/env-01-toolchain.md)、[PoC-01](docs/verification/poc-01-report.md)、[阶段 0 筹备验证](docs/verification/prep-test-report.md)。
+- 以上证据均不等于完整 MVP-01～14 通过；M1 的 MVP-01/02 以负责人门禁确认为准，M2+ 未开始。

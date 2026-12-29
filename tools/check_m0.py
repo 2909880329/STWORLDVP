@@ -60,11 +60,9 @@ def main() -> None:
         text = (ROOT / relative).read_text(encoding="utf-8")
         require(marker in text, f"{message} ({relative})")
 
-    # Scope guard: M0 must not expose any business API or game feature module.
+    # The M0 /health contract is still the only business API after M1 (M1 is client-only).
     schema = __import__("json").loads((ROOT / "docs/architecture/contracts/m0-health.openapi.json").read_text(encoding="utf-8"))
-    require(set(schema["paths"]) == {"/health"}, "M0 OpenAPI 仅包含 /health")
-    client_source = ROOT / "client" / "Unreal" / "TaoistWorld" / "Source" / "TaoistWorld"
-    require(not any("firstperson" in p.name.lower() or "bazi" in p.name.lower() for p in client_source.glob("*")), "M0 客户端未提前实现 M1+ 模块")
+    require(set(schema["paths"]) == {"/health"}, "公开 API 契约仍只有 /health，M1 没有新增业务端点")
 
     run("筹备/范围检查", [sys.executable, "-X", "utf8", "-m", "unittest", "discover", "-s", "tests", "-q"], ROOT)
     run("后端 + PoC 自动化测试", [sys.executable, "-X", "utf8", "-m", "pytest", "-q"], ROOT / "server")

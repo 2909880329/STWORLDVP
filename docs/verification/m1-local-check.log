@@ -1,0 +1,58 @@
+python.exe : ----------------------------------------------------------------------
+所在位置 行:25 字符: 1
++ & 'D:\NBxiangmu\.venv\Scripts\python.exe' -X utf8 'D:\NBxiangmu\tools ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (---------------...---------------:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Ran 17 tests in 0.151s
+
+OK
+........................................................................ [ 72%]
+............................                                             [100%]
+100 passed in 7.13s
+[OK] M1 artifact exists: client\Unreal\TaoistWorld\Source\TaoistWorld\M1\TaoistWorldGameMode.cpp
+[OK] M1 artifact exists: client\Unreal\TaoistWorld\Source\TaoistWorld\M1\TaoistWorldFirstPersonCharacter.cpp
+[OK] M1 artifact exists: client\Unreal\TaoistWorld\Source\TaoistWorld\M1\TaoistWorldPlayerController.cpp
+[OK] M1 artifact exists: client\Unreal\TaoistWorld\Source\TaoistWorld\UI\TaoistWorldMainMenuWidget.cpp
+[OK] M1 artifact exists: client\Unreal\TaoistWorld\Source\TaoistWorld\UI\TaoistWorldHudWidget.cpp
+[OK] M1 artifact exists: client\Unreal\TaoistWorld\Source\TaoistWorld\World\TaoistWorldYard.cpp
+[OK] M1 artifact exists: client\Unreal\TaoistWorld\Source\TaoistWorld\World\TaoistWorldInteractable.cpp
+[OK] M1 artifact exists: docs\verification\m1-report.md
+[OK] M1 artifact exists: docs\verification\m1-ue-results.txt
+[OK] M1 rendered screenshot exists: m1-menu.png
+[OK] M1 rendered screenshot exists: m1-courtyard-approach.png
+[OK] M1 rendered screenshot exists: m1-hall-approach.png
+[OK] 最终 M1 编辑器目标编译 Result: Succeeded
+[OK] 最终 M1 Windows Development 打包 BUILD SUCCESSFUL
+[OK] 最终 M1 UAT 退出码 0
+[OK] m1-ue-smoke.log 含证据标记: TAOISTWORLD_M1_INPUT_BOUND component=EnhancedInputComponent actions=6
+[OK] m1-ue-smoke.log 含证据标记: TAOISTWORLD_M1_INPUT_CONTEXT_ADDED ok=1
+[OK] m1-ue-smoke.log 含证据标记: TAOISTWORLD_M1_MENU_CREATED ok=1 blocks=34 guide_sign=1
+[OK] m1-ue-smoke.log 含证据标记: TAOISTWORLD_M1_ENTER_WORLD active=1
+[OK] m1-ue-smoke.log 含证据标记: TAOISTWORLD_M1_SMOKE_INTERACTION ok=1 id=M1_GuideSign prompt_empty=0 toast_empty=0
+[OK] m1-ue-smoke.log 含证据标记: TAOISTWORLD_M1_SMOKE_MOVE_END
+[OK] m1-ue-smoke.log 含证据标记: TAOISTWORLD_M1_SMOKE_COLLISION
+[OK] m1-ue-smoke.log 含证据标记: TAOISTWORLD_M1_SMOKE_OK move=1 collision=1 interaction=1
+[OK] m1-ue-smoke.log 含证据标记: LogExit: Exiting.
+[OK] m1-ue-smoke.log 最终运行无 Error/Fatal
+[OK] m1-ue-smoke-gpu.log 含证据标记: TAOISTWORLD_M1_INPUT_BOUND component=EnhancedInputComponent actions=6
+[OK] m1-ue-smoke-gpu.log 含证据标记: TAOISTWORLD_M1_INPUT_CONTEXT_ADDED ok=1
+[OK] m1-ue-smoke-gpu.log 含证据标记: TAOISTWORLD_M1_MENU_CREATED ok=1 blocks=34 guide_sign=1
+[OK] m1-ue-smoke-gpu.log 含证据标记: TAOISTWORLD_M1_ENTER_WORLD active=1
+[OK] m1-ue-smoke-gpu.log 含证据标记: TAOISTWORLD_M1_SMOKE_INTERACTION ok=1 id=M1_GuideSign prompt_empty=0 toast_empty=0
+[OK] m1-ue-smoke-gpu.log 含证据标记: TAOISTWORLD_M1_SMOKE_MOVE_END
+[OK] m1-ue-smoke-gpu.log 含证据标记: TAOISTWORLD_M1_SMOKE_COLLISION
+[OK] m1-ue-smoke-gpu.log 含证据标记: TAOISTWORLD_M1_SMOKE_OK move=1 collision=1 interaction=1
+[OK] m1-ue-smoke-gpu.log 含证据标记: LogExit: Exiting.
+[OK] m1-ue-smoke-gpu.log 最终运行无 Error/Fatal
+[OK] DX12 行走距离检查 ok=1
+[OK] DX12 墙体碰撞检查 ok=1
+[OK] M1 未新增业务 API，契约仍只有 /health
+[OK] M1 源码未新增 M2/M3 目录
+[OK] M1 未提前实现对话/上香/八字/存档/物品栏/数据库
+[RUN] 筹备/M1 范围测试: D:\NBxiangmu\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -q
+[OK] 筹备/M1 范围测试 exited 0
+[RUN] 后端 + PoC 回归: D:\NBxiangmu\.venv\Scripts\python.exe -X utf8 -m pytest -q
+[OK] 后端 + PoC 回归 exited 0
+[PASS] M1 local checks completed

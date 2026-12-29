@@ -1,0 +1,36 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" TaoistWorldEditor Win64 Development -Project="D:\NBxiangmu\client\Unreal\TaoistWorld\TaoistWorld.uproject" -WaitMutex -NoHotReload
+Log file: C:\Users\<local-user>\AppData\Local\UnrealBuildTool\Log.txt
+Determining max actions to execute in parallel (6 physical cores, 12 logical cores)
+  Executing up to 6 processes, one per physical core
+  Requested 1.5 GB memory per action, 7.95 GB available: limiting max parallel actions to 5
+UbaServer - Listening on 0.0.0.0:1345
+Warning: Plugin 'Fab' does not list plugin 'ToolsetRegistry' as a dependency, but module 'FabToolset' depends on module 'ToolsetRegistry'.
+UHT compiled-in object format Default
+UHT processed TaoistWorldEditor in 18.1422873 seconds (0 generated files written)
+Building TaoistWorldEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\ue\UE_5.9\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35230 toolchain (D:\Dev\VS2022\Community\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 9 action(s)
+  CPU 6 physical cores, 12 logical cores
+  Memory 31.79 GB physical, 34.85 GB/79.79 GB committed
+  UBA Storage capacity 40 GB
+[1/9] Compile [x64] TaoistWorldGameMode.cpp
+[2/9] Compile [x64] TaoistWorldInteractable.cpp
+[3/9] Compile [x64] Module.TaoistWorld.gen.cpp
+[4/9] Compile [x64] TaoistWorldMainMenuWidget.cpp
+[5/9] Compile [x64] TaoistWorldYard.cpp
+[6/9] Compile [x64] TaoistWorldPlayerController.cpp
+[7/9] Link [x64] UnrealEditor-TaoistWorld.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ D:/NBxiangmu/client/Unreal/TaoistWorld/Intermediate/Build/Win64/x64/UnrealEditor/Development/TaoistWorld/UnrealEditor-TaoistWorld.lib ﾺￍﾶￔￏ￳ D:/NBxiangmu/client/Unreal/TaoistWorld/Intermediate/Build/Win64/x64/UnrealEditor/Development/TaoistWorld/UnrealEditor-TaoistWorld.exp
+[8/9] Link [x64] UnrealEditor-TaoistWorld.dll
+[9/9] WriteMetadata TaoistWorldEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 13.27 seconds
+Output binary: D:\ue\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Trace written to file C:\Users\<local-user>\AppData\Local\UnrealBuildTool\Trace.uba with size 13.6kb

@@ -1,0 +1,10 @@
+M1 UE editor build: exit=0; Result: Succeeded; log=docs/verification/m1-ue-editor-build.log
+M1 UE package: exit=0; BUILD SUCCESSFUL; BuildCookRun time=167.35 s; AutomationTool exiting with ExitCode=0 (Success); log=docs/verification/m1-ue-package.log
+M1 packaged smoke headless (nullrhi): packaged_m1_nullrhi_exit=0; menu created ok=1 blocks=34 guide_sign=1; input component EnhancedInputComponent actions=6 context ok=1; interaction ok=1 M1_GuideSign prompt_empty=0 toast_empty=0; move from (-700,0,98.2) to (978.8,0,98.1) distance=1678.8 ok=1; collision end=(996.0,-300.0,92.2) delta=146.0 ok=1; TAOISTWORLD_M1_SMOKE_OK move=1 collision=1 interaction=1; LogExit: Exiting.; log=docs/verification/m1-ue-smoke.log
+M1 packaged smoke rendered (DX12, 2560x1440 screenshots): packaged_m1_gpu_exit=0; interaction ok=1; move to (975.0,0,98.2) distance=1675.0 ok=1; collision end=(995.8,-300.0,92.2) delta=145.8 ok=1; TAOISTWORLD_M1_SMOKE_OK move=1 collision=1 interaction=1; Error:=0; Fatal error=0; log=docs/verification/m1-ue-smoke-gpu.log
+Archive: D:\Dev\TaoistWorld-M1-Build (outside repo; rebuilt after final source change). Interactive launch: Windows\TaoistWorld.exe (no smoke switch). Automated smoke adds -M1SmokeExit; optional -M1ScreenshotDir=<dir>.
+Screenshots (captured by the running packaged game via FScreenshotRequest; UI included):
+  docs/verification/m1-screenshots/m1-menu.png 2560x1440 401403 bytes sha256=7e8d9a2e9798af6e0fb6bc04d1a007b4905e1ca889ecb79cfc5466b54f698f41
+  docs/verification/m1-screenshots/m1-courtyard-approach.png 2560x1440 2873962 bytes sha256=055380a8f57c23d83fb569db488db2305ed061efa00dd97d82d08cf86e60284f
+  docs/verification/m1-screenshots/m1-hall-approach.png 2560x1440 2536510 bytes sha256=4d7901b5b6d478a0d80af5bc05737f3d2a8139dd3c5d762ef70b6c789b77ee5f
+Automated coverage boundary: smoke simulates W through Enhanced Input, verifies movement, wall collision, raycast focus/prompt/response, menu->gameplay handoff and clean exit. Actual OS mouse clicks, free mouse look, Space jump feel and quality persistence were not exercised by the automated script and remain for owner manual check at the M1 gate.

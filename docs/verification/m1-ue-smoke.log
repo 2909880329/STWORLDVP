@@ -1,0 +1,899 @@
+LogWindows: Failed to load 'aqProf.dll' (GetLastError=126)
+LogWindows: File 'aqProf.dll' does not exist
+LogProfilingDebugging: Loading WinPixEventRuntime.dll for PIX profiling (from ../../../Engine/Binaries/ThirdParty/Windows/WinPixEventRuntime/x64).
+LogWindows: Failed to load 'VtuneApi.dll' (GetLastError=126)
+LogWindows: File 'VtuneApi.dll' does not exist
+LogWindows: Failed to load 'VtuneApi32e.dll' (GetLastError=126)
+LogWindows: File 'VtuneApi32e.dll' does not exist
+LogWindows: Enabling Tpause support
+LogWindows: Custom abort handler registered for crash reporting.
+LogInit: Running DelayedAutoRegister Phase StartOfEnginePreInit
+LogCore: Display: UTS: The Unreal Trace Server binary is not available ('../../../Engine/Binaries/Win64/UnrealTraceServer.exe')
+LogTrace: Initializing trace...
+LogTrace: Finished trace initialization.
+LogCsvProfiler: Display: Metadata set : platform="Windows"
+LogCsvProfiler: Display: Metadata set : config="Development"
+LogCsvProfiler: Display: Metadata set : buildversion="++UE5+Release-5.9-CL-61469031"
+LogCsvProfiler: Display: Metadata set : engineversion="5.9.0-61469031+++UE5+Release-5.9"
+LogCsvProfiler: Display: Metadata set : enginereleaseversion="5.9.0"
+LogCsvProfiler: Display: Metadata set : os="Windows 11 (26H2) [10.0.26300.10248] "
+LogCsvProfiler: Display: Metadata set : cpu="GenuineIntel|12th Gen Intel(R) Core(TM) i5-12490F"
+LogCsvProfiler: Display: Metadata set : pgoenabled="0"
+LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
+LogCsvProfiler: Display: Metadata set : ltoenabled="0"
+LogCsvProfiler: Display: Metadata set : asan="0"
+LogCsvProfiler: Display: Metadata set : mergedmodules="0"
+LogCsvProfiler: Display: Metadata set : compacttset="0"
+LogCsvProfiler: Display: Metadata set : commandline="" TaoistWorld -M1SmokeExit -unattended -nullrhi -nosplash -nosound -stdout -FullStdOutLogOutput -NoLogTimes""
+LogCsvProfiler: Display: Metadata set : loginid="2be69f2a469f4db3ccb28a9e82b20706"
+LogCsvProfiler: Display: Metadata set : llm="0"
+LogPakFile: Initializing PakPlatformFile
+LogIoDispatcher: Display: Mounted container '../../../TaoistWorld/Content/Paks/global.utoc', Id='ffffffffffffffff', Order=0, Slot=0, Options=(None), Flags=(), HasSoftRefs=False
+LogPakFile: Display: Initialized I/O dispatcher file backend. Mounted the global container: ../../../TaoistWorld/Content/Paks/global.utoc
+LogPakFile: Display: Found Pak file ../../../TaoistWorld/Content/Paks/TaoistWorld-Windows.pak attempting to mount.
+LogPakFile: Display: Mounting pak file ../../../TaoistWorld/Content/Paks/TaoistWorld-Windows.pak.
+LogIoDispatcher: Display: Mounted container '../../../TaoistWorld/Content/Paks/TaoistWorld-Windows.utoc', Id='67eb1accb51cca25', Order=4, Slot=0, Options=(None), Flags=(Compressed|Indexed), HasSoftRefs=False
+LogFilePackageStore: Mounting container: Id=67eb1accb51cca25, Order=4, NumPackages=536
+LogPakFile: Display: Mounted IoStore container "../../../TaoistWorld/Content/Paks/TaoistWorld-Windows.utoc"
+LogPakFile: Display: Mounted Pak file '../../../TaoistWorld/Content/Paks/TaoistWorld-Windows.pak', mount point: '../../../'
+LogCsvProfiler: Display: Metadata set : zenstreaming="0"
+LogInit: Running DelayedAutoRegister Phase FileSystemReady
+LogInit: Running DelayedAutoRegister Phase TaskGraphSystemReady
+LogStats: Stats thread started at 0.793168
+LogInit: Running DelayedAutoRegister Phase StatSystemReady
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+LogICUInternationalization: OS requested locale 'zh-CN' is not supported. Using the OS requested language of 'zh-CN' as the locale.
+LogICUInternationalization: ICU TimeZone Detection - Raw Offset: +8:00, Platform Override: ''
+LogInit: Session CrashGUID >====================================================
+         Session CrashGUID >   UECC-Windows-DA4EE7FD49BB075B312638AB1F9CD100
+         Session CrashGUID >====================================================
+LogConfig: No local boot hotfix file found at: [../../../TaoistWorld/Saved/PersistentDownloadDir/HotfixForNextBoot.txt]
+LogInit: Running DelayedAutoRegister Phase IniSystemReady
+LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+LogPluginManager: Mounting Engine plugin Paper2D
+LogPluginManager: Mounting Engine plugin AISupport
+LogPluginManager: Mounting Engine plugin EnvironmentQueryEditor
+LogPluginManager: Mounting Engine plugin ACLPlugin
+LogAssetRegistry: Premade AssetRegistry loaded from '../../../TaoistWorld/AssetRegistry.bin'.
+LogPluginManager: Mounting Engine plugin AnimationData
+LogPluginManager: Mounting Engine plugin AnimatorKit
+LogPluginManager: Mounting Engine plugin BlendStack
+LogPluginManager: Mounting Engine plugin ControlRigModules
+LogPluginManager: Mounting Engine plugin ControlRigSpline
+LogPluginManager: Mounting Engine plugin ControlRig
+LogPluginManager: Mounting Engine plugin DeformerGraph
+LogPluginManager: Mounting Engine plugin EaseCurveTool
+LogPluginManager: Mounting Engine plugin GameplayInsights
+LogPluginManager: Mounting Engine plugin IKRig
+LogPluginManager: Mounting Engine plugin PhysicsControl
+LogPluginManager: Mounting Engine plugin RigLogic
+LogPluginManager: Mounting Engine plugin SkeletalMeshModelingTools
+LogPluginManager: Mounting Engine plugin TweeningUtils
+LogPluginManager: Mounting Engine plugin AudioInsightsRuntime
+LogPluginManager: Mounting Engine plugin AudioInsights
+LogPluginManager: Mounting Engine plugin AudioModulationInsights
+LogPluginManager: Mounting Engine plugin BaseMaterial
+LogPluginManager: Mounting Engine plugin Bridge
+LogPluginManager: Mounting Engine plugin CameraShakePreviewer
+LogPluginManager: Mounting Engine plugin EngineCameras
+LogPluginManager: Mounting Engine plugin GameplayCameras
+LogPluginManager: Mounting Engine plugin ChaosClothAssetDataflowNodes
+LogPluginManager: Mounting Engine plugin ChaosClothAssetEditorCore
+LogPluginManager: Mounting Engine plugin ChaosClothAsset
+LogPluginManager: Mounting Engine plugin ChaosCloth
+LogPluginManager: Mounting Engine plugin ChaosVD
+LogPluginManager: Mounting Engine plugin CompositeCore
+LogPluginManager: Mounting Engine plugin OpenColorIO
+LogPluginManager: Mounting Engine plugin OodleNetwork
+LogPluginManager: Mounting Engine plugin Dataflow
+LogPluginManager: Mounting Engine plugin AnimationSharing
+LogPluginManager: Mounting Engine plugin ConcertMain
+LogPluginManager: Mounting Engine plugin ConcertSyncClient
+LogPluginManager: Mounting Engine plugin ConcertSyncCore
+LogPluginManager: Mounting Engine plugin ConcertSharedSlate
+LogPluginManager: Mounting Engine plugin DumpGPUServices
+LogPluginManager: Mounting Engine plugin NamingTokens
+LogPluginManager: Mounting Engine plugin PixWinPlugin
+LogPluginManager: Mounting Engine plugin PluginUtils
+LogPluginManager: Mounting Engine plugin ProjectLauncher
+LogPluginManager: Mounting Engine plugin PropertyAccessNode
+LogPluginManager: Mounting Engine plugin RenderDocPlugin
+LogPluginManager: Mounting Engine plugin FileSandbox
+LogPluginManager: Mounting Engine plugin UObjectPlugin
+LogPluginManager: Mounting Engine plugin AssetManagerEditor
+LogPluginManager: Mounting Engine plugin AssetReferenceRestrictions
+LogPluginManager: Mounting Engine plugin BlueprintHeaderView
+LogPluginManager: Mounting Engine plugin BlueprintMaterialTextureNodes
+LogPluginManager: Mounting Engine plugin ColorGrading
+LogPluginManager: Mounting Engine plugin ConsoleVariables
+LogPluginManager: Mounting Engine plugin ContentBrowserAssetDataSource
+LogPluginManager: Mounting Engine plugin CurveEditorTools
+LogPluginManager: Mounting Engine plugin DataValidation
+LogPluginManager: Mounting Engine plugin EditorScriptingUtilities
+LogPluginManager: Mounting Engine plugin EngineAssetDefinitions
+LogPluginManager: Mounting Engine plugin FacialAnimation
+LogPluginManager: Mounting Engine plugin GPUReshapeEditor
+LogPluginManager: Mounting Engine plugin GameplayTagsEditor
+LogPluginManager: Mounting Engine plugin GeometryMode
+LogPluginManager: Mounting Engine plugin MaterialAssetWizard
+LogPluginManager: Mounting Engine plugin LightMixer
+LogPluginManager: Mounting Engine plugin ObjectMixer
+LogPluginManager: Mounting Engine plugin ProxyLODPlugin
+LogPluginManager: Mounting Engine plugin SequencerAnimTools
+LogPluginManager: Mounting Engine plugin SpeedTreeImporter
+LogPluginManager: Mounting Engine plugin UMGWidgetPreview
+LogPluginManager: Mounting Engine plugin UVEditor
+LogPluginManager: Mounting Engine plugin EnhancedInput
+LogPluginManager: Mounting Engine plugin DatasmithContent
+LogPluginManager: Mounting Engine plugin GLTFExporter
+LogPluginManager: Mounting Engine plugin VariantManagerContent
+LogPluginManager: Mounting Engine plugin VariantManager
+LogPluginManager: Mounting Engine plugin AIAssistant
+LogPluginManager: Mounting Engine plugin AgentCapability
+LogPluginManager: Mounting Engine plugin Scribble
+LogPluginManager: Mounting Engine plugin AutomationUtils
+LogPluginManager: Mounting Engine plugin BackChannel
+LogPluginManager: Mounting Engine plugin Buoyancy
+LogPluginManager: Mounting Engine plugin ChaosCaching
+LogPluginManager: Mounting Engine plugin ChaosEditor
+LogPluginManager: Mounting Engine plugin ChaosNiagara
+LogPluginManager: Mounting Engine plugin ChaosSolverPlugin
+LogPluginManager: Mounting Engine plugin ChaosUserDataPT
+LogPluginManager: Mounting Engine plugin CharacterAI
+LogPluginManager: Mounting Engine plugin CommonConversation
+LogPluginManager: Mounting Engine plugin ControlRigPhysics
+LogPluginManager: Mounting Engine plugin DebugDraw
+LogPluginManager: Mounting Engine plugin EditorDataStorageFeatures
+LogPluginManager: Mounting Engine plugin EditorDataStorage
+LogPluginManager: Mounting Engine plugin EditorPerformance
+LogPluginManager: Mounting Engine plugin EditorTRSGizmo
+LogPluginManager: Mounting Engine plugin Fracture
+LogPluginManager: Mounting Engine plugin FullBodyIK
+LogPluginManager: Mounting Engine plugin GeometryCollectionPlugin
+LogPluginManager: Mounting Engine plugin GeometryDataflow
+LogPluginManager: Mounting Engine plugin GizmoFramework
+LogPluginManager: Mounting Engine plugin GlobalConfigurationData
+LogPluginManager: Mounting Engine plugin GraphDsl
+LogPluginManager: Mounting Engine plugin InterchangeAxfAssets
+LogPluginManager: Mounting Engine plugin Landmass
+LogPluginManager: Mounting Engine plugin LevelSequenceNavigatorBridge
+LogPluginManager: Mounting Engine plugin LocalizableMessage
+LogPluginManager: Mounting Engine plugin LoreSourceControl
+LogPluginManager: Mounting Engine plugin MeshResizing
+LogPluginManager: Mounting Engine plugin ModelContextProtocol
+LogPluginManager: Mounting Engine plugin NFORDenoise
+LogPluginManager: Mounting Engine plugin PlanarCut
+LogPluginManager: Mounting Engine plugin PlatformCrypto
+LogPluginManager: Mounting Engine plugin PythonScriptPlugin
+LogPluginManager: Mounting Engine plugin RuntimeTelemetry
+LogPluginManager: Mounting Engine plugin SequenceNavigator
+LogPluginManager: Mounting Engine plugin SlateDebugger
+LogPluginManager: Mounting Engine plugin SlateIM
+LogPluginManager: Mounting Engine plugin ToolPresets
+LogPluginManager: Mounting Engine plugin ToolsetRegistry
+LogPluginManager: Mounting Engine plugin AIModuleToolset
+LogPluginManager: Mounting Engine plugin AgentPluginToolset
+LogPluginManager: Mounting Engine plugin AllToolsets
+LogPluginManager: Mounting Engine plugin AnimBlueprintToolset
+LogPluginManager: Mounting Engine plugin AnimationAssistantToolset
+LogPluginManager: Mounting Engine plugin AutomationTestToolset
+LogPluginManager: Mounting Engine plugin BlueprintToolsets
+LogPluginManager: Mounting Engine plugin ChaosClothAssetToolset
+LogPluginManager: Mounting Engine plugin CheatsToolset
+LogPluginManager: Mounting Engine plugin CommonUIToolset
+LogPluginManager: Mounting Engine plugin ConfigSettingsToolset
+LogPluginManager: Mounting Engine plugin ConversationToolset
+LogPluginManager: Mounting Engine plugin DataRegistryToolset
+LogPluginManager: Mounting Engine plugin DataflowAgent
+LogPluginManager: Mounting Engine plugin EditorToolset
+LogPluginManager: Mounting Engine plugin FileSystemToolset
+LogPluginManager: Mounting Engine plugin GASToolsets
+LogPluginManager: Mounting Engine plugin GameFeaturesToolset
+LogPluginManager: Mounting Engine plugin GameplayTagsToolset
+LogPluginManager: Mounting Engine plugin InputToolset
+LogPluginManager: Mounting Engine plugin LiveCodingToolset
+LogPluginManager: Mounting Engine plugin MCPClientToolset
+LogPluginManager: Mounting Engine plugin MVVMToolset
+LogPluginManager: Mounting Engine plugin MediaToolset
+LogPluginManager: Mounting Engine plugin MetaSoundToolset
+LogPluginManager: Mounting Engine plugin MovieRenderPipelineToolset
+LogPluginManager: Mounting Engine plugin MutableAgentSkills
+LogPluginManager: Mounting Engine plugin NavMeshToolset
+LogPluginManager: Mounting Engine plugin NiagaraToolsets
+LogPluginManager: Mounting Engine plugin PCGToolset
+LogPluginManager: Mounting Engine plugin PerfToolset
+LogPluginManager: Mounting Engine plugin PhysicsToolsets
+LogPluginManager: Mounting Engine plugin PluginToolset
+LogPluginManager: Mounting Engine plugin RewindDebuggerToolset
+LogPluginManager: Mounting Engine plugin SceneCaptureToolset
+LogPluginManager: Mounting Engine plugin SlateInspectorToolset
+LogPluginManager: Mounting Engine plugin StateTreeToolset
+LogPluginManager: Mounting Engine plugin TextureGraphToolset
+LogPluginManager: Mounting Engine plugin WidgetStaticAnalysisToolset
+LogPluginManager: Mounting Engine plugin WorldConditionsToolset
+LogPluginManager: Mounting Engine plugin Water
+LogPluginManager: Mounting Engine plugin WidgetExecutor
+LogPluginManager: Mounting Engine plugin WidgetFinder
+LogPluginManager: Mounting Engine plugin WidgetHelper
+LogPluginManager: Mounting Engine plugin Cascade
+LogPluginManager: Mounting Engine plugin NiagaraPreviewContent
+LogPluginManager: Mounting Engine plugin NiagaraSimCaching
+LogPluginManager: Mounting Engine plugin Niagara
+LogPluginManager: Mounting Engine plugin Fab
+LogPluginManager: Mounting Engine plugin AlembicImporter
+LogPluginManager: Mounting Engine plugin InterchangeAssets
+LogPluginManager: Mounting Engine plugin InterchangeEditor
+LogPluginManager: Mounting Engine plugin Interchange
+LogPluginManager: Mounting Engine plugin AvfMedia
+LogPluginManager: Mounting Engine plugin ImgMedia
+LogPluginManager: Mounting Engine plugin MP4Utilities
+LogPluginManager: Mounting Engine plugin MediaCompositing
+LogPluginManager: Mounting Engine plugin MediaPlate
+LogPluginManager: Mounting Engine plugin TmvMedia
+LogPluginManager: Mounting Engine plugin WebMMedia
+LogPluginManager: Mounting Engine plugin WmfMedia
+LogPluginManager: Mounting Engine plugin MeshPainting
+LogPluginManager: Mounting Engine plugin TcpMessaging
+LogPluginManager: Mounting Engine plugin UdpMessaging
+LogPluginManager: Mounting Engine plugin MetaHumanSDK
+LogPluginManager: Mounting Engine plugin ActorSequence
+LogPluginManager: Mounting Engine plugin LevelSequenceEditor
+LogPluginManager: Mounting Engine plugin MovieRenderPipeline
+LogPluginManager: Mounting Engine plugin SequenceValidator
+LogPluginManager: Mounting Engine plugin SequencerScripting
+LogPluginManager: Mounting Engine plugin TemplateSequence
+LogPluginManager: Mounting Engine plugin Mutable
+LogPluginManager: Mounting Engine plugin NNEDenoiser
+LogPluginManager: Mounting Engine plugin NNERuntimeORT
+LogPluginManager: Mounting Engine plugin OnlineBase
+LogPluginManager: Mounting Engine plugin OnlineServices
+LogPluginManager: Mounting Engine plugin OnlineSubsystemNull
+LogPluginManager: Mounting Engine plugin OnlineSubsystemUtils
+LogPluginManager: Mounting Engine plugin OnlineSubsystem
+LogPluginManager: Mounting Engine plugin PCG
+LogPluginManager: Mounting Engine plugin AutomatedPerfTestTools
+LogPluginManager: Mounting Engine plugin LauncherChunkInstaller
+LogPluginManager: Mounting Engine plugin ActorLayerUtilities
+LogPluginManager: Mounting Engine plugin AndroidFileServer
+LogPluginManager: Mounting Engine plugin AndroidPermission
+LogPluginManager: Mounting Engine plugin AppleImageUtils
+LogPluginManager: Mounting Engine plugin ArchVisCharacter
+LogPluginManager: Mounting Engine plugin AssetTags
+LogPluginManager: Mounting Engine plugin AudioCapture
+LogPluginManager: Mounting Engine plugin AudioSynesthesia
+LogPluginManager: Mounting Engine plugin AudioWidgets
+LogPluginManager: Mounting Engine plugin CableComponent
+LogPluginManager: Mounting Engine plugin ChunkDownloader
+LogPluginManager: Mounting Engine plugin CommonUI
+LogPluginManager: Mounting Engine plugin ComputeFramework
+LogPluginManager: Mounting Engine plugin CustomMeshComponent
+LogPluginManager: Mounting Engine plugin DataRegistry
+LogPluginManager: Mounting Engine plugin SQLiteCore
+LogPluginManager: Mounting Engine plugin ExampleDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin GameFeatures
+LogPluginManager: Mounting Engine plugin GameplayAbilities
+LogPluginManager: Mounting Engine plugin GameplayStateTree
+LogPluginManager: Mounting Engine plugin GeometryCache
+LogPluginManager: Mounting Engine plugin GeometryProcessing
+LogPluginManager: Mounting Engine plugin GooglePAD
+LogPluginManager: Mounting Engine plugin HairStrands
+LogPluginManager: Mounting Engine plugin InputDebugging
+LogPluginManager: Mounting Engine plugin LocationServicesBPLibrary
+LogPluginManager: Mounting Engine plugin MeshModelingToolset
+LogPluginManager: Mounting Engine plugin Metasound
+LogPluginManager: Mounting Engine plugin MobilePatchingUtils
+LogPluginManager: Mounting Engine plugin ModelViewViewModel
+LogPluginManager: Mounting Engine plugin ModularGameplay
+LogPluginManager: Mounting Engine plugin MsQuic
+LogPluginManager: Mounting Engine plugin ProceduralMeshComponent
+LogPluginManager: Mounting Engine plugin PropertyAccessEditor
+LogPluginManager: Mounting Engine plugin PropertyBindingUtils
+LogPluginManager: Mounting Engine plugin ResonanceAudio
+LogPluginManager: Mounting Engine plugin RigVM
+LogPluginManager: Mounting Engine plugin SignificanceManager
+LogPluginManager: Mounting Engine plugin SkeletalMerging
+LogPluginManager: Mounting Engine plugin SoundFields
+LogPluginManager: Mounting Engine plugin StateTree
+LogPluginManager: Mounting Engine plugin Synthesis
+LogPluginManager: Mounting Engine plugin WaveTable
+LogPluginManager: Mounting Engine plugin WebMMoviePlayer
+LogPluginManager: Mounting Engine plugin WindowsDeviceProfileSelector
+LogPluginManager: Mounting Engine plugin WindowsMoviePlayer
+LogPluginManager: Mounting Engine plugin XInputDevice
+LogPluginManager: Mounting Engine plugin WorldConditions
+LogPluginManager: Mounting Engine plugin InterchangeTests
+LogPluginManager: Mounting Engine plugin TraceUtilities
+LogPluginManager: Mounting Engine plugin Takes
+LogPluginManager: Mounting Engine plugin WorldMetrics
+LogInit: Running DelayedAutoRegister Phase EarliestPossiblePluginsLoaded
+LogConfig: Applying CVar settings from Section [/Script/CompositeCore.CompositeCorePluginSettings] File [Engine]
+LogWindows: Failed to load 'WinPixGpuCapturer.dll' (GetLastError=126)
+LogWindows: File 'WinPixGpuCapturer.dll' does not exist
+PixWinPlugin: PIX capture plugin failed to initialize! Check that the process is launched from PIX.
+LogConfig: Applying CVar settings from Section [/Script/RenderDocPlugin.RenderDocPluginSettings] File [Engine]
+RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+LogDebugDraw: FDebugDrawModule::StartupModule: rendering disabled (CanEverRender == false); DebugDraw pools not allocated.
+LogNFORDenoise: NFORDenoise function starting up
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+LogStudioTelemetry: Started StudioTelemetry Session
+LogInit: Using libcurl 8.17.0
+LogInit:  - built for Windows
+LogInit:  - supports SSL with OpenSSL/1.1.1t
+LogInit:  - supports HTTP deflate (compression) using libz 1.3
+LogInit:  - other features:
+LogInit:      CURL_VERSION_SSL
+LogInit:      CURL_VERSION_LIBZ
+LogInit:      CURL_VERSION_IPV6
+LogInit:      CURL_VERSION_ASYNCHDNS
+LogInit:      CURL_VERSION_LARGEFILE
+LogInit:      CURL_VERSION_TLSAUTH_SRP
+LogInit:      CURL_VERSION_HTTP2
+LogInit:  CurlRequestOptions (configurable via config and command line):
+LogInit:  - bVerifyPeer = true  - Libcurl will verify peer certificate
+LogInit:  - bUseHttpProxy = false  - Libcurl will NOT use HTTP proxy
+LogInit:  - CVarHttpReuseConnectionEnabled = true  - Libcurl will reuse connections
+LogInit:  - MaxHostConnections = 16  - Libcurl will limit the number of connections to a host
+LogInit:  - LocalHostAddr = Default
+LogInit:  - BufferSize = 65536
+LogInit: CreateHttpThread using FCurlMultiPollEventLoopHttpThread
+LogInit: Creating http thread with maximum 251 concurrent requests
+LogInit: WinSock: version 1.1 (2.2), MaxSocks=32767, MaxUdp=65467
+LogOnline: OSS: Created online subsystem instance for: NULL
+LogOnline: OSS: TryLoadSubsystemAndSetDefault: Loaded subsystem for type [NULL]
+LogInit: ExecutableName: TaoistWorld.exe
+LogInit: Build: ++UE5+Release-5.9-CL-61469031
+LogInit: Platform=Windows
+LogInit: MachineId=2be69f2a469f4db3ccb28a9e82b20706
+LogInit: DeviceId=
+LogInit: Engine Version: 5.9.0-61469031+++UE5+Release-5.9
+LogInit: Compatible Engine Version: 5.9.0-61469031+++UE5+Release-5.9
+LogInit: Net CL: 61469031
+LogInit: OS: Windows 11 (26H2) [10.0.26300.10248] (), CPU: 12th Gen Intel(R) Core(TM) i5-12490F, GPU: NVIDIA GeForce RTX 4060
+LogInit: CPU Model ID: 6972, microcode revision: 38
+LogInit: Compiled (64-bit): Dec 29 2026 22:21:29
+LogInit: Architecture: x64
+LogInit: Compiled with Visual C++: 19.44.35230.00
+LogInit: Build Configuration: Development
+LogInit: Branch Name: ++UE5+Release-5.9
+LogInit: Command Line: -M1SmokeExit -unattended -nullrhi -nosplash -nosound -stdout -FullStdOutLogOutput -NoLogTimes
+LogInit: Base Directory: D:/Dev/TaoistWorld-M1-Build/Windows/TaoistWorld/Binaries/Win64/
+LogInit: Allocator: Binned3
+LogInit: Installed Engine Build: 0
+LogInit: This binary is optimized with LTO: no, PGO: no, instrumented for PGO data collection: no
+LogDevObjectVersion: Number of dev versions registered: 44
+LogDevObjectVersion:   Dev-Blueprints (B0D832E4-1F89-4F0D-ACCF-7EB736FD4AA2): 10
+LogDevObjectVersion:   Dev-Build (E1C64328-A22C-4D53-A36C-8E866417BD8C): 0
+LogDevObjectVersion:   Dev-Core (375EC13C-06E4-48FB-B500-84F0262A717E): 4
+LogDevObjectVersion:   Dev-Editor (E4B068ED-F494-42E9-A231-DA0B2E46BB41): 40
+LogDevObjectVersion:   Dev-Framework (CFFC743F-43B0-4480-9391-14DF171D2073): 37
+LogDevObjectVersion:   Dev-Mobile (B02B49B5-BB20-44E9-A304-32B752E40360): 3
+LogDevObjectVersion:   Dev-Networking (A4E4105C-59A1-49B5-A7C5-40C4547EDFEE): 0
+LogDevObjectVersion:   Dev-Online (39C831C9-5AE6-47DC-9A44-9C173E1C8E7C): 0
+LogDevObjectVersion:   Dev-Physics (78F01B33-EBEA-4F98-B9B4-84EACCB95AA2): 20
+LogDevObjectVersion:   Dev-Platform (6631380F-2D4D-43E0-8009-CF276956A95A): 0
+LogDevObjectVersion:   Dev-Rendering (12F88B9F-8875-4AFC-A67C-D90C383ABD29): 49
+LogDevObjectVersion:   Dev-Sequencer (7B5AE74C-D270-4C10-A958-57980B212A5A): 13
+LogDevObjectVersion:   Dev-VR (D7296918-1DD6-4BDD-9DE2-64A83CC13884): 3
+LogDevObjectVersion:   Dev-LoadTimes (C2A15278-BFE7-4AFE-6C17-90FF531DF755): 1
+LogDevObjectVersion:   Private-Geometry (6EACA3D4-40EC-4CC1-B786-8BED09428FC5): 3
+LogDevObjectVersion:   Dev-AnimPhys (29E575DD-E0A3-4627-9D10-D276232CDCEA): 17
+LogDevObjectVersion:   Dev-Anim (AF43A65D-7FD3-4947-9873-3E8ED9C1BB05): 15
+LogDevObjectVersion:   Dev-ReflectionCapture (6B266CEC-1EC7-4B8F-A30B-E4D90942FC07): 1
+LogDevObjectVersion:   Dev-Automation (0DF73D61-A23F-47EA-B727-89E90C41499A): 1
+LogDevObjectVersion:   FortniteMain (601D1886-AC64-4F84-AA16-D3DE0DEAC7D6): 273
+LogDevObjectVersion:   FortniteValkyrie (8DBC2C5B-54A7-43E0-A768-FCBB7DA29060): 8
+LogDevObjectVersion:   FortniteSeason (5B4C06B7-2463-4AF8-805B-BF70CDF5D0DD): 15
+LogDevObjectVersion:   FortniteRelease (E7086368-6B23-4C58-8439-1B7016265E91): 21
+LogDevObjectVersion:   Dev-Enterprise (9DFFBCD6-494F-0158-E221-12823C92A888): 11
+LogDevObjectVersion:   Dev-Niagara (F2AED0AC-9AFE-416F-8664-AA7FFA26D6FC): 1
+LogDevObjectVersion:   Dev-Destruction (174F1F0B-B4C6-45A5-B13F-2EE8D0FB917D): 10
+LogDevObjectVersion:   Dev-Physics-Ext (35F94A83-E258-406C-A318-09F59610247C): 41
+LogDevObjectVersion:   Dev-PhysicsMaterial-Chaos (B68FC16E-8B1B-42E2-B453-215C058844FE): 1
+LogDevObjectVersion:   Dev-CineCamera (B2E18506-4273-CFC2-A54E-F4BB758BBA07): 1
+LogDevObjectVersion:   Dev-VirtualProduction (64F58936-FD1B-42BA-BA96-7289D5D0FA4E): 1
+LogDevObjectVersion:   UE5-Main (697DD581-E64F-41AB-AA4A-51ECBEB7B628): 127
+LogDevObjectVersion:   UE5-Release (D89B5E42-24BD-4D46-8412-ACA8DF641779): 68
+LogDevObjectVersion:   UE5-SpecialProject (59DA5D52-1232-4948-B878-597870B8E98B): 9
+LogDevObjectVersion:   Dev-MediaFramework (6F0ED827-A609-4895-9C91-998D90180EA4): 2
+LogDevObjectVersion:   Dev-NaniteResearch (30D58BE3-95EA-4282-A6E3-B159D8EBB06A): 1
+LogDevObjectVersion:   Dev-ComputeFramework (6304A3E7-0059-4F59-8CFC-21BD7721FD4E): 0
+LogDevObjectVersion:   Dev-RigVM (DC49959B-53C0-4DE7-9156-EA885E7C5D39): 27
+LogDevObjectVersion:   Dev-ControlRig (A7820CFB-20A7-4359-8C54-2C149623CF50): 48
+LogDevObjectVersion:   Dev-PhysicsControl (E68A5C1A-42C3-CA0D-B014-41B228C1F2DD): 33
+LogDevObjectVersion:   Dev-RigPhysics (B7F3D285-4A1C-5E08-2D6B-9F71C50E8A14): 8
+LogDevObjectVersion:   Dev-Optimus (93EDE1AA-10CA-7375-4DF9-8A2849B157A0): 14
+LogDevObjectVersion:   Dev-IKRig (F6DFBB78-BB50-A0E4-4018-B84D60CBAF23): 14
+LogDevObjectVersion:   FN-Main-InterchangePipeline (B69D2E47-E2A8-4003-BF77-18A492C4D899): 2
+LogDevObjectVersion:   Dev-Scribble (DC49359B-53C0-4DE7-9126-EA885E1C5D39): 0
+LogInit: Presizing for max 2097152 objects, including 1 objects not considered by GC.
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: true, Async Post Load: true, Multithreaded: false
+LogInit: Object subsystem initialized
+LogConfig: CVar [[con.DebugEarlyDefault:1]] deferred - dummy variable created
+LogConfig: CVar [[con.DebugEarlyCheat:1]] deferred - dummy variable created
+LogConfig: CVar [[con.DebugLateDefault:1]] deferred - dummy variable created
+LogConfig: CVar [[con.DebugLateCheat:1]] deferred - dummy variable created
+LogConfig: CVar [[LogNamedEventFilters:Frame *]] deferred - dummy variable created
+LogConfig: Set CVar [[net.DLBW.RolloutChance:100]]
+LogConfig: Set CVar [[net.DLBW.Enforcement:0]]
+LogConfig: Set CVar [[r.setres:1280x720]]
+LogConfig: CVar [[framepro.ScopeMinTimeMicroseconds:10]] deferred - dummy variable created
+LogConfig: Set CVar [[fx.NiagaraAllowRuntimeScalabilityChanges:1]]
+LogConfig: CVar [[QualityLevelMapping:high]] deferred - dummy variable created
+LogConfig: CVar [[r.Occlusion.SingleRHIThreadStall:1]] deferred - dummy variable created
+LogConfig: Set CVar [[r.Nanite.Streaming.ReservedResources:1]]
+LogConfig: Set CVar [[D3D12.Bindless.ResourceDescriptorHeapSize:32768]]
+LogConfig: Set CVar [[D3D12.Bindless.SamplerDescriptorHeapSize:2048]]
+LogConfig: Set CVar [[r.PSOPrecache.GlobalShaders:1]]
+LogConfig: Set CVar [[r.VRS.EnableSoftware:1]]
+LogConfig: Set CVar [[r.VRS.ContrastAdaptiveShading:1]]
+LogConfig: CVar [[con.DebugEarlyDefault:1]] deferred - dummy variable created
+LogConfig: CVar [[con.DebugEarlyCheat:1]] deferred - dummy variable created
+LogConfig: CVar [[con.DebugLateDefault:1]] deferred - dummy variable created
+LogConfig: CVar [[con.DebugLateCheat:1]] deferred - dummy variable created
+LogConfig: CVar [[LogNamedEventFilters:Frame *]] deferred - dummy variable created
+LogConfig: CVar [[framepro.ScopeMinTimeMicroseconds:10]] deferred - dummy variable created
+LogConfig: CVar [[QualityLevelMapping:high]] deferred - dummy variable created
+LogConfig: CVar [[r.Occlusion.SingleRHIThreadStall:1]] deferred - dummy variable created
+LogConfig: Applying CVar settings from Section [/Script/Engine.RendererSettings] File [Engine]
+LogConfig: CVar [[VisualizeCalibrationColorMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationColor.PPM_DefaultCalibrationColor]] deferred - dummy variable created
+LogConfig: CVar [[VisualizeCalibrationGrayscaleMaterialPath:/Engine/EngineMaterials/PPM_DefaultCalibrationGrayscale.PPM_DefaultCalibrationGrayscale]] deferred - dummy variable created
+LogConfig: Set CVar [[r.GPUCrashDebugging:0]]
+LogConfig: CVar [[MaxSkinBones:(Default=65536,PerPlatform=(("Mobile", 256)))]] deferred - dummy variable created
+LogConfig: CVar [[DefaultBoneInfluenceLimit:(Default=0,PerPlatform=(("Wasm", 8)))]] deferred - dummy variable created
+LogConfig: Set CVar [[r.Shaders.RemoveUnusedInterpolators:1]]
+LogConfig: Set CVar [[r.Shadow.DetectVertexShaderLayerAtRuntime:1]]
+LogConfig: Set CVar [[r.Substrate.RoughDiffuse:1]]
+LogConfig: Set CVar [[r.Substrate.ShadingQuality:1]]
+LogConfig: Set CVar [[r.Substrate.TileCoord8bits:0]]
+LogConfig: Set CVar [[r.Substrate.Glints:1]]
+LogConfig: Set CVar [[r.Substrate.ClosuresPerPixel:4]]
+LogConfig: Set CVar [[r.Refraction.Blur:1]]
+LogConfig: Set CVar [[r.AllowStaticLighting:0]]
+LogConfig: Set CVar [[r.Shadow.Virtual.Enable:1]]
+LogConfig: Applying CVar settings from Section [/Script/Engine.RendererOverrideSettings] File [Engine]
+LogConfig: Applying CVar settings from Section [/Script/Engine.StreamingSettings] File [Engine]
+LogConfig: Set CVar [[s.MinBulkDataSizeForAsyncLoading:131072]]
+LogConfig: Set CVar [[s.AsyncLoadingThreadEnabled:1]]
+LogConfig: Set CVar [[s.EventDrivenLoaderEnabled:1]]
+LogConfig: Set CVar [[s.WarnIfTimeLimitExceeded:0]]
+LogConfig: Set CVar [[s.TimeLimitExceededMultiplier:1.5]]
+LogConfig: Set CVar [[s.TimeLimitExceededMinTime:0.005]]
+LogConfig: Set CVar [[s.UseBackgroundLevelStreaming:1]]
+LogConfig: Set CVar [[s.PriorityAsyncLoadingExtraTime:15.0]]
+LogConfig: Set CVar [[s.LevelStreamingActorsUpdateTimeLimit:5.0]]
+LogConfig: Set CVar [[s.PriorityLevelStreamingActorsUpdateExtraTime:5.0]]
+LogConfig: Set CVar [[s.LevelStreamingComponentsRegistrationGranularity:10]]
+LogConfig: Set CVar [[s.UnregisterComponentsTimeLimit:1.0]]
+LogConfig: Set CVar [[s.LevelStreamingComponentsUnregistrationGranularity:5]]
+LogConfig: CVar [[s.MaxPackageSummarySize:16384]] deferred - dummy variable created
+LogConfig: Set CVar [[s.FlushStreamingOnExit:1]]
+LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__SoundBase]] deferred - dummy variable created
+LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__MaterialInterface]] deferred - dummy variable created
+LogConfig: CVar [[FixedBootOrder:/Script/Engine/Default__DeviceProfileManager]] deferred - dummy variable created
+LogConfig: Applying CVar settings from Section [/Script/Engine.GarbageCollectionSettings] File [Engine]
+LogConfig: Set CVar [[gc.MaxObjectsNotConsideredByGC:1]]
+LogConfig: Set CVar [[gc.NumRetriesBeforeForcingGC:10]]
+LogConfig: Set CVar [[gc.AllowParallelGC:1]]
+LogConfig: Set CVar [[gc.TimeBetweenPurgingPendingKillObjects:61.1]]
+LogConfig: Set CVar [[gc.MaxObjectsInEditor:25165824]]
+LogConfig: Set CVar [[gc.IncrementalBeginDestroyEnabled:1]]
+LogConfig: Set CVar [[gc.CreateGCClusters:1]]
+LogConfig: Set CVar [[gc.MinGCClusterSize:5]]
+LogConfig: Set CVar [[gc.AssetClustreringEnabled:0]]
+LogConfig: Set CVar [[gc.ActorClusteringEnabled:0]]
+LogConfig: Set CVar [[gc.VerifyUObjectsAreNotFGCObjects:0]]
+LogConfig: Applying CVar settings from Section [/Script/Engine.NetworkSettings] File [Engine]
+LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Average",ToolTip="Simulates average internet conditions")]] deferred - dummy variable created
+LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="Bad",ToolTip="Simulates laggy internet conditions")]] deferred - dummy variable created
+LogConfig: CVar [[NetworkEmulationProfiles:(ProfileName="BufferBloat",ToolTip="Simulates a connection affected by buffer bloat (in and out)")]] deferred - dummy variable created
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="2560"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="1440"
+LogConfig: Applying CVar settings from Section [ViewDistanceQuality@3] File [Scalability]
+LogConfig: Set CVar [[r.SkeletalMeshLODBias:0]]
+LogConfig: Set CVar [[r.ViewDistanceScale:1.0]]
+LogConfig: Applying CVar settings from Section [AntiAliasingQuality@3] File [Scalability]
+LogConfig: Set CVar [[r.FXAA.Quality:4]]
+LogConfig: Set CVar [[r.TemporalAA.Quality:2]]
+LogConfig: Set CVar [[r.TSR.History.R11G11B10:1]]
+LogConfig: Set CVar [[r.TSR.History.ScreenPercentage:200]]
+LogConfig: Set CVar [[r.TSR.History.UpdateQuality:3]]
+LogConfig: Set CVar [[r.TSR.ShadingRejection.Flickering:1]]
+LogConfig: Set CVar [[r.TSR.RejectionAntiAliasingQuality:2]]
+LogConfig: Set CVar [[r.TSR.ReprojectionField:1]]
+LogConfig: Set CVar [[r.TSR.Resurrection:1]]
+LogConfig: Applying CVar settings from Section [ShadowQuality@3] File [Scalability]
+LogConfig: Set CVar [[r.LightFunctionQuality:1]]
+LogConfig: Set CVar [[r.ShadowQuality:5]]
+LogConfig: Set CVar [[r.Shadow.CSM.MaxCascades:10]]
+LogConfig: Set CVar [[r.Shadow.MaxResolution:2048]]
+LogConfig: Set CVar [[r.Shadow.MaxCSMResolution:2048]]
+LogConfig: Set CVar [[r.Shadow.RadiusThreshold:0.01]]
+LogConfig: Set CVar [[r.Shadow.DistanceScale:1.0]]
+LogConfig: Set CVar [[r.Shadow.CSM.TransitionScale:1.0]]
+LogConfig: Set CVar [[r.Shadow.PreShadowResolutionFactor:1.0]]
+LogConfig: Set CVar [[r.DistanceFieldShadowing:1]]
+LogConfig: Set CVar [[r.VolumetricFog:1]]
+LogConfig: Set CVar [[r.VolumetricFog.GridPixelSize:8]]
+LogConfig: Set CVar [[r.VolumetricFog.GridSizeZ:128]]
+LogConfig: Set CVar [[r.VolumetricFog.HistoryMissSupersampleCount:4]]
+LogConfig: Set CVar [[r.LightMaxDrawDistanceScale:1]]
+LogConfig: Set CVar [[r.CapsuleShadows:1]]
+LogConfig: Set CVar [[r.Shadow.Virtual.MaxPhysicalPages:4096]]
+LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectional:-1.5]]
+LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving:-1.5]]
+LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocal:0.0]]
+LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasLocalMoving:1.0]]
+LogConfig: Set CVar [[r.Shadow.Virtual.ProjectionMethodDirectional:0]]
+LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountDirectional:8]]
+LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayDirectional:4]]
+LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountLocal:8]]
+LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.SamplesPerRayLocal:4]]
+LogConfig: Set CVar [[r.Shadow.Virtual.PCSS.MinRadiusTexels:2]]
+LogConfig: Set CVar [[r.Shadow.Virtual.PCSS.MaxRadiusTexels:16]]
+LogConfig: Set CVar [[r.Shadow.Virtual.PCSS.SampleCountDirectional:24]]
+LogConfig: Set CVar [[r.Shadow.Virtual.PCSS.RadiusScale:300]]
+LogConfig: Set CVar [[r.Shadow.Virtual.MarkCoarsePagesLocal:1]]
+LogConfig: Set CVar [[r.MegaLights.NumSamplesPerPixel:4]]
+LogConfig: Set CVar [[r.MegaLights.DownsampleMode:2]]
+LogConfig: Set CVar [[r.MegaLights.Transmission:1]]
+LogConfig: Set CVar [[r.MegaLights.ScreenTraces.Quality:1]]
+LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.Allow:1]]
+LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.SpecularOnly:1]]
+LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.SoftShadows:0]]
+LogConfig: Set CVar [[r.MegaLights.FrontLayerTranslucency.TexturedRectLights:0]]
+LogConfig: Set CVar [[r.MegaLights.Spatial.UseHistorySpatialVariance:1]]
+LogConfig: Set CVar [[r.MegaLights.Volume.GridPixelSize:8]]
+LogConfig: Set CVar [[r.MegaLights.Volume.GridSizeZ:128]]
+LogConfig: Applying CVar settings from Section [GlobalIlluminationQuality@3] File [Scalability]
+LogConfig: Set CVar [[r.DistanceFieldAO:1]]
+LogConfig: Set CVar [[r.SkylightIntensityMultiplier:1.0]]
+LogConfig: Set CVar [[r.AOQuality:2]]
+LogConfig: Set CVar [[r.Lumen.DiffuseIndirect.Allow:1]]
+LogConfig: Set CVar [[r.Lumen.FinalGatherMethod:1]]
+LogConfig: Set CVar [[r.LumenScene.SurfaceCache.AtlasSize:4096]]
+LogConfig: Set CVar [[r.LumenScene.SurfaceCache.CardTexelDensityScale:100]]
+LogConfig: Set CVar [[r.LumenScene.SurfaceCache.CardMinResolution:2]]
+LogConfig: Set CVar [[r.LumenScene.SurfaceCache.CardMaxResolution:512]]
+LogConfig: Set CVar [[r.LumenScene.SurfaceCache.CardClipSphereCulling.Radius:0]]
+LogConfig: Set CVar [[r.LumenScene.DirectLighting.MaxLightsPerTile:8]]
+LogConfig: Set CVar [[r.LumenScene.DirectLighting.UpdateFactor:32]]
+LogConfig: Set CVar [[r.LumenScene.Radiosity.UpdateFactor:64]]
+LogConfig: Set CVar [[r.LumenScene.Radiosity.ProbeSpacing:4]]
+LogConfig: Set CVar [[r.LumenScene.Radiosity.HemisphereProbeResolution:4]]
+LogConfig: Set CVar [[r.Lumen.TraceMeshSDFs.Allow:1]]
+LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution:32]]
+LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.NumProbesToTraceBudget:150]]
+LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.DownsampleFactor:16]]
+LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.NumAdaptiveProbes:8]]
+LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TracingOctahedronResolution:8]]
+LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.IrradianceFormat:0]]
+LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.StochasticInterpolation:0]]
+LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.FullResolutionJitterWidth:1]]
+LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TwoSidedFoliageBackfaceDiffuse:1]]
+LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ScreenTraces.HZBTraversal.FullResDepth:1]]
+LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.DownsampleFactor:1]]
+LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.SliceCount:2]]
+LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.BentNormal:1]]
+LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.HZB:0]]
+LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.ForegroundSampleRejectPower:1]]
+LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.FoliageOcclusionStrength:.7]]
+LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.GridPixelSize:32]]
+LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TraceFromVolume:1]]
+LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.ShareRadianceCacheWithOpaque:0]]
+LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.SpatialFilter:1]]
+LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TracingOctahedronResolution:3]]
+LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.ProbeResolution:8]]
+LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.GridResolution:24]]
+LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.RadianceCache.NumProbesToTraceBudget:100]]
+LogConfig: Set CVar [[r.Lumen.HardwareRayTracing.HitLighting.Allowed:1]]
+LogConfig: Set CVar [[r.RayTracing.Scene.BuildMode:1]]
+LogConfig: Set CVar [[r.RayTracing.Geometry.SkeletalMeshes:1]]
+LogConfig: Set CVar [[r.MeshCardRepresentation.SkeletalMesh:1]]
+LogConfig: Set CVar [[r.RayTracing.DynamicGeometry.MaxUpdatePrimitivesPerFrame:-1]]
+LogConfig: Applying CVar settings from Section [ReflectionQuality@3] File [Scalability]
+LogConfig: Set CVar [[r.SSR.Quality:3]]
+LogConfig: Set CVar [[r.SSR.HalfResSceneColor:0]]
+LogConfig: Set CVar [[r.Lumen.Reflections.Allow:1]]
+LogConfig: Set CVar [[r.Lumen.Reflections.DownsampleFactor:1]]
+LogConfig: Set CVar [[r.Lumen.Reflections.MaxRoughnessToTraceForFoliage:0.4]]
+LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.MaxRoughnessToEvaluateRoughSpecularForFoliage:0.8]]
+LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.NumSamples:5]]
+LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.MinWeight:0]]
+LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Allow:1]]
+LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Enable:0]]
+LogConfig: Applying CVar settings from Section [PostProcessQuality@3] File [Scalability]
+LogConfig: Set CVar [[r.MotionBlurQuality:4]]
+LogConfig: Set CVar [[r.MotionBlur.HalfResGather:0]]
+LogConfig: Set CVar [[r.AmbientOcclusionMipLevelFactor:0.4]]
+LogConfig: Set CVar [[r.AmbientOcclusionMaxQuality:100]]
+LogConfig: Set CVar [[r.AmbientOcclusionLevels:-1]]
+LogConfig: Set CVar [[r.AmbientOcclusionRadiusScale:1.0]]
+LogConfig: Set CVar [[r.DepthOfFieldQuality:2]]
+LogConfig: Set CVar [[r.RenderTargetPoolMin:400]]
+LogConfig: Set CVar [[r.LensFlareQuality:2]]
+LogConfig: Set CVar [[r.SceneColorFringeQuality:1]]
+LogConfig: Set CVar [[r.EyeAdaptationQuality:2]]
+LogConfig: Set CVar [[r.BloomQuality:5]]
+LogConfig: Set CVar [[r.Bloom.ScreenPercentage:50.000]]
+LogConfig: Set CVar [[r.FastBlurThreshold:100]]
+LogConfig: Set CVar [[r.Upscale.Quality:3]]
+LogConfig: Set CVar [[r.LightShaftQuality:1]]
+LogConfig: Set CVar [[r.Filter.SizeScale:1]]
+LogConfig: Set CVar [[r.LUT.Shaper:0]]
+LogConfig: Set CVar [[r.LUT.Size:32]]
+LogConfig: Set CVar [[r.Tonemapper.Quality:5]]
+LogConfig: Set CVar [[r.DOF.Gather.ResolutionDivisor:2         ; lower gathering resolution]]
+LogConfig: Set CVar [[r.DOF.Gather.AccumulatorQuality:1        ; higher gathering accumulator quality]]
+LogConfig: Set CVar [[r.DOF.Gather.PostfilterMethod:1          ; Median3x3 postfilering method]]
+LogConfig: Set CVar [[r.DOF.Gather.EnableBokehSettings:0       ; no bokeh simulation when gathering]]
+LogConfig: Set CVar [[r.DOF.Gather.RingCount:4                 ; medium number of samples when gathering]]
+LogConfig: Set CVar [[r.DOF.Scatter.ForegroundCompositing:1    ; additive foreground scattering]]
+LogConfig: Set CVar [[r.DOF.Scatter.BackgroundCompositing:2    ; additive background scattering]]
+LogConfig: Set CVar [[r.DOF.Scatter.EnableBokehSettings:1      ; bokeh simulation when scattering]]
+LogConfig: Set CVar [[r.DOF.Scatter.MaxSpriteRatio:0.1         ; only a maximum of 10% of scattered bokeh]]
+LogConfig: Set CVar [[r.DOF.Recombine.Quality:1                ; cheap slight out of focus]]
+LogConfig: Set CVar [[r.DOF.Recombine.EnableBokehSettings:0    ; no bokeh simulation on slight out of focus]]
+LogConfig: Set CVar [[r.DOF.TemporalAAQuality:1                ; more stable temporal accumulation]]
+LogConfig: Set CVar [[r.DOF.Kernel.MaxForegroundRadius:0.025]]
+LogConfig: Set CVar [[r.DOF.Kernel.MaxBackgroundRadius:0.025]]
+LogConfig: Applying CVar settings from Section [TextureQuality@3] File [Scalability]
+LogConfig: Set CVar [[r.Streaming.MipBias:0]]
+LogConfig: Set CVar [[r.Streaming.AmortizeCPUToGPUCopy:0]]
+LogConfig: Set CVar [[r.Streaming.MaxNumTexturesToStreamPerFrame:0]]
+LogConfig: Set CVar [[r.Streaming.Boost:1]]
+LogConfig: Set CVar [[r.MaxAnisotropy:8]]
+LogConfig: Set CVar [[r.VT.MaxAnisotropy:8]]
+LogConfig: Set CVar [[r.Streaming.LimitPoolSizeToVRAM:0]]
+LogConfig: Set CVar [[r.Streaming.PoolSize:1000]]
+LogConfig: Set CVar [[r.Streaming.MaxEffectiveScreenSize:0]]
+LogConfig: Set CVar [[r.Media.HDR.PrecisionMode:1]]
+LogConfig: Applying CVar settings from Section [EffectsQuality@3] File [Scalability]
+LogConfig: Set CVar [[r.TranslucencyLightingVolume.Dim:64]]
+LogConfig: Set CVar [[r.RefractionQuality:2]]
+LogConfig: Set CVar [[r.SceneColorFormat:4]]
+LogConfig: Set CVar [[r.DetailMode:3]]
+LogConfig: Set CVar [[r.TranslucencyLightingVolume.Blur:1]]
+LogConfig: Set CVar [[r.MaterialQualityLevel:1 ; High quality]]
+LogConfig: Set CVar [[r.SSS.Scale:1]]
+LogConfig: Set CVar [[r.SSS.SampleSet:2]]
+LogConfig: Set CVar [[r.SSS.Quality:1]]
+LogConfig: Set CVar [[r.SSS.HalfRes:0]]
+LogConfig: Set CVar [[r.SSGI.Quality:3]]
+LogConfig: Set CVar [[r.EmitterSpawnRateScale:1.0]]
+LogConfig: Set CVar [[r.ParticleLightQuality:2]]
+LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.FastApplyOnOpaque:1 ; Always have FastSkyLUT 1 in this case to avoid wrong sky]]
+LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.SampleCountMaxPerSlice:4]]
+LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.DepthResolution:16.0]]
+LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT:1]]
+LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMin:4.0]]
+LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMax:128.0]]
+LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMin:4.0]]
+LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMax:128.0]]
+LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.UseSmallFormat:0]]
+LogConfig: Set CVar [[r.SkyAtmosphere.TransmittanceLUT.SampleCount:10.0]]
+LogConfig: Set CVar [[r.SkyAtmosphere.MultiScatteringLUT.SampleCount:15.0]]
+LogConfig: Set CVar [[r.Fog.SeparateComposition:-1	; Allow fog separate composition when FSSS is enabled.]]
+LogConfig: Set CVar [[fx.Niagara.QualityLevel:3]]
+LogConfig: Set CVar [[r.Refraction.OffsetQuality:1]]
+LogConfig: Set CVar [[r.HeterogeneousVolumes.Allowed:1]]
+LogConfig: Set CVar [[r.HeterogeneousVolumes.DownsampleFactor:2]]
+LogConfig: Set CVar [[r.HeterogeneousVolumes.MaxStepCount:256]]
+LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.Resolution:512]]
+LogConfig: Set CVar [[r.HeterogeneousVolumes.Shadows.Precision:0]]
+LogConfig: Set CVar [[r.HeterogeneousVolumes.UseExistenceMask:0]]
+LogConfig: Set CVar [[r.VolumetricCloud:1									; Clouds enabled.]]
+LogConfig: Set CVar [[r.VolumetricCloud.DistanceToSampleMaxCount:15		; Default distance to reach "max samples count".]]
+LogConfig: Applying CVar settings from Section [FoliageQuality@3] File [Scalability]
+LogConfig: Set CVar [[foliage.DensityScale:1.0]]
+LogConfig: Set CVar [[grass.DensityScale:1.0]]
+LogConfig: Set CVar [[pcg.Quality:3]]
+LogConfig: Applying CVar settings from Section [ShadingQuality@3] File [Scalability]
+LogConfig: Set CVar [[r.HairStrands.SkyLighting.IntegrationType:2]]
+LogConfig: Set CVar [[r.HairStrands.SkyAO.SampleCount:4]]
+LogConfig: Set CVar [[r.HairStrands.Visibility.MSAA.SamplePerPixel:4]]
+LogConfig: Set CVar [[r.AnisotropicMaterials:1]]
+LogConfig: Applying CVar settings from Section [LandscapeQuality@3] File [Scalability]
+LogInit: Selected Device Profile: [Windows]
+LogHAL: Display: Platform has ~ 32 GB [34137935872 / 34359738368 / 32], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+LogDeviceProfileManager: Going up to parent DeviceProfile []
+LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.RasterizationMode:Bitmap -> Msdf]]
+LogDeviceProfileManager: Pushing Device Profile CVar: [[UI.SlateSDFText.ResolutionLevel:2 -> 2]]
+LogConfig: Applying CVar settings from Section [Startup] File [../../../Engine/Config/ConsoleVariables.ini]
+LogConfig: Set CVar [[p.chaos.AllowCreatePhysxBodies:1]]
+LogConfig: Set CVar [[fx.SkipVectorVMBackendOptimizations:1]]
+LogConfig: Applying CVar settings from Section [Startup_Windows] File [../../../Engine/Config/ConsoleVariables.ini]
+LogConfig: Applying CVar settings from Section [ConsoleVariables] File [Engine]
+LogConfig: Set CVar [[r.PSOPrecache.KeepInMemoryForActiveMaterials:1]]
+LogInit: Computer: <host>
+LogInit: User: <local-user>
+LogInit: CPU Page size=4096, Cores=6
+LogInit: High frequency timer resolution =10.000000 MHz
+LogInit: Gaming Handheld Device: 0
+LogMemory: Process is running as part of a Windows Job with separate resource limits
+LogMemory: Memory total: Physical=31.8GB (32GB approx) Virtual=79.8GB
+LogMemory: Platform Memory Stats for Windows
+LogMemory: Process Physical Memory: 206.31 MB used, 206.31 MB peak
+LogMemory: Process Virtual Memory: 200.37 MB used, 200.37 MB peak
+LogMemory: Physical Memory: 24628.54 MB used,  7927.93 MB free, 32556.47 MB total
+LogMemory: Virtual Memory: 34003.34 MB used,  47705.13 MB free, 81708.47 MB total
+LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+LogWindows: WindowsPlatformFeatures enabled
+LogSpline: Registered spline type: TypeId=0x54E3AD22, Impl=MultiSpline, Value=Vector
+LogChaosDD: Chaos Debug Draw Startup
+LogInit: Physics initialised using underlying interface: Chaos
+LogInit: Using OS detected language (zh-CN).
+LogInit: Using OS detected locale (zh-CN).
+LogTextLocalizationManager: No localization for 'zh-CN' exists, so 'en' will be used for the language.
+LogTextLocalizationManager: No localization for 'zh-CN' exists, so 'en' will be used for the locale.
+LogWindowsTouchpad: Display: CacheForceMaxTouchpadSensitivityMode SetMaxTouchpadSensitivity
+LogInputDeviceRegistry: RegisterDevice: DeviceId=0 InputDeviceName=WindowsApplication HardwareDeviceIdentifier=KBM (changed=true)
+LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+LogSlate: New Slate User Created. Platform User Id 0, User Index 0, Is Virtual User: 0
+LogSlate: Slate User Registered.  User Index 0, Is Virtual User: 0
+LogGenericApplication: Input pipeline initialized (game-thread consumer registered; proxy created idle).
+LogInit: Running DelayedAutoRegister Phase PreRHIInit
+LogVRS: Current RHI does not support Variable Rate Shading
+LogRHI: Render tracing channels set: 'Submission' -> 0xf
+LogCsvProfiler: Display: Metadata set : verbatimrhiname="Null"
+LogCsvProfiler: Display: Metadata set : rhiname="Null"
+LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
+LogCsvProfiler: Display: Metadata set : gpu=""
+LogCsvProfiler: Display: Metadata set : gpudriver=""
+LogInit: Initializing FReadOnlyCVARCache
+LogRendererCore: Ray tracing is disabled. Reason: disabled through project setting (r.RayTracing=0).
+LogInit: Running DelayedAutoRegister Phase ShaderTypesReady
+LogSlate: Using FreeType 2.14.1
+LogSlate: SlateFontServices - WITH_FREETYPE: 1, WITH_HARFBUZZ: 1
+LogInit: Using OS detected language (zh-CN).
+LogInit: Using OS detected locale (zh-CN).
+LogTextLocalizationManager: No localization for 'zh-CN' exists, so 'en' will be used for the language.
+LogTextLocalizationManager: No localization for 'zh-CN' exists, so 'en' will be used for the locale.
+LogAssetRegistry: ActiveMountsLoading is disabled.
+LogAssetRegistry: FAssetRegistry took 0.0003 seconds to start up
+LogInit: Running DelayedAutoRegister Phase PreObjectSystemReady
+LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+LogDeviceProfileManager: Active device profile: [00007FE86C30D740][00007FF3CB914000 82] Windows
+LogCsvProfiler: Display: Metadata set : deviceprofile="Windows"
+LogInit: Running DelayedAutoRegister Phase DeviceProfileManagerReady
+LogStreaming: Display: FlushAsyncLoading(8): 8 QueuedPackages, 0 AsyncPackages
+LogFilePackageStore: Updated: NewPackages=536, OldPackages=0, TotalPackages=536
+LogStreaming: Display: Partially loaded package /Engine/EngineMaterials/WorldGridMaterial (state: WaitingForIo) to avoid deadlock when it was recursively flushed by package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: PostLoad). UniqueCallstack(-1).
+LogStreaming: Display: Partially loaded package /Engine/EngineMaterials/DefaultDeferredDecalMaterial (state: WaitingForIo) to avoid deadlock when it was recursively flushed by package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: PostLoad). UniqueCallstack(-1).
+LogStreaming: Display: Partially loaded package /Engine/EngineMaterials/DefaultLightFunctionMaterial (state: WaitingForIo) to avoid deadlock when it was recursively flushed by package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: PostLoad). UniqueCallstack(-1).
+LogStreaming: Display: Partially loaded package /Engine/EngineMaterials/DefaultPostProcessMaterial (state: WaitingForIo) to avoid deadlock when it was recursively flushed by package /Engine/EngineMaterials/DefaultTextMaterialOpaque (state: PostLoad). UniqueCallstack(-1).
+LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+LogPackageLocalizationCache: Processed 115 localized package path(s) for 1 prioritized culture(s) in 0.000508 seconds
+LogStats: UGameplayTagsManager::InitializeManager -  0.001 s
+LogConfig: Applying CVar settings from Section [/Script/NNEDenoiser.NNEDenoiserSettings] File [Engine]
+LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+LogInit: Running DelayedAutoRegister Phase ObjectSystemReady
+LogModuleManager: StartProcessingNewlyLoadedObjects
+LogNiagaraDebuggerClient: Niagara Debugger Client Initialized | Session: 63D3450BDA754A2A932067A71300EA00 | Instance: CEAF9D454EFBAE0A05BAF3B1CD0283C1 (<host>-14568).
+LogNNERuntimeORT: MakeRuntimeORTDml:
+LogNNERuntimeORT:   DirectML:  yes
+LogNNERuntimeORT:   RHI D3D12: no
+LogNNERuntimeORT:   D3D12:     n/a (checked in CanCreateModelGPU)
+LogNNERuntimeORT: Interface availability:
+LogNNERuntimeORT:   GPU: n/a (checked in CanCreateModelGPU)
+LogNNERuntimeORT:   RDG: no
+LogAudio: Display: Registering Engine Module Parameter Interfaces...
+LogMetaSound: MetaSound Engine Initialized
+LogModelContextProtocol: Tool search enabled: registered 4 meta-tools (0 toolsets discoverable via list_toolsets)
+LogModelContextProtocol: Tool search enabled: registered 4 meta-tools (0 toolsets discoverable via list_toolsets)
+LogModelContextProtocol: Tool search enabled: registered 4 meta-tools (1 toolsets discoverable via list_toolsets)
+LogToolsetRegistry: Display: Registering Toolset WidgetExecutor.WidgetExecutorSubsystem
+LogModelContextProtocol: Tool search enabled: registered 4 meta-tools (2 toolsets discoverable via list_toolsets)
+LogToolsetRegistry: Display: Registering Toolset WidgetFinder.WidgetFinderSubsystem
+LogAndroidPermission: UAndroidPermissionCallbackProxy::GetInstance
+LogUObjectArray: 39468 objects as part of root set at end of initial load.
+LogUObjectArray: 4 objects are not in the root set, but can never be destroyed because they are in the DisregardForGC set.
+LogUObjectArray: CloseDisregardForGC: 39468/39468 objects in disregard for GC pool
+LogEngine: Initializing Engine...
+LogModelContextProtocol: Tool search enabled: registered 4 meta-tools (3 toolsets discoverable via list_toolsets)
+LogToolsetRegistry: Display: Registering Toolset Engine.ConsoleSubsystem
+LogModelContextProtocol: Tool search enabled: registered 4 meta-tools (4 toolsets discoverable via list_toolsets)
+LogToolsetRegistry: Display: Registering Toolset Engine.LogSubsystem
+LogGameFeatures: Initializing game features subsystem
+LogGameFeatures: Scanning for built-in game feature plugins
+LogGameFeatures: Loading 254 BuiltIn GameFeaturePlugins. Not Amortized. [Paper2D, AISupport, EnvironmentQueryEditor, ACLPlugin, AnimationData, AnimatorKit, BlendStack, ControlRigModules, ControlRigSpline, ControlRig, DeformerGraph, EaseCurveTool, GameplayInsights, IKRig, PhysicsControl, RigLogic, SkeletalMeshModelingTools, TweeningUtils, AudioInsightsRuntime, AudioInsights, AudioModulationInsights, BaseMaterial, Bridge, CameraShakePreviewer, EngineCameras, GameplayCameras, ChaosClothAssetDataflowNodes, ChaosClothAssetEditorCore, ChaosClothAsset, ChaosCloth, ChaosVD, CompositeCore, OpenColorIO, OodleNetwork, Dataflow, AnimationSharing, ConcertMain, ConcertSyncClient, ConcertSyncCore, ConcertSharedSlate, DumpGPUServices, NamingTokens, PixWinPlugin, PluginUtils, ProjectLauncher, PropertyAccessNode, RenderDocPlugin, FileSandbox, UObjectPlugin, AssetManagerEditor, AssetReferenceRestrictions, BlueprintHeaderView, BlueprintMaterialTextureNodes, ColorGrading, ConsoleVariables, ContentBrowserAssetDataSource, CurveEditorTools, DataValidation, EditorScriptingUtilities, EngineAssetDefinitions, FacialAnimation, GPUReshapeEditor, GameplayTagsEditor, GeometryMode, MaterialAssetWizard, LightMixer, ObjectMixer, ProxyLODPlugin, SequencerAnimTools, SpeedTreeImporter, UMGWidgetPreview, UVEditor, EnhancedInput, DatasmithContent, GLTFExporter, VariantManagerContent, VariantManager, AIAssistant, AgentCapability, Scribble, AutomationUtils, BackChannel, Buoyancy, ChaosCaching, ChaosEditor, ChaosNiagara, ChaosSolverPlugin, ChaosUserDataPT, CharacterAI, CommonConversation, ControlRigPhysics, DebugDraw, EditorDataStorageFeatures, EditorDataStorage, EditorPerformance, EditorTRSGizmo, Fracture, FullBodyIK, GeometryCollectionPlugin, GeometryDataflow, GizmoFramework, GlobalConfigurationData, GraphDsl, InterchangeAxfAssets, Landmass, LevelSequenceNavigatorBridge, LocalizableMessage, LoreSourceControl, MeshResizing, ModelContextProtocol, NFORDenoise, PlanarCut, PlatformCrypto, PythonScriptPlugin, RuntimeTelemetry, SequenceNavigator, SlateDebugger, SlateIM, ToolPresets, ToolsetRegistry, AIModuleToolset, AgentPluginToolset, AllToolsets, AnimBlueprintToolset, AnimationAssistantToolset, AutomationTestToolset, BlueprintToolsets, ChaosClothAssetToolset, CheatsToolset, CommonUIToolset, ConfigSettingsToolset, ConversationToolset, DataRegistryToolset, DataflowAgent, EditorToolset, FileSystemToolset, GASToolsets, GameFeaturesToolset, GameplayTagsToolset, InputToolset, LiveCodingToolset, MCPClientToolset, MVVMToolset, MediaToolset, MetaSoundToolset, MovieRenderPipelineToolset, MutableAgentSkills, NavMeshToolset, NiagaraToolsets, PCGToolset, PerfToolset, PhysicsToolsets, PluginToolset, RewindDebuggerToolset, SceneCaptureToolset, SlateInspectorToolset, StateTreeToolset, TextureGraphToolset, WidgetStaticAnalysisToolset, WorldConditionsToolset, Water, WidgetExecutor, WidgetFinder, WidgetHelper, Cascade, NiagaraPreviewContent, NiagaraSimCaching, Niagara, Fab, AlembicImporter, InterchangeAssets, InterchangeEditor, Interchange, AvfMedia, ImgMedia, MP4Utilities, MediaCompositing, MediaPlate, TmvMedia, WebMMedia, WmfMedia, MeshPainting, TcpMessaging, UdpMessaging, MetaHumanSDK, ActorSequence, LevelSequenceEditor, MovieRenderPipeline, SequenceValidator, SequencerScripting, TemplateSequence, Mutable, NNEDenoiser, NNERuntimeORT, OnlineBase, OnlineServices, OnlineSubsystemNull, OnlineSubsystemUtils, OnlineSubsystem, PCG, AutomatedPerfTestTools, LauncherChunkInstaller, ActorLayerUtilities, AndroidFileServer, AndroidPermission, AppleImageUtils, ArchVisCharacter, AssetTags, AudioCapture, AudioSynesthesia, AudioWidgets, CableComponent, ChunkDownloader, CommonUI, ComputeFramework, CustomMeshComponent, DataRegistry, SQLiteCore, ExampleDeviceProfileSelector, GameFeatures, GameplayAbilities, GameplayStateTree, GeometryCache, GeometryProcessing, GooglePAD, HairStrands, InputDebugging, LocationServicesBPLibrary, MeshModelingToolset, Metasound, MobilePatchingUtils, ModelViewViewModel, ModularGameplay, MsQuic, ProceduralMeshComponent, PropertyAccessEditor, PropertyBindingUtils, ResonanceAudio, RigVM, SignificanceManager, SkeletalMerging, SoundFields, StateTree, Synthesis, WaveTable, WebMMoviePlayer, WindowsDeviceProfileSelector, WindowsMoviePlayer, XInputDevice, WorldConditions, InterchangeTests, TraceUtilities, Takes, WorldMetrics].
+LogGameFeatures: Display: Total built in plugin load time 0.0016s
+LogStats: BuiltInGameFeaturePlugins loaded. -  0.002 s
+LogNetVersion: Set ProjectVersion to 0.1.0. Version Checksum will be recalculated on next use.
+LogInit: Texture streaming: Disabled
+LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+LogChaosDD: Creating Chaos Debug Draw Scene for world Untitled
+LogNiagara: UAV Float16 is not supported, compressed GPU emitters will be disabled.
+LogEngine: GameWindow did not exist.  Was created
+LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+LogUIActionRouter: Display: Found 0 derived classes when attemping to create action router (CommonUIActionRouterBase)
+LogInit: Display: Game Engine Initialized.
+LogNNEDenoiser: Ray Tracing is not enabled, therefore NNEDenoiser is not registered!
+LogModelContextProtocol: Registered FEngineAnalytics proxy as the default MCP analytics provider.
+LogMutable: Creating Mutable Customizable Object System.
+LogCsvProfiler: Display: Metadata set : raytracing="0"
+LogModelContextProtocol: Tool search enabled: registered 4 meta-tools (5 toolsets discoverable via list_toolsets)
+LogToolsetRegistry: Display: Registering Toolset InputToolset.InputToolset
+LogModelContextProtocol: Tool search enabled: registered 4 meta-tools (6 toolsets discoverable via list_toolsets)
+LogToolsetRegistry: Display: Registering Toolset NavMeshToolset.NavMeshToolset
+LogToolsetRegistry: Warning: Unable to register Toolset PerfToolset.CsvProfilerToolset: invalid tool list
+LogModelContextProtocol: Tool search enabled: registered 4 meta-tools (7 toolsets discoverable via list_toolsets)
+LogToolsetRegistry: Display: Registering Toolset PerfToolset.MemoryToolset
+LogModelContextProtocol: Tool search enabled: registered 4 meta-tools (8 toolsets discoverable via list_toolsets)
+LogToolsetRegistry: Display: Registering Toolset PerfToolset.StatsToolset
+LogModelContextProtocol: Tool search enabled: registered 4 meta-tools (9 toolsets discoverable via list_toolsets)
+LogToolsetRegistry: Display: Registering Toolset PerfToolset.GpuProfilerToolset
+LogModelContextProtocol: Tool search enabled: registered 4 meta-tools (10 toolsets discoverable via list_toolsets)
+LogToolsetRegistry: Display: Registering Toolset SceneCaptureToolset.SceneCaptureToolset
+LogInit: Display: Starting Game.
+LogGlobalStatus: UEngine::Browse Started Browse: "/Engine/Maps/Entry?Name=Player"
+LogNet: Browse: /Engine/Maps/Entry?Name=Player
+LogLoad: LoadMap: /Engine/Maps/Entry?Name=Player
+LogWorld: BeginTearingDown for /Temp/Untitled_0
+LogWorld: UWorld::CleanupWorld for Untitled, bSessionEnded=true, bCleanupResources=true
+LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+LogUObjectHash: Compacting FUObjectHashTables data took   0.98ms
+LogChaosDD: Creating Chaos Debug Draw Scene for world Entry
+LogLoad: Game class is 'TaoistWorldGameMode'
+LogWorld: Bringing World /Engine/Maps/Entry.Entry up for play (max tick rate 0) at 2026.12.29-22.51.18
+LogWorld: Bringing up level for play took: 0.000692
+LogTemp: Display: TAOISTWORLD_M1_INPUT_BOUND component=EnhancedInputComponent actions=6
+LogEnhancedInput: Enhanced Input local player subsystem has initialized the user settings!
+LogTemp: Display: TAOISTWORLD_M1_INPUT_CONTEXT_ADDED ok=1
+LogTemp: Display: TAOISTWORLD_M1_MENU_CREATED ok=1 blocks=34 guide_sign=1 quality=画质：中  ·  点击切换
+LogTemp: Display: TAOISTWORLD_M1_SMOKE_SCHEDULED
+LogLoad: Took 0.033535 seconds to LoadMap(/Engine/Maps/Entry)
+LogGlobalStatus: UEngine::LoadMap Load map complete /Engine/Maps/Entry
+LogPakFile: AllPaks IndexSizes: DirectoryHashSize=32, PathHashSize=16, EntriesSize=28672, DirTreeIndexSize=185808, TotalSize=214528
+LogInit: Running DelayedAutoRegister Phase EndOfEngineInit
+LogInit: Display: Engine is initialized. Leaving FEngineLoop::Init()
+LogLoad: (Engine Initialization) Total time: 2.42 seconds
+LogGenericApplication: Registered external input device (1 external input device(s) now registered).
+LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+LogTrace: Display: Control listening on port 1985
+LogTemp: Display: TAOISTWORLD_M1_SMOKE_MENU_READY menu=1 gameplay=0
+LogViewport: Display: Viewport MouseLockMode Changed, DoNotLock -> LockOnCapture
+LogViewport: Display: Viewport MouseCaptureMode Changed, NoCapture -> CapturePermanently
+LogViewport: Display: Player bShowMouseCursor Changed, True -> False
+LogTemp: Display: TAOISTWORLD_M1_ENTER_WORLD active=1
+LogTemp: Display: TAOISTWORLD_M1_FOCUS id=M1_GuideSign
+LogTemp: Display: TAOISTWORLD_M1_INTERACT_PROMPT id=M1_GuideSign
+LogTemp: Display: TAOISTWORLD_M1_INTERACT id=M1_GuideSign
+LogTemp: Display: TAOISTWORLD_M1_SMOKE_INTERACTION ok=1 id=M1_GuideSign prompt_empty=0 toast_empty=0
+LogTemp: Display: TAOISTWORLD_M1_SMOKE_MOVE_START position=(-700.0,0.0,98.2)
+LogTemp: Display: TAOISTWORLD_M1_SMOKE_MOVE_END position=(978.8,0.0,98.1) distance=1678.8 ok=1
+LogTemp: Display: TAOISTWORLD_M1_SMOKE_COLLISION position=(996.0,-300.0,92.2) delta=146.0 ok=1
+LogTemp: Display: TAOISTWORLD_M1_SMOKE_OK move=1 collision=1 interaction=1
+LogWindows: FPlatformMisc::RequestExit(0, <NoCallSiteInfo>)
+LogWindows: FPlatformMisc::RequestExitWithStatus(0, 0, <NoCallSiteInfo>)
+LogCore: Engine exit requested (reason: Win RequestExit)
+LogCore: Engine exit requested (reason: EngineExit() was called; note: exit was already requested)
+LogInit: Display: PreExit Game.
+LogWorld: BeginTearingDown for /Engine/Maps/Entry
+LogWorld: UWorld::CleanupWorld for Entry, bSessionEnded=true, bCleanupResources=true
+LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+LogRuntimeTelemetry: Recording EnginePreExit events
+LogToolsetRegistry: Display: Unregistering Toolset Engine.ConsoleSubsystem
+LogModelContextProtocol: Tool search enabled: registered 4 meta-tools (9 toolsets discoverable via list_toolsets)
+LogToolsetRegistry: Display: Unregistering Toolset Engine.LogSubsystem
+LogModelContextProtocol: Tool search enabled: registered 4 meta-tools (8 toolsets discoverable via list_toolsets)
+LogGameFeatures: Shutting down game features subsystem
+LogGenericApplication: Multi-threaded input pipeline shut down (proxy removed, real handler restored).
+LogSlate: Request Window 'TaoistWorld (64-bit Development PCD3D_SM6) ' being destroyed
+LogSlate: Window 'TaoistWorld (64-bit Development PCD3D_SM6) ' being destroyed
+LogSlate: Slate User Destroyed.  User Index 0, Is Virtual User: 0
+LogExit: Preparing to exit.
+LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+LogDemo: Cleaned up 0 splitscreen connections, owner deletion: enabled
+LogExit: Game engine shut down
+LogExit: Object subsystem successfully closed.
+LogModelContextProtocol: Tool search enabled: registered 4 meta-tools (0 toolsets discoverable via list_toolsets)
+LogChaosDD: Chaos Debug Draw Shutdown
+LogNFORDenoise: NFORDenoise function shutting down
+LogPakFile: Destroying PakPlatformFile
+LogExit: Exiting.

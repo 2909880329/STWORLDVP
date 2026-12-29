@@ -37,6 +37,8 @@ POC_RAW = DOCS / "verification" / "poc-01-pytest.raw.txt"
 POC_SRC = ROOT / "server" / "src" / "taoistworld" / "domain" / "bazi"
 M0_REPORT = DOCS / "verification" / "m0-report.md"
 M0_OPENAPI = DOCS / "architecture" / "contracts" / "m0-health.openapi.json"
+M1_REPORT = DOCS / "verification" / "m1-report.md"
+M1_SCREENSHOTS = DOCS / "verification" / "m1-screenshots"
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 W_NS = {"w": W[1:-1]}
@@ -301,15 +303,23 @@ class EnvironmentAuditTests(unittest.TestCase):
 
 
 class ScopeGuardTests(unittest.TestCase):
-    def test_m0_scope_has_ue_and_health_skeleton_but_no_gameplay_or_business_apis(self):
+    def test_m1_scope_has_walkable_greybox_but_no_later_systems_or_business_apis(self):
         project = ROOT / "client" / "Unreal" / "TaoistWorld"
         expected_source_files = {
             "README.md", "TaoistWorld.uproject",
-            "Config/DefaultEngine.ini", "Config/DefaultGame.ini",
+            "Config/DefaultEngine.ini", "Config/DefaultGame.ini", "Config/DefaultInput.ini",
             "Source/TaoistWorld.Target.cs", "Source/TaoistWorldEditor.Target.cs",
             "Source/TaoistWorld/TaoistWorld.Build.cs", "Source/TaoistWorld/TaoistWorld.cpp",
             "Source/TaoistWorld/TaoistWorld.h", "Source/TaoistWorld/TaoistWorldGameInstance.cpp",
             "Source/TaoistWorld/TaoistWorldGameInstance.h",
+            "Source/TaoistWorld/M1/TaoistWorldFirstPersonCharacter.cpp",
+            "Source/TaoistWorld/M1/TaoistWorldFirstPersonCharacter.h",
+            "Source/TaoistWorld/M1/TaoistWorldGameMode.cpp", "Source/TaoistWorld/M1/TaoistWorldGameMode.h",
+            "Source/TaoistWorld/M1/TaoistWorldPlayerController.cpp", "Source/TaoistWorld/M1/TaoistWorldPlayerController.h",
+            "Source/TaoistWorld/UI/TaoistWorldHudWidget.cpp", "Source/TaoistWorld/UI/TaoistWorldHudWidget.h",
+            "Source/TaoistWorld/UI/TaoistWorldMainMenuWidget.cpp", "Source/TaoistWorld/UI/TaoistWorldMainMenuWidget.h",
+            "Source/TaoistWorld/World/TaoistWorldInteractable.cpp", "Source/TaoistWorld/World/TaoistWorldInteractable.h",
+            "Source/TaoistWorld/World/TaoistWorldYard.cpp", "Source/TaoistWorld/World/TaoistWorldYard.h",
         }
         actual_source = {
             str(p.relative_to(project)).replace("\\", "/")
@@ -317,10 +327,27 @@ class ScopeGuardTests(unittest.TestCase):
             if p.is_file() and not any(part in {"Binaries", "Build", "DerivedDataCache", "Intermediate", "Saved", "Content"} for part in p.relative_to(project).parts)
         }
         self.assertEqual(actual_source, expected_source_files)
-        # M0 has no authored .umap/.uasset or database files.
+        # M1 is a runtime greybox: no authored .umap/.uasset or database files.
         for folder in (ROOT / "client" / "Unreal" / "TaoistWorld" / "Source", ROOT / "client" / "Unreal" / "TaoistWorld" / "Config"):
             self.assertFalse(any(p.suffix.lower() in {".umap", ".uasset", ".sqlite", ".db"} for p in folder.rglob("*") if p.is_file()))
         self.assertFalse((project / "Content").exists() and any(p.is_file() for p in (project / "Content").rglob("*")))
+        # No later-phase system source or content was added in M1.
+        source_names = "\n".join(p.name.lower() for p in (project / "Source").rglob("*") if p.is_file())
+        for forbidden_name in ("dialogue", "incense", "bazi", "savegame", "inventory", "database"):
+            self.assertNotIn(forbidden_name, source_names)
+        for marker in ("GlobalDefaultGameMode=/Script/TaoistWorld.TaoistWorldGameMode", "DefaultInputComponentClass=/Script/EnhancedInput.EnhancedInputComponent"):
+            self.assertIn(marker, (project / "Config" / ("DefaultInput.ini" if "DefaultInputComponentClass" in marker else "DefaultEngine.ini")).read_text(encoding="utf-8"))
+        for name in ("TAOISTWORLD_M1_SMOKE_OK move=1 collision=1 interaction=1",):
+            for log_name in ("m1-ue-smoke.log", "m1-ue-smoke-gpu.log"):
+                text = (DOCS / "verification" / log_name).read_text(encoding="utf-8")
+                self.assertIn(name, text)
+                self.assertIn("TAOISTWORLD_M1_INPUT_BOUND component=EnhancedInputComponent actions=6", text)
+                self.assertIn("TAOISTWORLD_M1_INPUT_CONTEXT_ADDED ok=1", text)
+                self.assertNotIn("Error:", text)
+                self.assertNotIn("Fatal error", text)
+        for name in ("m1-menu.png", "m1-courtyard-approach.png", "m1-hall-approach.png"):
+            self.assertTrue((M1_SCREENSHOTS / name).is_file())
+            self.assertGreater((M1_SCREENSHOTS / name).stat().st_size, 100000)
 
         # Approved PoC files remain under the domain package.
         for name in ("core.py", "terms.py", "models.py", "constants.py", "__init__.py"):
@@ -358,7 +385,7 @@ class ScopeGuardTests(unittest.TestCase):
         assert "ENV-01 仍未通过" not in env
 
     def test_required_planning_artifacts_exist_and_are_nonempty(self):
-        for path in (PLAN_MD, PLAN_DOCX, PLAN_PDF, TRACE_MD, POC_MD, SOURCE_EXTRACT, M0_REPORT, M0_OPENAPI):
+        for path in (PLAN_MD, PLAN_DOCX, PLAN_PDF, TRACE_MD, POC_MD, SOURCE_EXTRACT, M0_REPORT, M0_OPENAPI, M1_REPORT):
             with self.subTest(path=path.name):
                 self.assertTrue(path.is_file())
                 self.assertGreater(path.stat().st_size, 1000)
