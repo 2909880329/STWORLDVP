@@ -9,15 +9,15 @@
 | 计划与决策 | 负责人在本对话回复“确认”：D-01～D-16 按推荐项；记录见 [approval-record.md](docs/planning/approval-record.md) |
 | **PoC-01 四柱核心** | **技术验证通过**：`74 passed in 6.36s`，0 failed/error/skip；仅限四柱切片，见 [PoC 验证报告](docs/verification/poc-01-report.md) 与 [原样 pytest 日志](docs/verification/poc-01-pytest.raw.txt) |
 | **ENV-01 工具链** | **通过**：Python 3.12.10 `.venv`；VS Community 2022 17.14.47（Game/Desktop C++ 工作负载）；MSVC 19.44.35230；Windows SDK 10.0.26100.0；CMake 3.31.6；**UE 5.9.0（CL 61469031）在 `D:\UE\UE_5.9`**。实际编译 `EnvSmokeEditor` 成功，UnrealEditor-Cmd 运行临时工程 commandlet 返回 0。见 [ENV-01 记录](docs/verification/env-01-toolchain.md) |
-| D-15 | **未完成（M0 前置）**：无 `.git`、无 Git 提交身份/许可证/远端；需负责人提供并授权 |
-| M0 | **未开始**：等待负责人确认 ENV/PoC 门禁并落实 D-15 |
+| D-15 | **远端基线已建立**：本地 Git 仓库与 GitHub 公开空仓库已推送对齐，远程 `main`=`76ce1116`；提交身份暂用 GitHub noreply 本地配置，许可证仍待负责人选定（未添加 LICENSE） |
+| M0 | **未开始**：等待负责人确认 ENV/PoC 门禁与三项规则参数，并最终确认 D-15 身份/许可证 |
 
 汇总证据索引见 [gate-status.md](docs/verification/gate-status.md)。
 
 ## 请负责人确认/提供
 
 1. **PoC 证据落地三项规则参数**：候选支持年份 **1900–2100**；节气临界 **±120 秒安全窗口**；按已批准的 23:00 换日，**未知时间时普通日期的日柱也为两候选**。完整理由见 PoC 报告第 5 节。
-2. **D-15**：Git 提交身份（姓名/邮箱）、许可证决定、GitHub 远端授权或地址；在此之前只能保持本地文件，不开始 M0、不伪造仓库记录。
+2. **D-15 最终确认**：仓库已公开并推送（见 [仓库配置记录](docs/planning/d15-repository-record.md)）。请确认或修改提交显示名/邮箱，以及许可证选择（可暂不添加开源许可证、保留所有权利）。在确认前不开始 M0。
 
 ## 关键文件
 
