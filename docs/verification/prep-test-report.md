@@ -4,7 +4,7 @@
 
 ## 1. 结论
 
-本轮筹备交付物已按可复跑命令验证：**17 项自动化检查全部通过（17 passed，0 failed，0 errors，0 skipped，耗时 0.048 秒，退出码 0）**；完整逐项输出见 [prep-tests.raw.txt](prep-tests.raw.txt)。正式计划 DOCX 可由仓库内 Markdown 源重新生成，并成功导出为 22 页 PDF；已人工/图像检查封面、目录、主要任务表、风险表、确认表和末页，页眉页脚、页码、表格续页均正常。
+本轮筹备交付物已按可复跑命令验证：**17 项自动化检查全部通过（17 passed，0 failed，0 errors，0 skipped，耗时 0.123 秒，退出码 0）**；完整逐项输出见 [prep-tests.raw.txt](prep-tests.raw.txt)。正式计划 DOCX 可由仓库内 Markdown 源重新生成，并成功导出为 22 页 PDF；已人工/图像检查封面、目录、主要任务表、风险表、确认表和末页，页眉页脚、页码、表格续页均正常。
 
 **重要边界**：这些测试只证明筹备交付物真实存在、内容一致、任务估算加总一致、需求映射齐全、来源文件未被改动，并在负责人批准后确认仅新增了 PoC 四柱领域代码、未提前创建 UE/API/数据库/LLM 或游戏实现。它们**不是** UE 自动化、八字排盘、AI 对话、账号隔离或任何 MVP-01～14 的测试结果。PoC 的真实排盘测试在 `server/tests`，另见 [PoC 验证报告](poc-01-report.md)；本报告不为其背书。本轮未运行 UE、后端 API 或 LLM。
 
@@ -15,7 +15,7 @@
 | 环境审计脚本 | `powershell -NoProfile -ExecutionPolicy Bypass -File tools\env_audit.ps1 -OutputDirectory docs\verification` | 成功写出 `environment-audit.json` 与 `environment-audit.md`；生成时间 `2026-12-29T19:44:55+08:00`（JSON 内记录）；脚本未安装软件、未调用模型或运行历法计算 |
 | 正式 Word 生成 | 本机 DSH 随附 Python 3.12.14 + python-docx 1.2.0：`python -X utf8 tools\render_plan_docx.py` | 退出码 0；`blocks=132 tables=19 headings=39 content_width_twips=9978` |
 | Word → PDF | 通过当前会话的 office `document_convert`（文档渲染后端为 LibreOffice）导出 | 1,392,471 字节，22 页；元数据标题/作者正确。导出器报告仅 Courier 字体替代，图片检查未发现截断、重叠或页码异常；DOCX 为可编辑主交付，PDF 为阅读预览 |
-| 自动化筹备/边界检查 | `python -X utf8 -m unittest discover -s tests -v`（工作目录 `D:\NBxiangmu`） | `Ran 17 tests in 0.048s / OK`，退出码 0；逐项输出已原样保存为 `prep-tests.raw.txt` |
+| 自动化筹备/边界检查 | `python -X utf8 -m unittest discover -s tests -v`（工作目录 `D:\NBxiangmu`） | `Ran 17 tests in 0.123s / OK`，退出码 0；逐项输出已原样保存为 `prep-tests.raw.txt` |
 
 ### 2.1 自动化检查覆盖（17 项）
 
@@ -25,9 +25,9 @@
 | RequirementsTraceTests | 3 | 58 个需求 ID 唯一且完整出现；MVP-01～14 逐项映射一次；八个接口路径、八个数据对象与关键禁止项被保留，状态均未冒称通过 |
 | PlanTests | 5 | D-01～D-16、R-01～R-15 完整；37 个任务估算逐组与阶段汇总一致，合计 52–83、基准 66；Markdown 的 39 个标题和全部表单元格都出现在 DOCX；DOCX ZIP 完整、PDF 有效；关键不可变规则和当前环境结论保留 |
 | EnvironmentAuditTests | 3 | 报告有时间、机器/工具实测字段和缺失项；CPU/内存/GPU 等与计划一致；不包含用户目录、MachineId 或 API 密钥字段；Markdown 与 JSON 同步 |
-| ScopeGuardTests | 3 | `client/` 仍只有 README、无 UE 工程/游戏代码；`server/` 仅新增批准的 PoC 四柱领域模块与其测试，无 API、数据库或 LLM 导入；原 PoC 任务书与执行报告相互链接，执行证据真实存在；必要交付文件均非空 |
+| ScopeGuardTests | 3 | M0 允许的 UE 工程骨架/M0 health API 与 PoC 文件存在；客户端暂无 `.umap/.uasset` 或 M1+ 模块，OpenAPI 仅 `/health`，无 DB/LLM 导入；原 PoC 任务书/执行报告及 ENV 证据真实存在；必要交付文件均非空 |
 
-**测试文件**：`tests/test_prep_deliverables.py`。该测试只用 Python 标准库；本机用 DSH 随附 Python 3.12.14 执行，因为系统 PATH 的 `python` 仍是旧的 WindowsApps 占位（见环境审计）。ENV-01 已另行建立项目自己的 `.venv` 供 PoC 使用；这些文档脚本仍由 DSH 运行时执行，不构成产品依赖。
+**测试文件**：`tests/test_prep_deliverables.py`。该测试只用 Python 标准库；本机用已安装的 `D:\Dev\Python312\python.exe`（Python 3.12.10）执行。系统 PATH 的 `python` 仍是旧 WindowsApps 占位，项目统一使用显式解释器；PoC/M0 后端测试另用项目 `.venv`，文档工具生成本轮此前使用 DSH 随附 Python + python-docx，不构成产品依赖。
 
 ### 2.2 文档生成与渲染审计
 
@@ -45,7 +45,7 @@
 | `docs/planning/PoC-01_确定性八字排盘核心.md` | 10,343 | `b629c40b9e7f0c7e4be90954d685bc7f8ecfc3ee61a8c2404d5dac91bdafd2f2` |
 | `docs/requirements/需求分析与追踪矩阵.md` | 23,499 | `eb04a720c0ed056f1c120e0c46c3c51150116fcc6a4cde71eea0108fd8cb7916` |
 | `docs/verification/environment-audit.json` | 10,021 | `5ac43deb6a68e6d968a54d277da9fcfdfb0f2c26f2efc36c7115bbfbf80ba2cb` |
-| `docs/verification/prep-tests.raw.txt` | 2,714 | `6990da6b7149d695127a5cda56bf470d27b1d85b8b3fa55847bd9e9b0bdcd440` |
+| `docs/verification/prep-tests.raw.txt` | 2,742 | `477f94e78704c8cc3e41748db32f7a7530ea11d8ea83c14cdfbb24b4ffcc196e` |
 
 校验值对应本轮最终交付。如果之后修改来源并重建，重新运行测试并重新生成本报告；不得只改 Word 而让 Markdown、PDF 和校验值失配。
 

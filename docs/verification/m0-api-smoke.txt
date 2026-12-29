@@ -1,0 +1,7 @@
+M0 API loopback smoke 2026-12-29T21:58:21.8225910+08:00
+health_status=200
+health_request_id=m0-run-evidence-001
+health_body={"status":"ok","service":"taoistworld-api","version":"0.1.0","environment":"development"}
+missing_status=404
+missing_body={"error":{"code":"NOT_FOUND","message":"Not Found","request_id":"m0-run-evidence-404"}}
+note=404 query token intentionally supplied to verify structured app log contains path only.

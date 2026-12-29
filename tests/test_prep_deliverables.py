@@ -35,6 +35,8 @@ ENV_REPORT = DOCS / "verification" / "env-01-toolchain.md"
 POC_REPORT = DOCS / "verification" / "poc-01-report.md"
 POC_RAW = DOCS / "verification" / "poc-01-pytest.raw.txt"
 POC_SRC = ROOT / "server" / "src" / "taoistworld" / "domain" / "bazi"
+M0_REPORT = DOCS / "verification" / "m0-report.md"
+M0_OPENAPI = DOCS / "architecture" / "contracts" / "m0-health.openapi.json"
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 W_NS = {"w": W[1:-1]}
@@ -299,30 +301,42 @@ class EnvironmentAuditTests(unittest.TestCase):
 
 
 class ScopeGuardTests(unittest.TestCase):
-    def test_only_approved_poc_server_scope_exists_not_m0_game_code(self):
-        client_files = sorted(
-            str(p.relative_to(ROOT)).replace("\\", "/")
-            for p in (ROOT / "client").rglob("*") if p.is_file()
-        )
-        self.assertEqual(client_files, ["client/README.md"])
-        forbidden_suffixes = {".uproject", ".uasset", ".umap", ".cpp", ".h", ".sqlite", ".db"}
-        found = [
-            str(p.relative_to(ROOT))
-            for folder in (ROOT / "client", ROOT / "server", ROOT / "docs")
-            for p in folder.rglob("*")
-            if p.is_file() and p.suffix.lower() in forbidden_suffixes
-        ]
-        self.assertEqual(found, [])
-        # Approved PoC files are present under the domain package only.
+    def test_m0_scope_has_ue_and_health_skeleton_but_no_gameplay_or_business_apis(self):
+        project = ROOT / "client" / "Unreal" / "TaoistWorld"
+        expected_source_files = {
+            "README.md", "TaoistWorld.uproject",
+            "Config/DefaultEngine.ini", "Config/DefaultGame.ini",
+            "Source/TaoistWorld.Target.cs", "Source/TaoistWorldEditor.Target.cs",
+            "Source/TaoistWorld/TaoistWorld.Build.cs", "Source/TaoistWorld/TaoistWorld.cpp",
+            "Source/TaoistWorld/TaoistWorld.h", "Source/TaoistWorld/TaoistWorldGameInstance.cpp",
+            "Source/TaoistWorld/TaoistWorldGameInstance.h",
+        }
+        actual_source = {
+            str(p.relative_to(project)).replace("\\", "/")
+            for p in project.rglob("*")
+            if p.is_file() and not any(part in {"Binaries", "Build", "DerivedDataCache", "Intermediate", "Saved", "Content"} for part in p.relative_to(project).parts)
+        }
+        self.assertEqual(actual_source, expected_source_files)
+        # M0 has no authored .umap/.uasset or database files.
+        for folder in (ROOT / "client" / "Unreal" / "TaoistWorld" / "Source", ROOT / "client" / "Unreal" / "TaoistWorld" / "Config"):
+            self.assertFalse(any(p.suffix.lower() in {".umap", ".uasset", ".sqlite", ".db"} for p in folder.rglob("*") if p.is_file()))
+        self.assertFalse((project / "Content").exists() and any(p.is_file() for p in (project / "Content").rglob("*")))
+
+        # Approved PoC files remain under the domain package.
         for name in ("core.py", "terms.py", "models.py", "constants.py", "__init__.py"):
             self.assertTrue((POC_SRC / name).is_file(), name)
         forbidden_markers = (
-            "import fastapi", "from fastapi", "import sqlalchemy", "from sqlalchemy",
-            "import alembic", "from alembic", "import openai", "import httpx", "import requests",
+            "import sqlalchemy", "from sqlalchemy", "import alembic", "from alembic",
+            "import openai", "import anthropic", "import httpx", "import requests", "import sqlite3",
         )
-        production_text = "\n".join(p.read_text(encoding="utf-8") for p in POC_SRC.glob("*.py"))
+        production_text = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "server" / "src" / "taoistworld").rglob("*.py"))
         for marker in forbidden_markers:
             self.assertNotIn(marker, production_text)
+        schema = json.loads(read(M0_OPENAPI))
+        self.assertEqual(set(schema["paths"]), {"/health"})
+        self.assertIn("GET /health", "\n".join(
+            path.read_text(encoding="utf-8") for path in (ROOT / "server" / "src" / "taoistworld" / "api").glob("*.py")
+        ).replace('@router.get("', "GET ").replace('"', ""))
 
     def test_original_poc_spec_is_preserved_and_execution_is_recorded(self):
         text = read(POC_MD)
@@ -344,7 +358,7 @@ class ScopeGuardTests(unittest.TestCase):
         assert "ENV-01 仍未通过" not in env
 
     def test_required_planning_artifacts_exist_and_are_nonempty(self):
-        for path in (PLAN_MD, PLAN_DOCX, PLAN_PDF, TRACE_MD, POC_MD, SOURCE_EXTRACT):
+        for path in (PLAN_MD, PLAN_DOCX, PLAN_PDF, TRACE_MD, POC_MD, SOURCE_EXTRACT, M0_REPORT, M0_OPENAPI):
             with self.subTest(path=path.name):
                 self.assertTrue(path.is_file())
                 self.assertGreater(path.stat().st_size, 1000)

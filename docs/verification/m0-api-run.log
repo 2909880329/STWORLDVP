@@ -1,0 +1,3 @@
+{"timestamp":"2026-12-29T13:58:21.391Z","level":"INFO","logger":"taoistworld","message":"application_created","event":"application_created"}
+{"timestamp":"2026-12-29T13:58:21.699Z","level":"INFO","logger":"taoistworld.http","message":"request_completed","event":"request_completed","request_id":"m0-run-evidence-001","method":"GET","path":"/health","status_code":200,"duration_ms":2.262}
+{"timestamp":"2026-12-29T13:58:21.741Z","level":"INFO","logger":"taoistworld.http","message":"request_completed","event":"request_completed","request_id":"m0-run-evidence-404","method":"GET","path":"/missing","status_code":404,"duration_ms":0.35}

@@ -1,0 +1,6 @@
+M0 UE editor build: exit=0; Result: Succeeded; log=docs/verification/m0-ue-editor-build.log
+M0 UE package: exit=0; BUILD SUCCESSFUL; BuildCookRun time=350.42 s; AutomationTool exiting with ExitCode=0; log=docs/verification/m0-ue-package.log
+M0 packaged run (nullrhi): packaged_run_exit=0; markers TAOISTWORLD_M0_SMOKE_STARTED + TAOISTWORLD_M0_SMOKE_EXIT_REQUEST + LogExit: Exiting.; log=docs/verification/m0-ue-packaged-smoke.log
+M0 packaged run (normal renderer): packaged_gpu_run_exit=0; markers present; log=docs/verification/m0-ue-packaged-smoke-gpu.log
+Archive: D:\Dev\TaoistWorld-M0-Build (outside repo; 41 files, about 0.64 GB); launcher TaoistWorld.exe file version ++UE5+Release-5.9-CL-61469031
+Known non-blocking engine log: LogEnhancedInput reports missing PlayerInput on blank engine Entry map before M1 player controller/input setup; process exits 0 and this is not a gameplay/input acceptance.
