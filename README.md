@@ -9,7 +9,7 @@
 | 计划与决策 | 负责人在本对话回复“确认”：D-01～D-16 按推荐项；记录见 [approval-record.md](docs/planning/approval-record.md) |
 | **PoC-01 四柱核心** | **技术验证通过**：`74 passed in 6.36s`，0 failed/error/skip；仅限四柱切片，见 [PoC 验证报告](docs/verification/poc-01-report.md) 与 [原样 pytest 日志](docs/verification/poc-01-pytest.raw.txt) |
 | **ENV-01 工具链** | **通过**：Python 3.12.10 `.venv`；VS Community 2022 17.14.47（Game/Desktop C++ 工作负载）；MSVC 19.44.35230；Windows SDK 10.0.26100.0；CMake 3.31.6；**UE 5.9.0（CL 61469031）在 `D:\UE\UE_5.9`**。实际编译 `EnvSmokeEditor` 成功，UnrealEditor-Cmd 运行临时工程 commandlet 返回 0。见 [ENV-01 记录](docs/verification/env-01-toolchain.md) |
-| D-15 | **远端基线已建立**：本地 Git 仓库与 GitHub 公开空仓库已推送对齐，远程 `main`=`76ce1116`；提交身份暂用 GitHub noreply 本地配置，许可证仍待负责人选定（未添加 LICENSE） |
+| D-15 | **远端基线已建立**：本地 Git 仓库与 GitHub 公开仓库已推送对齐（首个基线 `76ce1116`，后续文档提交见远端当前 `main`）；提交身份暂用 GitHub noreply 本地配置，许可证仍待负责人选定（未添加 LICENSE） |
 | M0 | **未开始**：等待负责人确认 ENV/PoC 门禁与三项规则参数，并最终确认 D-15 身份/许可证 |
 
 汇总证据索引见 [gate-status.md](docs/verification/gate-status.md)。

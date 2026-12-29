@@ -10,7 +10,7 @@
 | ENV-01：Python 3.12 独立 `.venv` | 通过 | `.venv\Scripts\python.exe --version` 为 3.12.10；`.venv` 中 74 项测试通过；`pip check` 正常 |
 | ENV-01：VS 2022 17.14.47 / MSVC / Windows SDK / CMake | 通过 | `env-01-toolchain.md`；`env-01-msvc-version-build.log`；`env-01-vs-components.txt`；两个 C++ 工作负载与 CMake 3.31.6 实查 |
 | ENV-01：Unreal Engine 5.9.0 安装、识别、实际 C++ 编译与启动 | **通过** | `D:\UE\UE_5.9`，Build.version 5.9.0 CL 61469031；`env-01-ue-build.log`（UBT `Result: Succeeded`）；`env-01-ue-commandlet-smoke.log`（`ENV01_SMOKE_OK`，退出码 0） |
-| D-15：Git 本地仓库、GitHub 远端、提交身份、许可证 | **远端基线已建立；身份/许可证待负责人最终确认** | `docs/planning/d15-repository-record.md`：公开仓库 `STWORLDVP`，远程 `main`=`76ce1116` 与本地一致；许可证明细未添加 LICENSE |
+| D-15：Git 本地仓库、GitHub 远端、提交身份、许可证 | **远端基线已建立；身份/许可证待负责人最终确认** | `docs/planning/d15-repository-record.md`：公开仓库 `STWORLDVP`，首个基线 `76ce1116` 已推送，远端当前 `main` 与本地一致；许可证明细未添加 LICENSE |
 | M0 游戏/后端工程 | **未开始，符合门禁要求** | `client/` 仍只有 README；`server/` 只有已批准 PoC 领域模块和测试，无 HTTP/DB/LLM |
 
 ## 当前只待负责人
