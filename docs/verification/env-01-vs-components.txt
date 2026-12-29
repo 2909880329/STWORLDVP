@@ -1,0 +1,64 @@
+Visual Studio workloads/components — checked 2026-12-29
+[
+  {
+    "instanceId": "f201b04a",
+    "installDate": "2026-12-29T12:04:21Z",
+    "installationName": "VisualStudio/17.14.47+38010.16",
+    "installationPath": "D:\\Dev\\VS2022\\Community",
+    "installationVersion": "17.14.38010.16",
+    "productId": "Microsoft.VisualStudio.Product.Community",
+    "productPath": "D:\\Dev\\VS2022\\Community\\Common7\\IDE\\devenv.exe",
+    "state": 4294967295,
+    "isComplete": true,
+    "isLaunchable": true,
+    "isPrerelease": false,
+    "isRebootRequired": false,
+    "displayName": "Visual Studio Community 2022",
+    "description": "����ǿ��� IDE����ѧ��������Դ��������ߺ͸������ʹ��",
+    "channelId": "VisualStudio.17.Release",
+    "channelUri": "https://aka.ms/vs/17/release/channel",
+    "enginePath": "C:\\Program Files (x86)\\Microsoft Visual Studio\\Installer\\resources\\app\\ServiceHub\\Services\\Microsoft.VisualStudio.Setup.Service",
+    "installChannelUri": "https://aka.ms/vs/17/release/572711541_1874228081/channel",
+    "installedChannelId": "VisualStudio.17.Release",
+    "installedChannelUri": "https://aka.ms/vs/17/release/channel",
+    "releaseNotes": "https://docs.microsoft.com/en-us/visualstudio/releases/2022/release-notes-v17.14#17.14.47",
+    "resolvedInstallationPath": "D:\\Dev\\VS2022\\Community",
+    "thirdPartyNotices": "https://go.microsoft.com/fwlink/?LinkId=661288",
+    "updateDate": "2026-12-29T12:04:21.8799538Z",
+    "catalog": {
+      "buildBranch": "d17.14",
+      "buildVersion": "17.14.38010.16",
+      "id": "VisualStudio/17.14.47+38010.16",
+      "localBuild": "build-lab",
+      "manifestName": "VisualStudio",
+      "manifestType": "installer",
+      "productDisplayVersion": "17.14.47",
+      "productLine": "Dev17",
+      "productLineVersion": "2022",
+      "productMilestone": "RTW",
+      "productMilestoneIsPreRelease": "False",
+      "productName": "Visual Studio",
+      "productPatchVersion": "47",
+      "productPreReleaseMilestoneSuffix": "1.0",
+      "productSemanticVersion": "17.14.47+38010.16",
+      "requiredEngineVersion": "3.14.2094.42856"
+    },
+    "properties": {
+      "campaignId": "",
+      "channelManifestId": "VisualStudio.17.Release/17.14.47+38010.16",
+      "includeRecommended": "1",
+      "nickname": "",
+      "setupEngineFilePath": "C:\\Program Files (x86)\\Microsoft Visual Studio\\Installer\\setup.exe"
+    }
+  }
+]
+Microsoft.VisualStudio.Workload.NativeGame => INSTALLED
+Microsoft.VisualStudio.Workload.NativeDesktop => INSTALLED
+Microsoft.VisualStudio.Component.VC.CMake.Project => INSTALLED
+Microsoft.VisualStudio.Component.VC.Tools.x86.x64 => INSTALLED
+Microsoft.VisualStudio.Component.Windows11SDK.26100 => INSTALLED
+cmake:
+D:\Dev\VS2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe
+cmake version 3.31.6-msvc6
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).

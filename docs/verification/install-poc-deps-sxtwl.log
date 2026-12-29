@@ -1,0 +1,16 @@
+Collecting sxtwl==2.0.7
+  Using cached sxtwl-2.0.7.tar.gz (163 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: sxtwl
+  Building wheel for sxtwl (pyproject.toml): started
+  Building wheel for sxtwl (pyproject.toml): finished with status 'done'
+  Created wheel for sxtwl: filename=sxtwl-2.0.7-cp312-cp312-win_amd64.whl size=198986 sha256=e14dd4b4c2c14560790ffd3e93c75d6f3f73c22f4a72126887ac31321e9284d4
+  Stored in directory: c:\users\<local-user>\appdata\local\pip\cache\wheels\a6\11\cd\dc6f3a8955a5fa322f956762539a7215124559cfdac5ac7f03
+Successfully built sxtwl
+Installing collected packages: sxtwl
+Successfully installed sxtwl-2.0.7

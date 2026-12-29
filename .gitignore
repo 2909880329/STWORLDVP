@@ -1,0 +1,52 @@
+# OS / editor / temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.bak
+*~
+.idea/
+.vscode/
+
+# Secrets: keep only explicit non-secret templates
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Unreal Engine generated content (source/content stays trackable)
+client/Unreal/**/Binaries/
+client/Unreal/**/DerivedDataCache/
+client/Unreal/**/Intermediate/
+client/Unreal/**/Saved/
+client/Unreal/**/.vs/
+*.VC.db
+*.sln
+
+# Local runtime data, logs and provider output
+var/
+logs/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+# Verification logs are reviewed evidence; allow those kept under docs/.
+!docs/verification/*.log

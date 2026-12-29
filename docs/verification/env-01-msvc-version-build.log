@@ -1,0 +1,5 @@
+Command: VsDevCmd.bat -arch=x64 -host_arch=x64; cl /nologo /EHsc /std:c++17 version_probe.cpp /Fe:version_probe.exe; version_probe.exe
+ExitCode: 0
+Runtime stdout: MSVC_OK _MSC_VER=1944 _MSC_FULL_VER=194435230 _MSC_BUILD=0
+--- compiler/ linker stdout+stderr ---
+version_probe.cpp

@@ -1,0 +1,2 @@
+# Preparation/documentation tools only; not product runtime dependencies.
+python-docx==1.2.0

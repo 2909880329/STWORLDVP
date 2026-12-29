@@ -1,0 +1,22 @@
+test_audit_does_not_store_secrets_or_user_profile_paths (test_prep_deliverables.EnvironmentAuditTests.test_audit_does_not_store_secrets_or_user_profile_paths) ... ok
+test_hardware_and_observed_tools_match_the_plan (test_prep_deliverables.EnvironmentAuditTests.test_hardware_and_observed_tools_match_the_plan) ... ok
+test_report_is_a_dated_machine_readable_snapshot (test_prep_deliverables.EnvironmentAuditTests.test_report_is_a_dated_machine_readable_snapshot) ... ok
+test_docx_contains_all_headings_and_table_cells (test_prep_deliverables.PlanTests.test_docx_contains_all_headings_and_table_cells) ... ok
+test_docx_is_valid_and_pdf_is_present (test_prep_deliverables.PlanTests.test_docx_is_valid_and_pdf_is_present) ... ok
+test_plan_explicitly_preserves_non_negotiable_rules (test_prep_deliverables.PlanTests.test_plan_explicitly_preserves_non_negotiable_rules) ... ok
+test_sixteen_decisions_and_fifteen_risks_are_complete (test_prep_deliverables.PlanTests.test_sixteen_decisions_and_fifteen_risks_are_complete) ... ok
+test_task_dependency_estimates_and_summary_are_consistent (test_prep_deliverables.PlanTests.test_task_dependency_estimates_and_summary_are_consistent) ... ok
+test_all_fourteen_acceptance_items_are_mapped_once (test_prep_deliverables.RequirementsTraceTests.test_all_fourteen_acceptance_items_are_mapped_once) ... ok
+test_core_objects_endpoints_and_guardrails_are_present (test_prep_deliverables.RequirementsTraceTests.test_core_objects_endpoints_and_guardrails_are_present) ... ok
+test_requirement_ids_are_unique_and_substantial (test_prep_deliverables.RequirementsTraceTests.test_requirement_ids_are_unique_and_substantial) ... ok
+test_only_approved_poc_server_scope_exists_not_m0_game_code (test_prep_deliverables.ScopeGuardTests.test_only_approved_poc_server_scope_exists_not_m0_game_code) ... ok
+test_original_poc_spec_is_preserved_and_execution_is_recorded (test_prep_deliverables.ScopeGuardTests.test_original_poc_spec_is_preserved_and_execution_is_recorded) ... ok
+test_required_planning_artifacts_exist_and_are_nonempty (test_prep_deliverables.ScopeGuardTests.test_required_planning_artifacts_exist_and_are_nonempty) ... ok
+test_copy_matches_original_hash_and_size (test_prep_deliverables.SourceDocumentTests.test_copy_matches_original_hash_and_size) ... ok
+test_docx_has_expected_body_structure_and_no_hidden_revisions (test_prep_deliverables.SourceDocumentTests.test_docx_has_expected_body_structure_and_no_hidden_revisions) ... ok
+test_extraction_is_complete_and_ordered (test_prep_deliverables.SourceDocumentTests.test_extraction_is_complete_and_ordered) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.048s
+
+OK

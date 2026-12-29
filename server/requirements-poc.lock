@@ -1,0 +1,9 @@
+colorama==0.4.6
+iniconfig==2.3.1
+lunar_python==1.5.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.1
+pytest==9.2.0
+sxtwl==2.0.7
+tzdata==2026.6

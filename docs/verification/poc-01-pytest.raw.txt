@@ -1,0 +1,93 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- D:\NBxiangmu\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\NBxiangmu\server
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 74 items
+
+tests/test_four_pillars_properties.py::test_all_twelve_jie_produce_month_uncertainty_only_where_applicable PASSED [  1%]
+tests/test_four_pillars_properties.py::test_guarded_minutes_around_lichun_are_explicitly_uncertain PASSED [  2%]
+tests/test_four_pillars_properties.py::test_guard_window_can_cross_midnight_without_choosing_a_year PASSED [  4%]
+tests/test_four_pillars_properties.py::test_unknown_time_on_midnight_guard_date_is_not_falsely_resolved PASSED [  5%]
+tests/test_four_pillars_properties.py::test_all_23_hour_rollover_and_hour_stem_states_match_oracle PASSED [  6%]
+tests/test_four_pillars_properties.py::test_calendar_and_hour_formula_over_the_supported_range PASSED [  8%]
+tests/test_four_pillars_properties.py::test_quarterly_samples_across_1900_to_2100_match_oracle PASSED [  9%]
+tests/test_four_pillars_properties.py::test_jie_instants_from_pinned_library_and_independent_oracle_agree_within_guard PASSED [ 10%]
+tests/test_four_pillars_properties.py::test_unknown_time_on_dst_skipped_or_repeated_dates_matches_independent_expectation PASSED [ 12%]
+tests/test_four_pillars_properties.py::test_reproducible_hash_and_network_isolation PASSED [ 13%]
+tests/test_four_pillars_properties.py::test_bad_or_noncanonical_timezone_inputs_are_rejected PASSED [ 14%]
+tests/test_four_pillars_properties.py::test_offset_seconds_historical_zone_can_be_used_without_offset PASSED [ 16%]
+tests/test_four_pillars_vectors.py::test_independent_vector[N01] PASSED  [ 17%]
+tests/test_four_pillars_vectors.py::test_independent_vector[N02] PASSED  [ 18%]
+tests/test_four_pillars_vectors.py::test_independent_vector[N03] PASSED  [ 20%]
+tests/test_four_pillars_vectors.py::test_independent_vector[N04] PASSED  [ 21%]
+tests/test_four_pillars_vectors.py::test_independent_vector[N05] PASSED  [ 22%]
+tests/test_four_pillars_vectors.py::test_independent_vector[N06] PASSED  [ 24%]
+tests/test_four_pillars_vectors.py::test_independent_vector[N07] PASSED  [ 25%]
+tests/test_four_pillars_vectors.py::test_independent_vector[N08] PASSED  [ 27%]
+tests/test_four_pillars_vectors.py::test_independent_vector[N09] PASSED  [ 28%]
+tests/test_four_pillars_vectors.py::test_independent_vector[N10] PASSED  [ 29%]
+tests/test_four_pillars_vectors.py::test_independent_vector[N11] PASSED  [ 31%]
+tests/test_four_pillars_vectors.py::test_independent_vector[N12] PASSED  [ 32%]
+tests/test_four_pillars_vectors.py::test_independent_vector[B01] PASSED  [ 33%]
+tests/test_four_pillars_vectors.py::test_independent_vector[B02] PASSED  [ 35%]
+tests/test_four_pillars_vectors.py::test_independent_vector[B03] PASSED  [ 36%]
+tests/test_four_pillars_vectors.py::test_independent_vector[B04] PASSED  [ 37%]
+tests/test_four_pillars_vectors.py::test_independent_vector[B05] PASSED  [ 39%]
+tests/test_four_pillars_vectors.py::test_independent_vector[B06] PASSED  [ 40%]
+tests/test_four_pillars_vectors.py::test_independent_vector[B07] PASSED  [ 41%]
+tests/test_four_pillars_vectors.py::test_independent_vector[B08] PASSED  [ 43%]
+tests/test_four_pillars_vectors.py::test_independent_vector[B09] PASSED  [ 44%]
+tests/test_four_pillars_vectors.py::test_independent_vector[B10] PASSED  [ 45%]
+tests/test_four_pillars_vectors.py::test_independent_vector[B11] PASSED  [ 47%]
+tests/test_four_pillars_vectors.py::test_independent_vector[B12] PASSED  [ 48%]
+tests/test_four_pillars_vectors.py::test_independent_vector[B13] PASSED  [ 50%]
+tests/test_four_pillars_vectors.py::test_independent_vector[B14] PASSED  [ 51%]
+tests/test_four_pillars_vectors.py::test_independent_vector[Z01] PASSED  [ 52%]
+tests/test_four_pillars_vectors.py::test_independent_vector[Z02] PASSED  [ 54%]
+tests/test_four_pillars_vectors.py::test_independent_vector[Z03] PASSED  [ 55%]
+tests/test_four_pillars_vectors.py::test_independent_vector[Z04] PASSED  [ 56%]
+tests/test_four_pillars_vectors.py::test_independent_vector[Z05] PASSED  [ 58%]
+tests/test_four_pillars_vectors.py::test_independent_vector[U01] PASSED  [ 59%]
+tests/test_four_pillars_vectors.py::test_independent_vector[U02] PASSED  [ 60%]
+tests/test_four_pillars_vectors.py::test_independent_vector[U03] PASSED  [ 62%]
+tests/test_four_pillars_vectors.py::test_independent_vector[U04] PASSED  [ 63%]
+tests/test_four_pillars_vectors.py::test_independent_vector[U05] PASSED  [ 64%]
+tests/test_four_pillars_vectors.py::test_independent_vector[U06] PASSED  [ 66%]
+tests/test_four_pillars_vectors.py::test_independent_vector[U07] PASSED  [ 67%]
+tests/test_four_pillars_vectors.py::test_independent_vector[U08] PASSED  [ 68%]
+tests/test_four_pillars_vectors.py::test_independent_vector[U09] PASSED  [ 70%]
+tests/test_four_pillars_vectors.py::test_independent_vector[U10] PASSED  [ 71%]
+tests/test_four_pillars_vectors.py::test_independent_vector[U11] PASSED  [ 72%]
+tests/test_four_pillars_vectors.py::test_independent_vector[T03] PASSED  [ 74%]
+tests/test_four_pillars_vectors.py::test_independent_vector[T04] PASSED  [ 75%]
+tests/test_four_pillars_vectors.py::test_independent_vector[T01] PASSED  [ 77%]
+tests/test_four_pillars_vectors.py::test_independent_vector[T02] PASSED  [ 78%]
+tests/test_four_pillars_vectors.py::test_independent_vector[T05] PASSED  [ 79%]
+tests/test_four_pillars_vectors.py::test_independent_vector[T06] PASSED  [ 81%]
+tests/test_four_pillars_vectors.py::test_independent_vector[T07] PASSED  [ 82%]
+tests/test_four_pillars_vectors.py::test_independent_vector[I01] PASSED  [ 83%]
+tests/test_four_pillars_vectors.py::test_independent_vector[I02] PASSED  [ 85%]
+tests/test_four_pillars_vectors.py::test_independent_vector[I03] PASSED  [ 86%]
+tests/test_four_pillars_vectors.py::test_independent_vector[I04] PASSED  [ 87%]
+tests/test_four_pillars_vectors.py::test_independent_vector[I05] PASSED  [ 89%]
+tests/test_four_pillars_vectors.py::test_independent_vector[I06] PASSED  [ 90%]
+tests/test_four_pillars_vectors.py::test_independent_vector[I07] PASSED  [ 91%]
+tests/test_four_pillars_vectors.py::test_independent_vector[I08] PASSED  [ 93%]
+tests/test_four_pillars_vectors.py::test_independent_vector[I09] PASSED  [ 94%]
+tests/test_four_pillars_vectors.py::test_independent_vector[I10] PASSED  [ 95%]
+tests/test_four_pillars_vectors.py::test_independent_vector[I11] PASSED  [ 97%]
+tests/test_four_pillars_vectors.py::test_vector_file_has_independent_provenance_and_coverage PASSED [ 98%]
+tests/test_four_pillars_vectors.py::test_production_source_never_imports_test_oracle_or_network PASSED [100%]
+
+============================= slowest 8 durations =============================
+2.82s call     tests/test_four_pillars_properties.py::test_calendar_and_hour_formula_over_the_supported_range
+2.54s call     tests/test_four_pillars_properties.py::test_quarterly_samples_across_1900_to_2100_match_oracle
+0.13s call     tests/test_four_pillars_properties.py::test_guarded_minutes_around_lichun_are_explicitly_uncertain
+0.11s call     tests/test_four_pillars_properties.py::test_guard_window_can_cross_midnight_without_choosing_a_year
+0.08s call     tests/test_four_pillars_properties.py::test_unknown_time_on_dst_skipped_or_repeated_dates_matches_independent_expectation
+0.07s call     tests/test_four_pillars_properties.py::test_all_twelve_jie_produce_month_uncertainty_only_where_applicable
+0.03s call     tests/test_four_pillars_vectors.py::test_independent_vector[U07]
+0.03s call     tests/test_four_pillars_properties.py::test_unknown_time_on_midnight_guard_date_is_not_falsely_resolved
+============================= 74 passed in 6.36s ==============================

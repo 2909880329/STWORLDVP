@@ -1,0 +1,35 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" EnvSmokeEditor Win64 Development -Project="D:\Dev\ENV01-Smoke\EnvSmoke.uproject" -WaitMutex -NoHotReload
+Log file: C:\Users\<local-user>\AppData\Local\UnrealBuildTool\Log.txt
+Determining max actions to execute in parallel (6 physical cores, 12 logical cores)
+  Executing up to 6 processes, one per physical core
+  Requested 1.5 GB memory per action, 6.36 GB available: limiting max parallel actions to 4
+UbaServer - Listening on 0.0.0.0:1345
+Invalidating makefile for EnvSmokeEditor (source file added)
+Warning: Plugin 'Fab' does not list plugin 'ToolsetRegistry' as a dependency, but module 'FabToolset' depends on module 'ToolsetRegistry'.
+UHT compiled-in object format Default
+UHT processed EnvSmokeEditor in 19.2868959 seconds (5 generated files written)
+Building EnvSmokeEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\ue\UE_5.9\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35230 toolchain (D:\Dev\VS2022\Community\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 7 action(s)
+  CPU 6 physical cores, 12 logical cores
+  Memory 31.79 GB physical, 36.66 GB/79.79 GB committed
+  UBA Storage capacity 40 GB
+[1/7] Compile [x64] EnvSmoke.cpp
+[2/7] Compile [x64] PerModuleInline.gen.cpp
+[3/7] Compile [x64] EnvSmokeCommandlet.cpp
+[4/7] Compile [x64] Module.EnvSmoke.gen.cpp
+[5/7] Link [x64] UnrealEditor-EnvSmoke.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ D:/Dev/ENV01-Smoke/Intermediate/Build/Win64/x64/UnrealEditor/Development/EnvSmoke/UnrealEditor-EnvSmoke.lib ﾺￍﾶￔￏ￳ D:/Dev/ENV01-Smoke/Intermediate/Build/Win64/x64/UnrealEditor/Development/EnvSmoke/UnrealEditor-EnvSmoke.exp
+[6/7] Link [x64] UnrealEditor-EnvSmoke.dll
+[7/7] WriteMetadata EnvSmokeEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 8.85 seconds
+Output binary: D:\ue\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Trace written to file C:\Users\<local-user>\AppData\Local\UnrealBuildTool\Trace.uba with size 12.9kb

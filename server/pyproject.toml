@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taoistworld-server"
+version = "0.1.0"
+description = "TaoistWorld server; PoC-01 contains only the deterministic Bazi four-pillar core."
+requires-python = ">=3.12"
+dependencies = [
+  # Production candidate for PoC-01. Pinned and license-reviewed before use.
+  "lunar-python==1.5.1",
+  # Windows needs the IANA database; pin it so results and provenance are reproducible.
+  "tzdata==2026.6",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",
+  # Verification oracle only. Do not add this package to the product runtime.
+  "sxtwl==2.0.7",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.setuptools.packages.find]
+where = ["src"]

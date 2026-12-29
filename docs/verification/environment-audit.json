@@ -1,0 +1,163 @@
+{
+    "schema_version":  "1.0",
+    "generated_at":  "2026-12-29T19:44:55+08:00",
+    "generated_by":  "tools/env_audit.ps1",
+    "scope":  "Point-in-time local probe; absence is scoped to commands/common roots checked, not a guarantee about unsearched locations. No product build, GPU benchmark, calendar verification or model call was performed.",
+    "system":  {
+                   "os_caption":  "Microsoft Windows 11 专业版",
+                   "os_version":  "10.0.26300",
+                   "os_build":  "26300",
+                   "os_architecture":  "64 位",
+                   "memory_gib":  31.8,
+                   "cpu":  {
+                               "name":  "12th Gen Intel(R) Core(TM) i5-12490F",
+                               "physical_cores":  6,
+                               "logical_processors":  12
+                           }
+               },
+    "gpus":  [
+                 {
+                     "name":  "NVIDIA GeForce RTX 4060",
+                     "vram_mib":  8188,
+                     "driver_version":  "621.47"
+                 }
+             ],
+    "drives":  [
+                   {
+                       "name":  "C",
+                       "root":  "C:\\",
+                       "used_gib":  82.4,
+                       "free_gib":  16.7
+                   },
+                   {
+                       "name":  "D",
+                       "root":  "D:\\",
+                       "used_gib":  533.4,
+                       "free_gib":  287.9
+                   }
+               ],
+    "toolchain":  {
+                      "unreal_engine":  {
+                                            "status":  "missing",
+                                            "launcher_version":  "0.136.1",
+                                            "editor_command_on_path":  false,
+                                            "editor_found_in_common_roots":  false,
+                                            "checked_roots":  [
+                                                                  {
+                                                                      "path":  "C:\\Program Files\\Epic Games",
+                                                                      "exists":  false
+                                                                  },
+                                                                  {
+                                                                      "path":  "C:\\Epic Games",
+                                                                      "exists":  false
+                                                                  },
+                                                                  {
+                                                                      "path":  "D:\\Epic Games",
+                                                                      "exists":  false
+                                                                  },
+                                                                  {
+                                                                      "path":  "D:\\UE",
+                                                                      "exists":  false
+                                                                  },
+                                                                  {
+                                                                      "path":  "D:\\UnrealEngine",
+                                                                      "exists":  false
+                                                                  },
+                                                                  {
+                                                                      "path":  "D:\\Program Files\\Epic Games",
+                                                                      "exists":  false
+                                                                  },
+                                                                  {
+                                                                      "path":  "C:\\UnrealEngine",
+                                                                      "exists":  false
+                                                                  },
+                                                                  {
+                                                                      "path":  "D:\\Unreal Engines",
+                                                                      "exists":  false
+                                                                  },
+                                                                  {
+                                                                      "path":  "D:\\UE5",
+                                                                      "exists":  false
+                                                                  }
+                                                              ],
+                                            "local_cache_version_dirs":  [
+                                                                             "5.3",
+                                                                             "5.8"
+                                                                         ],
+                                            "note":  "Cache/config folders are not an engine installation and were not treated as proof of one."
+                                        },
+                      "visual_studio":  {
+                                            "status":  "missing",
+                                            "vswhere_present":  false,
+                                            "installations":  [
+
+                                                              ],
+                                            "cl_on_path":  false,
+                                            "msbuild_on_path":  false
+                                        },
+                      "windows_sdk":  {
+                                          "status":  "missing",
+                                          "include_versions":  [
+
+                                                               ]
+                                      },
+                      "python_on_path":  {
+                                             "status":  "unusable",
+                                             "executable_kind":  "WindowsApps alias",
+                                             "exit_code":  9009,
+                                             "version_output":  ""
+                                         },
+                      "project_venv":  {
+                                           "exists":  false,
+                                           "note":  "No project virtual environment is expected before plan approval."
+                                       },
+                      "git":  {
+                                  "status":  "available",
+                                  "version":  "git version 2.56.1.windows.2",
+                                  "user_name_configured":  false,
+                                  "user_email_configured":  false,
+                                  "workspace_is_git_repository":  false
+                              },
+                      "dotnet":  {
+                                     "sdks":  [
+
+                                              ],
+                                     "runtimes":  [
+                                                      "Microsoft.NETCore.App 6.0.36 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]",
+                                                      "Microsoft.NETCore.App 8.0.26 [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]",
+                                                      "Microsoft.WindowsDesktop.App 6.0.36 [C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App]",
+                                                      "Microsoft.WindowsDesktop.App 8.0.26 [C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App]"
+                                                  ]
+                                 },
+                      "node":  {
+                                   "version":  "v26.15.0",
+                                   "role":  "observed only; not the recommended backend runtime"
+                               },
+                      "other_commands_on_path":  {
+                                                     "cmake":  null,
+                                                     "docker":  null,
+                                                     "sqlite3":  null
+                                                 },
+                      "powershell":  "5.1.26100.10248"
+                  },
+    "installed_applications":  [
+                                   {
+                                       "display_name":  "Epic Games Launcher",
+                                       "display_version":  "0.136.1",
+                                       "publisher":  "Epic Games, Inc."
+                                   }
+                               ],
+    "workspace":  {
+                      "path":  "D:\\NBxiangmu",
+                      "git_repository":  false,
+                      "git_remote_configured":  false,
+                      "initial_state_before_preparation":  "empty workspace; no existing game code, assets, database or tests",
+                      "current_state":  "preparation documents, tools and document checks only; no game implementation"
+                  },
+    "not_verified":  [
+                         "UE5 editor/build/package compatibility",
+                         "GPU performance in a UE5 scene",
+                         "Bazi calendar library accuracy and license",
+                         "LLM provider, cost and response quality"
+                     ]
+}
