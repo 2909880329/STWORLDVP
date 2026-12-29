@@ -1,0 +1,386 @@
+{
+  "schema": "taoistworld-m11-light-metrics-v1",
+  "note": "Luma code = 0.2126*R+0.7152*G+0.0722*B on 8-bit sRGB screenshot pixels; 0 black, 255 white. These are screen statistics, not physical illuminance. grid_3x4 rows are top-to-bottom, columns left-to-right.",
+  "before_M1": {
+    "m1-courtyard-approach": {
+      "file": "docs/verification/m1-screenshots/m1-courtyard-approach.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 2873962,
+      "sha256": "055380a8f57c23d83fb569db488db2305ed061efa00dd97d82d08cf86e60284f",
+      "mean_luma_code": 153.78,
+      "p10": 84.29,
+      "p50": 184.13,
+      "p90": 199.27,
+      "pct_below_4": 5.401,
+      "pct_below_8": 5.799,
+      "pct_below_16": 6.137,
+      "pct_below_32": 6.304,
+      "pct_above_200": 7.07,
+      "pct_above_235": 0.0,
+      "grid_3x4_mean_luma": [
+        [
+          128.4,
+          183.2,
+          185.8,
+          131.4
+        ],
+        [
+          182.6,
+          152.3,
+          143.3,
+          158.0
+        ],
+        [
+          124.1,
+          169.4,
+          168.4,
+          118.6
+        ]
+      ],
+      "mean_rgb": [
+        157.3,
+        153.2,
+        143.7
+      ]
+    },
+    "m1-hall-approach": {
+      "file": "docs/verification/m1-screenshots/m1-hall-approach.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 2536510,
+      "sha256": "4d7901b5b6d478a0d80af5bc05737f3d2a8139dd3c5d762ef70b6c789b77ee5f",
+      "mean_luma_code": 68.12,
+      "p10": 0.0,
+      "p50": 56.21,
+      "p90": 110.22,
+      "pct_below_4": 11.988,
+      "pct_below_8": 12.048,
+      "pct_below_16": 12.068,
+      "pct_below_32": 12.355,
+      "pct_above_200": 0.004,
+      "pct_above_235": 0.0,
+      "grid_3x4_mean_luma": [
+        [
+          60.1,
+          91.7,
+          97.0,
+          37.8
+        ],
+        [
+          65.9,
+          102.9,
+          106.7,
+          41.4
+        ],
+        [
+          54.7,
+          64.1,
+          53.7,
+          41.4
+        ]
+      ],
+      "mean_rgb": [
+        68.2,
+        67.6,
+        69.6
+      ]
+    }
+  },
+  "after_M11": {
+    "m11-exterior-entrance": {
+      "file": "docs/verification/m11-screenshots/m11-exterior-entrance.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 3047617,
+      "sha256": "937eacc8d6db456f39dfe9dbd6c12d09b73efe77900d353cdb958b609b82e8b8",
+      "mean_luma_code": 92.2,
+      "p10": 40.14,
+      "p50": 86.26,
+      "p90": 161.6,
+      "pct_below_4": 0.193,
+      "pct_below_8": 0.448,
+      "pct_below_16": 0.814,
+      "pct_below_32": 4.451,
+      "pct_above_200": 2.941,
+      "pct_above_235": 0.0,
+      "grid_3x4_mean_luma": [
+        [
+          67.7,
+          129.3,
+          129.5,
+          67.4
+        ],
+        [
+          55.2,
+          102.3,
+          102.5,
+          54.9
+        ],
+        [
+          75.2,
+          137.5,
+          113.1,
+          71.7
+        ]
+      ],
+      "mean_rgb": [
+        101.4,
+        91.0,
+        74.4
+      ]
+    },
+    "m11-exterior-start": {
+      "file": "docs/verification/m11-screenshots/m11-exterior-start.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 3123244,
+      "sha256": "cba1be5775c1d6711900d248550e5a6f49346d291228f72dff73f166e4f09778",
+      "mean_luma_code": 104.64,
+      "p10": 52.34,
+      "p50": 95.43,
+      "p90": 177.07,
+      "pct_below_4": 0.004,
+      "pct_below_8": 1.206,
+      "pct_below_16": 2.518,
+      "pct_below_32": 5.136,
+      "pct_above_200": 0.275,
+      "pct_above_235": 0.004,
+      "grid_3x4_mean_luma": [
+        [
+          78.6,
+          85.1,
+          82.2,
+          73.3
+        ],
+        [
+          93.2,
+          146.3,
+          135.0,
+          134.9
+        ],
+        [
+          89.2,
+          134.7,
+          118.0,
+          85.2
+        ]
+      ],
+      "mean_rgb": [
+        108.1,
+        104.9,
+        91.3
+      ]
+    },
+    "m11-exterior-walk": {
+      "file": "docs/verification/m11-screenshots/m11-exterior-walk.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 2969797,
+      "sha256": "eaacc2c34355b7094be55db8458c9fa69a7e1b860a66c06d7ea779428de5d87d",
+      "mean_luma_code": 116.24,
+      "p10": 58.92,
+      "p50": 116.1,
+      "p90": 165.15,
+      "pct_below_4": 0.07,
+      "pct_below_8": 0.23,
+      "pct_below_16": 1.303,
+      "pct_below_32": 3.065,
+      "pct_above_200": 0.823,
+      "pct_above_235": 0.0,
+      "grid_3x4_mean_luma": [
+        [
+          122.3,
+          151.2,
+          154.6,
+          123.8
+        ],
+        [
+          105.2,
+          122.6,
+          115.8,
+          105.2
+        ],
+        [
+          73.7,
+          121.5,
+          122.2,
+          76.8
+        ]
+      ],
+      "mean_rgb": [
+        132.0,
+        114.7,
+        84.7
+      ]
+    },
+    "m11-interior-forward": {
+      "file": "docs/verification/m11-screenshots/m11-interior-forward.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 3679661,
+      "sha256": "d1978b6ef70b94d8fd7b831d9d33dae2e392e99aa9d0e46732811ba23f40d7c1",
+      "mean_luma_code": 106.36,
+      "p10": 48.06,
+      "p50": 98.7,
+      "p90": 181.33,
+      "pct_below_4": 0.0,
+      "pct_below_8": 0.0,
+      "pct_below_16": 0.0,
+      "pct_below_32": 0.916,
+      "pct_above_200": 6.336,
+      "pct_above_235": 0.058,
+      "grid_3x4_mean_luma": [
+        [
+          72.0,
+          183.1,
+          183.3,
+          72.5
+        ],
+        [
+          60.9,
+          125.3,
+          125.5,
+          61.4
+        ],
+        [
+          78.7,
+          119.2,
+          117.9,
+          76.6
+        ]
+      ],
+      "mean_rgb": [
+        114.0,
+        105.9,
+        89.0
+      ]
+    },
+    "m11-interior-roof": {
+      "file": "docs/verification/m11-screenshots/m11-interior-roof.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 3924877,
+      "sha256": "2ffdac1104448344b2d2e7b45032047ed7275f5751a8d2676bb80a72338c8b0e",
+      "mean_luma_code": 105.33,
+      "p10": 21.55,
+      "p50": 94.69,
+      "p90": 197.34,
+      "pct_below_4": 0.873,
+      "pct_below_8": 2.717,
+      "pct_below_16": 6.733,
+      "pct_below_32": 13.985,
+      "pct_above_200": 9.263,
+      "pct_above_235": 1.252,
+      "grid_3x4_mean_luma": [
+        [
+          30.8,
+          98.9,
+          99.1,
+          31.0
+        ],
+        [
+          79.5,
+          162.1,
+          162.3,
+          79.7
+        ],
+        [
+          85.3,
+          174.7,
+          174.9,
+          85.9
+        ]
+      ],
+      "mean_rgb": [
+        117.9,
+        103.6,
+        85.8
+      ]
+    },
+    "m11-interior-toward-door": {
+      "file": "docs/verification/m11-screenshots/m11-interior-toward-door.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 3902980,
+      "sha256": "423626ea6fa73d9e8be7c280c460f2a674fdd62c2bfd65d2be61e15167cb1afa",
+      "mean_luma_code": 105.27,
+      "p10": 46.02,
+      "p50": 109.18,
+      "p90": 161.18,
+      "pct_below_4": 0.179,
+      "pct_below_8": 2.555,
+      "pct_below_16": 4.989,
+      "pct_below_32": 7.149,
+      "pct_above_200": 0.116,
+      "pct_above_235": 0.0,
+      "grid_3x4_mean_luma": [
+        [
+          105.0,
+          113.6,
+          93.0,
+          130.9
+        ],
+        [
+          90.2,
+          88.9,
+          84.1,
+          109.1
+        ],
+        [
+          74.9,
+          160.1,
+          121.4,
+          92.1
+        ]
+      ],
+      "mean_rgb": [
+        110.6,
+        105.3,
+        90.0
+      ]
+    },
+    "m11-menu": {
+      "file": "docs/verification/m11-screenshots/m11-menu.png",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 575966,
+      "sha256": "46d89980a44c9b8c35bea16c05f59e05fe8d2762c1d1a2c67d0af652b1b0fb0d",
+      "mean_luma_code": 75.33,
+      "p10": 71.46,
+      "p50": 73.46,
+      "p90": 76.6,
+      "pct_below_4": 0.0,
+      "pct_below_8": 0.0,
+      "pct_below_16": 0.0,
+      "pct_below_32": 0.0,
+      "pct_above_200": 0.686,
+      "pct_above_235": 0.16,
+      "grid_3x4_mean_luma": [
+        [
+          73.1,
+          75.9,
+          76.0,
+          72.8
+        ],
+        [
+          72.8,
+          80.3,
+          80.0,
+          74.9
+        ],
+        [
+          73.4,
+          76.3,
+          75.9,
+          72.6
+        ]
+      ],
+      "mean_rgb": [
+        64.4,
+        78.4,
+        84.3
+      ]
+    }
+  }
+}

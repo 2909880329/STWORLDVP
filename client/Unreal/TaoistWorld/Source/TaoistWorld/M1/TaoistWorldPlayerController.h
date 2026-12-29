@@ -23,6 +23,9 @@ class ATaoistWorldPlayerController : public APlayerController
 	GENERATED_BODY()
 
 public:
+	static constexpr float MouseLookSensitivity = 0.45f;
+	static constexpr float MaxLookPitchDegrees = 85.0f;
+
 	ATaoistWorldPlayerController();
 
 	void InitializeM1(ATaoistWorldYard* InYard);
@@ -60,6 +63,7 @@ private:
 	void HandleJumpStarted(const FInputActionValue& Value);
 	void HandleJumpCompleted(const FInputActionValue& Value);
 	void HandleInteract(const FInputActionValue& Value);
+	void ApplyLookDelta(float YawDeltaDegrees, float PitchDeltaDegrees);
 
 	UPROPERTY(Transient)
 	TObjectPtr<UInputMappingContext> MappingContext;
@@ -108,4 +112,14 @@ private:
 	bool bSmokeMoveOk = false;
 	bool bSmokeCollisionOk = false;
 	bool bSmokeInteractionOk = false;
+	bool bSmokeMouseXOk = false;
+	bool bSmokeMouseXLeftOk = false;
+	bool bSmokeMouseYOk = false;
+	bool bSmokeMouseYUpOk = false;
+	bool bSmokePitchUpperClampOk = false;
+	bool bSmokePitchClampOk = false;
+	bool bSmokeJumpRose = false;
+	bool bSmokeJumpOk = false;
+	bool bSmokeEKeyOk = false;
+	float SmokeJumpStartZ = 0.0f;
 };

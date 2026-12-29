@@ -1,0 +1,81 @@
+----------------------------------------------------------------------
+Ran 22 tests in 0.073s
+
+OK
+........................................................................ [ 72%]
+............................                                             [100%]
+100 passed in 7.17s
+[OK] M1.1 artifact exists: client\Unreal\TaoistWorld\Source\TaoistWorld\M1\TaoistWorldPlayerController.h
+[OK] M1.1 artifact exists: client\Unreal\TaoistWorld\Source\TaoistWorld\M1\TaoistWorldPlayerController.cpp
+[OK] M1.1 artifact exists: client\Unreal\TaoistWorld\Source\TaoistWorld\World\TaoistWorldYard.h
+[OK] M1.1 artifact exists: client\Unreal\TaoistWorld\Source\TaoistWorld\World\TaoistWorldYard.cpp
+[OK] M1.1 artifact exists: docs\verification\m11-report.md
+[OK] M1.1 artifact exists: docs\verification\m11-light-comparison.md
+[OK] M1.1 artifact exists: docs\verification\m11-ue-results.txt
+[OK] M1.1 artifact exists: docs\verification\m11-light-metrics.json
+[OK] M1.1 artifact exists: docs\verification\m11-light-before-after.png
+[OK] M1.1 artifact exists: docs\verification\m11-interior-contact-sheet.png
+[OK] M1.1 real PNG screenshot exists: m11-menu.png
+[OK] M1.1 real PNG screenshot exists: m11-exterior-start.png
+[OK] M1.1 real PNG screenshot exists: m11-exterior-walk.png
+[OK] M1.1 real PNG screenshot exists: m11-exterior-entrance.png
+[OK] M1.1 real PNG screenshot exists: m11-interior-forward.png
+[OK] M1.1 real PNG screenshot exists: m11-interior-roof.png
+[OK] M1.1 real PNG screenshot exists: m11-interior-toward-door.png
+[OK] 最终 M1.1 编辑器目标编译 Result: Succeeded
+[OK] 最终 M1.1 Windows Development 打包 BUILD SUCCESSFUL
+[OK] 最终 M1.1 UAT 退出码 0
+[OK] m11-ue-smoke.log 含证据: TAOISTWORLD_M1_LOOK_CONFIG sensitivity=0.45 max_abs_pitch=85.0 pitch_sign=-1 yaw_sign=+1
+[OK] m11-ue-smoke.log 含证据: TAOISTWORLD_M1_INPUT_BOUND component=EnhancedInputComponent actions=6
+[OK] m11-ue-smoke.log 含证据: TAOISTWORLD_M1_INPUT_CONTEXT_ADDED ok=1
+[OK] m11-ue-smoke.log 含证据: TAOISTWORLD_M1_1_LIGHTING blocks=141 point_lights=4 exposure_min=0.0 exposure_max=4.5 exposure_bias=0.0
+[OK] m11-ue-smoke.log 含证据: TAOISTWORLD_M11_EXPOSURE_CVARS auto_exposure=1 extend_luminance_range=0 method=Histogram speed_up=3.0 speed_down=2.0 bloom=0.25
+[OK] m11-ue-smoke.log 含证据: TAOISTWORLD_M11_MOUSE_X raw=+40 engine_axis_scale=0.07 sensitivity=0.45 yaw_before=0.00 yaw_after=1.26 expected=+1.26 ok=1
+[OK] m11-ue-smoke.log 含证据: TAOISTWORLD_M11_MOUSE_X_LEFT raw=-40 yaw_before=0.00 yaw_after=-1.26 expected=-1.26 normal_fps_look_left ok=1
+[OK] m11-ue-smoke.log 含证据: TAOISTWORLD_M11_MOUSE_Y raw=+40 engine_axis_scale=0.07 sensitivity=0.45 pitch_before=0.00 pitch_after=-1.26 expected=-1.26 normal_fps_look_down ok=1
+[OK] m11-ue-smoke.log 含证据: TAOISTWORLD_M11_MOUSE_Y_UP raw=-40 pitch_before=0.00 pitch_after=1.26 expected=+1.26 normal_fps_look_up ok=1
+[OK] m11-ue-smoke.log 含证据: TAOISTWORLD_M11_MOUSE_Y_UPPER_CLAMP raw=-6000 pitch=85.00 limit=85 ok=1
+[OK] m11-ue-smoke.log 含证据: TAOISTWORLD_M11_MOUSE_Y_LOWER_CLAMP raw=+6000 pitch=-85.00 limit=85 ok=1 combined_clamp_ok=1
+[OK] m11-ue-smoke.log 含证据: TAOISTWORLD_M11_JUMP_RISE
+[OK] m11-ue-smoke.log 含证据: TAOISTWORLD_M11_JUMP_LAND
+[OK] m11-ue-smoke.log 含证据: TAOISTWORLD_M1_SMOKE_INTERACTION ok=1 id=M1_GuideSign prompt_empty=0 toast_empty=0
+[OK] m11-ue-smoke.log 含证据: TAOISTWORLD_M11_EKEY key=E focus=M1_GuideSign toast_empty=0 ok=1
+[OK] m11-ue-smoke.log 含证据: TAOISTWORLD_M1_SMOKE_MOVE_END
+[OK] m11-ue-smoke.log 含证据: TAOISTWORLD_M1_SMOKE_COLLISION
+[OK] m11-ue-smoke.log 含证据: TAOISTWORLD_M1_SMOKE_OK move=1 collision=1 interaction=1
+[OK] m11-ue-smoke.log 含证据: TAOISTWORLD_M11_SMOKE_OK move=1 collision=1 interaction=1 mouse_x=1 mouse_y=1 mouse_x_left=1 mouse_y_up=1 pitch_clamp=1 jump=1 ekey=1
+[OK] m11-ue-smoke.log 含证据: LogExit: Exiting.
+[OK] m11-ue-smoke.log 最终运行无 Error/Fatal/Assertion
+[OK] m11-ue-smoke-gpu.log 含证据: TAOISTWORLD_M1_LOOK_CONFIG sensitivity=0.45 max_abs_pitch=85.0 pitch_sign=-1 yaw_sign=+1
+[OK] m11-ue-smoke-gpu.log 含证据: TAOISTWORLD_M1_INPUT_BOUND component=EnhancedInputComponent actions=6
+[OK] m11-ue-smoke-gpu.log 含证据: TAOISTWORLD_M1_INPUT_CONTEXT_ADDED ok=1
+[OK] m11-ue-smoke-gpu.log 含证据: TAOISTWORLD_M1_1_LIGHTING blocks=141 point_lights=4 exposure_min=0.0 exposure_max=4.5 exposure_bias=0.0
+[OK] m11-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11_EXPOSURE_CVARS auto_exposure=1 extend_luminance_range=0 method=Histogram speed_up=3.0 speed_down=2.0 bloom=0.25
+[OK] m11-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11_MOUSE_X raw=+40 engine_axis_scale=0.07 sensitivity=0.45 yaw_before=0.00 yaw_after=1.26 expected=+1.26 ok=1
+[OK] m11-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11_MOUSE_X_LEFT raw=-40 yaw_before=0.00 yaw_after=-1.26 expected=-1.26 normal_fps_look_left ok=1
+[OK] m11-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11_MOUSE_Y raw=+40 engine_axis_scale=0.07 sensitivity=0.45 pitch_before=0.00 pitch_after=-1.26 expected=-1.26 normal_fps_look_down ok=1
+[OK] m11-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11_MOUSE_Y_UP raw=-40 pitch_before=0.00 pitch_after=1.26 expected=+1.26 normal_fps_look_up ok=1
+[OK] m11-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11_MOUSE_Y_UPPER_CLAMP raw=-6000 pitch=85.00 limit=85 ok=1
+[OK] m11-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11_MOUSE_Y_LOWER_CLAMP raw=+6000 pitch=-85.00 limit=85 ok=1 combined_clamp_ok=1
+[OK] m11-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11_JUMP_RISE
+[OK] m11-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11_JUMP_LAND
+[OK] m11-ue-smoke-gpu.log 含证据: TAOISTWORLD_M1_SMOKE_INTERACTION ok=1 id=M1_GuideSign prompt_empty=0 toast_empty=0
+[OK] m11-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11_EKEY key=E focus=M1_GuideSign toast_empty=0 ok=1
+[OK] m11-ue-smoke-gpu.log 含证据: TAOISTWORLD_M1_SMOKE_MOVE_END
+[OK] m11-ue-smoke-gpu.log 含证据: TAOISTWORLD_M1_SMOKE_COLLISION
+[OK] m11-ue-smoke-gpu.log 含证据: TAOISTWORLD_M1_SMOKE_OK move=1 collision=1 interaction=1
+[OK] m11-ue-smoke-gpu.log 含证据: TAOISTWORLD_M11_SMOKE_OK move=1 collision=1 interaction=1 mouse_x=1 mouse_y=1 mouse_x_left=1 mouse_y_up=1 pitch_clamp=1 jump=1 ekey=1
+[OK] m11-ue-smoke-gpu.log 含证据: LogExit: Exiting.
+[OK] m11-ue-smoke-gpu.log 最终运行无 Error/Fatal/Assertion
+[OK] 修改前 M1 殿前视图暗像素 >10% 基线存在
+[OK] M1.1 入口视图近黑像素 <2%
+[OK] M1.1 殿内正向视图近黑像素 <1%
+[OK] 所有 M1.1 截图高光过曝像素 <1.5%
+[OK] 所有 M1.1 场景截图平均亮度 >60/255，无整体过暗
+[OK] M1.1 未新增业务 API，契约仍只有 /health
+[OK] M1.1 未新增对话/上香/八字/存档/物品栏/数据库源码
+[RUN] 筹备/M1.1 范围测试: D:\NBxiangmu\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -q
+[OK] 筹备/M1.1 范围测试 exited 0
+[RUN] 后端 + PoC 回归: D:\NBxiangmu\.venv\Scripts\python.exe -X utf8 -m pytest -q
+[OK] 后端 + PoC 回归 exited 0
+[PASS] M1.1 local checks completed

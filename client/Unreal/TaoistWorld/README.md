@@ -1,72 +1,75 @@
-# TaoistWorld UE5 客户端（M1 可走动灰盒）
+# TaoistWorld UE5 客户端（M1.1 整改版，待重新审核）
 
-**当前阶段：M1 实现完成、打包实跑冒烟通过、待负责人确认 M1 门禁。** 这是 M1 的最小第一人称可走动场景，不是完整游戏：没有道长对话、上香、藏经阁陈设、八字 UI、存档、账号或 LLM。
+**当前阶段：M1.1 只修复 M1 已发现问题——鼠标视角、过暗光照、灰盒可读性；已完成最终编译、打包和自动回归，等待负责人/ChatGPT 重新审核。** 没有开始 M2：没有道长对话、上香、正式神像/供桌/香炉、藏经阁陈设、八字 UI、存档、账号或 LLM。
 
-## 已实现范围
+## M1.1 改动与 M1 保留
 
-- 主菜单（C++ 原生 UMG，无 Blueprint 资产）：**进入测试世界**、**画质：低/中/高/极高循环**、**退出游戏**。
-- 第一人称角色：W/S/A/D 移动、鼠标环视、Space 跳跃、E 交互；胶囊碰撞、地板/墙体阻挡；步行 420 cm/s、跳跃初速 430 cm/s。
-- 运行时生成的前院灰盒：围墙、12 块石板路、两根灯笼柱、三清殿空壳（220×360 cm 敞开门洞、门廊柱、门楣牌、屋顶）。**34 个立方块**，没有新增 `.umap/.uasset` 或外部美术资产；默认地图仍是引擎 `/Engine/Maps/Entry`。
-- 基础光照：可移动方向主光 + 无阴影前向补光（不使用天空大气/实时天光）。
-- 通用交互基类 `ATaoistWorldInteractableActor` + 导览牌：第一人称相机 Visibility 单线追踪（450 cm）→ HUD 提示 → E 触发响应 toast；供 M2 正式交互功能继承，不代表 M2 已做。
-- HUD：准星 `+`、提示、临时 toast。
-- 自动冒烟开关（默认关闭）：`-M1SmokeExit` 依次过菜单→进入世界→交互→自动 W 走到入口→撞墙检查→退出；`-M1ScreenshotDir=<绝对目录>` 同时让游戏内部截图。不会读取真实用户数据，也不修改存档数据（只画质按钮会调用 user settings 保存）。
+- **鼠标视角（`M1/TaoistWorldPlayerController.h/.cpp`）**
+  - `HandleLookYaw`：`ApplyLookDelta(+raw * MouseLookSensitivity, 0)`：右移 yaw 增、左移减；`MouseLookSensitivity=0.45f`。
+  - `HandleLookPitch`：`ApplyLookDelta(0, -raw * MouseLookSensitivity)`：raw MouseY 正=鼠标下移→pitch 负（向下看），raw 负→pitch 正（向上看），修正旧版反向。
+  - `ApplyLookDelta`：Yaw 归一化、Pitch 用 `FMath::Clamp(..., -85.0f, +85.0f)`、Roll=0；不再用 `AddPitchInput`/`AddYawInput` 累积。
+  - 引擎 MouseX/MouseY 默认轴倍率 0.07°/raw（`BaseInput.ini`）之上乘 0.45 → 0.0315°/raw；旧 M1 0.07°/raw。调手感改该常量即可。
+- **光照/曝光（`World/TaoistWorldYard.h/.cpp`）**
+  - 新增 `USkyAtmosphereComponent SkyAtmosphere` + `USkyLightComponent SkyLight`（`bRealTimeCapture=true`、不黑下半球、强度 1.15）；
+  - `SunLight` 可移动、`bAtmosphereSunLight=true`、`(-34,-18,0)`、强度 4.0；旧无阴影全局补光方向光已移除。
+  - `UPointLightComponent`×4：室内两盏暖补光 34 cd（1500 cm 半径）/20 cd（1200 cm 半径），灯笼各 9 cd（720 cm 半径）；`ELightUnits::Candelas`、`SetCastShadows(false)`。
+  - `UPostProcessComponent`（`bUnbound=true`、Priority 1）Histogram 自动曝光：`AutoExposureMinBrightness=0.03`、`MaxBrightness=4.5`、`Bias=0`、`SpeedUp=3`、`SpeedDown=2`、`BloomIntensity=0.25`。项目 `r.DefaultFeature.AutoExposure.ExtendDefaultLuminanceRange=0`，所以 min/max 是**白点亮度边界不是 EV**。
+  - 改照明组成/有界数值与曝光边界，不是无限提高强度；详 [M1.1 光照对比](../../../docs/verification/m11-light-comparison.md)。
+- **场景可读性（仍只是灰盒，不是 M2 陈设）**
+  - `ATaoistWorldYard::AddBlock(center,size,color,bCollision=true)` 支持不碰撞装饰；运行时共 **141 块**（M1 34 块）：24 块庭院暗纹铺地、墙脚石基+腰线+压顶、双色石板路、门套/门额牌匾（非碰撞）、门廊柱础柱头、殿内 12 块地砖、木墙裙、梁与椽、屋顶檐口脊线、空背板木框；两盏旧灯笼改为各 **9 件**层级灯笼（石基/束腰/灯罩/檐盖/顶饰）+暖点光。
+  - 无新 `.uasset/.umap`、无正式美术；**没有神像/供桌/香炉/道长/书架/经书**；门洞仍 220×360 cm、原门洞碰撞和石板路保持。
+- **未改：** 主菜单 `UTaoistWorldMainMenuWidget`、HUD `UTaoistWorldHudWidget`、角色 `ATaoistWorldFirstPersonCharacter`、`ATaoistWorldGameMode`、交互基类 `ATaoistWorldInteractableActor`、GameInstance、`Build.cs`、两个 `Target.cs`、`.uproject`、全部 `.ini`、服务端。Enhanced Input 仍 6 动作/7 绑定；WASD/Space/E 保留。
+- **自动冒烟只新增：** `-M1SmokeExit` 仍默认关闭，进入世界后注入 MouseX ±40、MouseY ±40（以及 ±6000 极限）验证四方向/倍率/±85° 限位；输入 Space 起跳/落地；输入 E 按/放验证焦点+toast；随后保留 W 行走、实墙碰撞、直接 TryInteract 旧回归，并抓新室外/殿内截图。旧 M1 日志/截图仍保留，M1.1 证据在 `m11-*`。
 
-## 操作（人工）
+## 运行（人工）
 
-启动 `D:\Dev\TaoistWorld-M1-Build\Windows\TaoistWorld.exe`（不带诊断参数）：
+- **新包：** `D:\Dev\TaoistWorld-M11-Build\Windows\TaoistWorld.exe`（仓库外；最终打包 47 文件约 650.53 MB；不要带诊断参数）。
+- 主菜单：鼠标点 **进入测试世界**、**画质** 四档循环、**退出游戏**。
+- 世界中：**WASD**、**鼠标** 环视（上下左右常规 FPS；灵敏度已降至旧 0.45×）、**Space** 跳跃、**E** 对导览牌交互。Esc 暂停/返回菜单仍未实现。
+- 请负责人实际试手感与观感：自动注入轴事件/内部断言通过不等于人工验收；需真实显示器/物理鼠标确认。
 
-- 主菜单：鼠标点 **进入测试世界**；**画质** 按钮循环四档；**退出游戏** 退出。
-- 世界中：**WASD** 移动、**鼠标** 环视、**Space** 跳跃、**E** 对导览牌等可交互物体交互。
-- Esc 暂停/返回菜单尚未实现（计划后续阶段）；请用窗口关闭或启动菜单的退出。
-- 当前是平地上的直走到达入口；不要将此说成完整探索/多殿堂/对话体验。
-
-## 工程结构与关键类
+## 文件关系
 
 ```text
 Source/TaoistWorld/
-├─ M1/TaoistWorldGameMode.*          启动：运行时生成庭院 → 初始化 PC
-├─ M1/TaoistWorldFirstPersonCharacter.*  ACharacter + 第一人称相机/移动参数
-├─ M1/TaoistWorldPlayerController.*  Enhanced Input、菜单/世界切换、追踪、HUD、诊断冒烟
-├─ UI/TaoistWorldMainMenuWidget.*    C++ 原生 UMG 主菜单
-├─ UI/TaoistWorldHudWidget.*         C++ 原生 UMG 准星/提示/toast
-├─ World/TaoistWorldYard.*           运行时灰盒几何/光照/导览牌
-├─ World/TaoistWorldInteractable.*   通用交互基类（M1 导览牌）
-└─ TaoistWorldGameInstance.*         M0 的 -M0SmokeExit 诊断保留；与 M1 冒烟不冲突
-Config/
-├─ DefaultEngine.ini                 GameMode=GlobalDefaultGameMode，默认 Entry 地图
-├─ DefaultInput.ini                  Enhanced PlayerInput/InputComponent
-└─ DefaultGame.ini                   项目元数据
+├─ M1/TaoistWorldGameMode.*             启动：spawn 庭院 → PC->InitializeM1
+├─ M1/TaoistWorldFirstPersonCharacter.* ACharacter+第一人称相机（未改）
+├─ M1/TaoistWorldPlayerController.*    输入/菜单交接/射线交互/诊断冒烟（M1.1 改鼠标与冒烟）
+├─ UI/TaoistWorldMainMenuWidget.*      原生 UMG 主菜单（未改）
+├─ UI/TaoistWorldHudWidget.*           原生 UMG 准星/提示/toast（未改）
+├─ World/TaoistWorldYard.*             运行时光照/几何/导览牌生成（M1.1 重设计）
+├─ World/TaoistWorldInteractable.*     可交互 Actor（未改）
+└─ TaoistWorldGameInstance.*           M0 -M0SmokeExit 保留
+Config/DefaultEngine.ini               GameMode/Entry 地图；无 M1.1 项目配置改动
+Config/DefaultInput.ini                EnhancedInput PlayerInput 类
+Config/DefaultGame.ini                 项目元数据
 ```
 
-依赖模块：`Core/CoreUObject/Engine/InputCore/EnhancedInput/UMG/Slate/SlateCore`；插件 `EnhancedInput` 在 `TaoistWorld.uproject` 中启用。
+引擎 UE 5.9.0 CL 61469031，Win64 Development；显式插件仅 `EnhancedInput`；模块依赖 `Core/CoreUObject/Engine/InputCore/EnhancedInput/UMG/Slate/SlateCore`；无第三方美术/模型 SDK、无网络 LLM 调用。
 
-## 编译与打包
+## 编译/打包/冒烟复跑（实际最终值）
 
 ```powershell
-# 编辑器目标
+# 编辑器目标：最终退出码 0，Result: Succeeded（11.29 s）
 cmd /d /s /c '"D:\UE\UE_5.9\Engine\Build\BatchFiles\Build.bat" TaoistWorldEditor Win64 Development -Project="D:\NBxiangmu\client\Unreal\TaoistWorld\TaoistWorld.uproject" -WaitMutex -NoHotReload'
 
-# Windows Development 包（产物在仓库外；最终 M1 构建约 167 s）
-cmd /d /s /c '"D:\UE\UE_5.9\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun -project="D:\NBxiangmu\client\Unreal\TaoistWorld\TaoistWorld.uproject" -noP4 -platform=Win64 -clientconfig=Development -build -cook -stage -pak -archive -archivedirectory="D:\Dev\TaoistWorld-M1-Build" -map=/Engine/Maps/Entry -unattended -utf8output -nocompileeditor -nodebuginfo'
+# Windows Development 包：最终 BUILD SUCCESSFUL，BuildCookRun time: 168.07 s，退出码 0
+cmd /d /s /c '"D:\UE\UE_5.9\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun -project="D:\NBxiangmu\client\Unreal\TaoistWorld\TaoistWorld.uproject" -noP4 -platform=Win64 -clientconfig=Development -build -cook -stage -pak -archive -archivedirectory="D:\Dev\TaoistWorld-M11-Build" -map=/Engine/Maps/Entry -unattended -utf8output -nocompileeditor -nodebuginfo'
+
+# DX12 + 新截图：最终退出码 0
+& 'D:\Dev\TaoistWorld-M11-Build\Windows\TaoistWorld.exe' -M1SmokeExit -M1ScreenshotDir='D:\NBxiangmu\docs\verification\m11-screenshots' -unattended -nosplash -nosound -stdout -FullStdOutLogOutput -NoLogTimes
+
+# headless：最终退出码 0
+& 'D:\Dev\TaoistWorld-M11-Build\Windows\TaoistWorld.exe' -M1SmokeExit -unattended -nullrhi -nosplash -nosound -stdout -FullStdOutLogOutput -NoLogTimes
+
+# 一键 M1.1 证据/回归检查（项目根）
+.\.venv\Scripts\python.exe -X utf8 .\tools\check_m11.py
 ```
 
-**已知构建副作用**：UAT/编辑器会自动向 `Config/DefaultEngine.ini` 追加 AndroidFileServer 段落（含随机 `SecurityToken`）。这不是项目代码/密钥，已从仓库配置移除；重新构建后若 `git status` 显示该文件变更，请只丢弃该自动生成段落，不要提交它。
+最终日志需含 `TAOISTWORLD_M1_LOOK_CONFIG sensitivity=0.45 max_abs_pitch=85.0 pitch_sign=-1 yaw_sign=+1`、`TAOISTWORLD_M1_1_LIGHTING blocks=141 point_lights=4 exposure_min=0.0 exposure_max=4.5 exposure_bias=0.0`、四方向+限位 `ok=1`（详见 `docs/verification/m11-report.md` §1）、`TAOISTWORLD_M11_EKEY ... ok=1`、`TAOISTWORLD_M11_SMOKE_OK ... mouse_x=1 mouse_y=1 mouse_x_left=1 mouse_y_up=1 pitch_clamp=1 jump=1 ekey=1`、`LogExit: Exiting.`。原样日志/截图/数值在 `docs/verification/m11-ue-*.log`、`m11-screenshots/`、`m11-light-metrics.json`、`m11-ue-results.txt`。
 
-## 自动冒烟复跑
+**构建副作用（未变）**：UAT/编辑器会自动向 `Config/DefaultEngine.ini` 追加含随机 `SecurityToken` 的 AndroidFileServer 段；提交前已再次移除，不是项目密钥。重新构建后若 git 显示该文件更改，请只丢弃这段，不要提交。
 
-```powershell
-# 最终无头逻辑验证（约 8 秒自动退出；退出码 0）
-& 'D:\Dev\TaoistWorld-M1-Build\Windows\TaoistWorld.exe' -M1SmokeExit -unattended -nullrhi -nosplash -nosound -stdout -FullStdOutLogOutput -NoLogTimes
+## 不在 M1.1 内 / 已知限制
 
-# 正常 DX12 渲染路径 + 游戏内截图（输出到仓库外或指定目录）
-& 'D:\Dev\TaoistWorld-M1-Build\Windows\TaoistWorld.exe' -M1SmokeExit -M1ScreenshotDir='D:\NBxiangmu\docs\verification\m1-screenshots' -unattended -nosplash -nosound -stdout -FullStdOutLogOutput -NoLogTimes
-```
-
-冒烟日志应含 `TAOISTWORLD_M1_MENU_CREATED ok=1 blocks=34 guide_sign=1`、`TAOISTWORLD_M1_ENTER_WORLD active=1`、`TAOISTWORLD_M1_SMOKE_INTERACTION ok=1 id=M1_GuideSign prompt_empty=0 toast_empty=0`、`TAOISTWORLD_M1_SMOKE_MOVE_END ... ok=1`、`TAOISTWORLD_M1_SMOKE_COLLISION ... ok=1` 和 `TAOISTWORLD_M1_SMOKE_OK move=1 collision=1 interaction=1`。完整证据/边界/人工待验项见 `docs/verification/m1-report.md`，原样运行日志为 `docs/verification/m1-ue-smoke*.log` 与 `m1-ue-*.log`，截图为 `docs/verification/m1-screenshots/`。
-
-**自动覆盖边界**：脚本真实走过 Enhanced Input 的 W 键链路并验证位移、墙碰撞、射线焦点/提示/toast、菜单→世界交接和退出码 0；没有自动化真实鼠标点击、自由鼠标环视、Space 跳跃手感或画质持久化，需负责人 M1 门禁人工点按确认。脚本使用 `-unattended`/`-nullrhi` 是为了无头 CI 式诊断，不代表正常桌面游玩只支持无头；正常 DX12 截图路径也已实跑退出 0。
-
-## 不在 M1 内
-
-道长 NPC/对话/台词、上香/香炉/功德、藏经阁与书架、八字输入/排盘 API/报告/收藏、账号/会话/数据库/SQLite/Alembic、LLM/付费调用、真实出生资料、存档。任何把这些说成已实现/验收通过都属于超出证据。
+道长 NPC/对话、上香/香炉/功德、正式神像/供桌、藏经阁与书架、八字输入/API/报告、账号/会话/数据库/Alembic、LLM/付费、真实出生资料、存档——全部未实现、未授权，仍为 M2+ 讨论范围。M1.1 仍为低细节实时灰盒，没有正式美术/烘焙/音频/FPS/显存/多 GPU/Shipping/CI；屋顶抬头视角仍有少量暗角与局部高光，需人工最终试玩判断；完整已知问题见 `docs/verification/m11-report.md` §6。

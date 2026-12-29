@@ -1,0 +1,32 @@
+M1.1 rectification verification results (2026-12-30 Asia/Shanghai; base M1 commit 7a9110e)
+Editor build: exit=0; Result: Succeeded; Total time in Unreal Build Accelerator local executor: 11.29 seconds; log=docs/verification/m11-ue-editor-build.log; size=2509 bytes; sha256=cf871b98d4d7e74921779850081c8fd374110f2aa34c0eec11508288c4e99723
+Package (RunUAT BuildCookRun, Win64 Development): exit=0; BUILD SUCCESSFUL; BuildCookRun time: 168.07 s; AutomationTool exiting with ExitCode=0 (Success); log=docs/verification/m11-ue-package.log; size=87978 bytes; sha256=943953bba326b0a2ad491dbba3fddea23eee141f3da4a75c67e65fbc7226e4ee
+Archive: D:\Dev\TaoistWorld-M11-Build (outside repo; 47 files, 650.53 MB); launcher Windows\TaoistWorld.exe SHA-256=F3F69DFFAE9908CA72AD060B0E95692ECECA6FF5A92FB4F6BBE7483A51B69CFB; payload Windows\TaoistWorld\Binaries\Win64\TaoistWorld.exe SHA-256=1359E6E504AD459B9E99D7638C52106F07DD30195F936B460043D1795F27D6CC
+Final packed smoke: normal DX12 renderer (PCD3D_SM6) with screenshots; packaged_gpu_exit=0. Evidence=docs/verification/m11-ue-smoke-gpu.log; size=98290 bytes; sha256=f63862b6f8bb79761523e9f653f56f9c7b8e2381d5d9de013092efe9e9581cec
+Final packed smoke: headless -nullrhi; packaged_nullrhi_exit=0. Evidence=docs/verification/m11-ue-smoke.log; size=68385 bytes; sha256=3de80183bf3d88a9396bc607b3d9f0d7326809a0ca9304a8d4a1eaa26c81c0be
+Both final smoke logs: Error:=0; Fatal error=0; Assertion failed=0; LogExit: Exiting.
+Both final smoke logs include: TAOISTWORLD_M11_SMOKE_OK move=1 collision=1 interaction=1 mouse_x=1 mouse_y=1 mouse_x_left=1 mouse_y_up=1 pitch_clamp=1 jump=1 ekey=1
+Mouse config in both: TAOISTWORLD_M1_LOOK_CONFIG sensitivity=0.45 max_abs_pitch=85.0 pitch_sign=-1 yaw_sign=+1
+Mouse X right: raw +40 -> yaw 0.00 to +1.26 degrees (expected +1.26) ok=1; both headless+DX12
+Mouse X left: raw -40 -> yaw 0.00 to -1.26 degrees (expected -1.26) normal_fps_look_left ok=1; both headless+DX12
+Mouse Y down: raw +40 (positive raw Y is downward in UE) -> pitch 0.00 to -1.26 degrees (expected -1.26) normal_fps_look_down ok=1; both headless+DX12
+Mouse Y up: raw -40 -> pitch 0.00 to +1.26 degrees (expected +1.26) normal_fps_look_up ok=1; both headless+DX12
+Mouse Y pitch clamp: raw -6000 -> pitch +85.00 ok=1; raw +6000 -> pitch -85.00 ok=1; combined_clamp_ok=1; both headless+DX12
+Effective sensitivity: UE default MouseX/MouseY BaseInput axis scale 0.07 deg/raw * M1.1 multiplier 0.45 = 0.0315 deg/raw (M1.0 was 0.07 deg/raw); 55% reduction relative to M1; tunable constant MouseLookSensitivity in TaoistWorldPlayerController.h
+Jump: DX12 start_z=98.2 -> sample z=161.5 rise=63.3 ok=1, lands z=98.2 landed=1 ok=1; nullrhi start_z=98.2 -> z=180.1 rise=82.0 ok=1, lands z=98.2 landed=1 ok=1
+E key regression: INPUT E pressed->released through Enhanced Input gives focus=M1_GuideSign, toast_empty=0, ok=1 on both; direct TryInteract regression still ok=1 id=M1_GuideSign prompt_empty=0 toast_empty=0
+Move regression: DX12 position=(-700,0,98.2) to (976.2,0,98.2), distance=1676.2 ok=1; nullrhi to (978.9,0,98.1) distance=1678.9 ok=1
+Wall collision regression: DX12 position after W=(996.0,-300,92.2) delta=146.0 ok=1; nullrhi=(996.0,-300,92.2) delta=146.0 ok=1
+Lighting config at runtime (both): TAOISTWORLD_M1_1_LIGHTING blocks=141 point_lights=4 exposure_min=0.0 exposure_max=4.5 exposure_bias=0.0; TAOISTWORLD_M11_EXPOSURE_CVARS auto_exposure=1 extend_luminance_range=0 method=Histogram speed_up=3.0 speed_down=2.0 bloom=0.25
+Lighting makeup: movable SunLight bAtmosphereSunLight intensity 4.0; SkyAtmosphere; movable real-time capture SkyLight intensity 1.15; unbound PostProcess auto exposure (Histogram, white-point luminance bounds 0.03..4.5 because ExtendDefaultLuminanceRange=0, speed 3/2, bloom .25); 4 point lights: 2 interior fills (34 cd / 1500 cm / source radius 90; 20 cd / 1200 cm / source radius 80) + 2 lantern lights (9 cd / 720 cm / source radius 24), all unshadowed cast-shadows false; 141 static runtime cube blocks total (M1 had 34; net +107). Core floor/walls/door opening/path/porch layout retained; two old 2-part lanterns replaced by two 9-part lanterns; decorative trims are non-colliding except lantern parts.
+Screenshots (final DX12 run, FScreenshotRequest showUI=true; 2560x1440 PNG; under docs/verification/m11-screenshots/):
+  m11-menu.png bytes=575966 sha256=46d89980a44c9b8c35bea16c05f59e05fe8d2762c1d1a2c67d0af652b1b0fb0d
+  m11-exterior-start.png bytes=3123244 sha256=cba1be5775c1d6711900d248550e5a6f49346d291228f72dff73f166e4f09778
+  m11-exterior-walk.png bytes=2969797 sha256=eaacc2c34355b7094be55db8458c9fa69a7e1b860a66c06d7ea779428de5d87d
+  m11-exterior-entrance.png bytes=3047617 sha256=937eacc8d6db456f39dfe9dbd6c12d09b73efe77900d353cdb958b609b82e8b8
+  m11-interior-forward.png bytes=3679661 sha256=d1978b6ef70b94d8fd7b831d9d33dae2e392e99aa9d0e46732811ba23f40d7c1
+  m11-interior-roof.png bytes=3924877 sha256=2ffdac1104448344b2d2e7b45032047ed7275f5751a8d2676bb80a72338c8b0e
+  m11-interior-toward-door.png bytes=3902980 sha256=423626ea6fa73d9e8be7c280c460f2a674fdd62c2bfd65d2be61e15167cb1afa
+Metrics: docs/verification/m11-light-metrics.json (8314 bytes; sha256=de5e4e5f884bb56d25396c6cfd3ae14041dd252b2daa85317220ef3eed079e92)
+Contact sheets from final images: m11-light-before-after.png (1782073 bytes; sha256=f7b4ab2c187a2d5671d71f631b0dbff863f65471a39b9cca56741f5006a12db3); m11-interior-contact-sheet.png (995224 bytes; sha256=d6e398edb5f8fed331ea6eeb27a2c8a1f545c0b22a6a2d0b346a2b5795ad2050)
+Automated scope caveat (same as M1): tests are in-process simulated input events and in-engine assertions/logs, not a human inspecting physical mouse/keyboard response. See m11-report.md "需要负责人人工确认".
